@@ -502,3 +502,9 @@ No SHA 7115e6321ae857fe73da7ea46013402b1edab026, fixtures sequenciais passaram: 
 ## UI-002 — revalidação de segurança do mínimo de janela (22/11/2026)
 
 O diff de produto em `src-tauri/tauri.conf.json` só acrescenta `minWidth=313` e `minHeight=343` logical px. Capability, lista vazia de permissões, CSP/devCSP, comandos, plugins, dependências/lockfiles e tratamento de dados permanecem inalterados. P-SEC E2 read-only revisou a configuração, ADR-020/021, política de capabilities e threat model; nenhum achado material. Scans de Cargo/OSV/npm/Gitleaks foram omitidos porque nenhuma dependência, código, segredo ou superfície de segurança mudou; esta revisão não representa scan global nem prova de todos os controles SEC. P-REV inicial identificou dois P2 já corrigidos; P-REV final, CI remota nos SHAs exatos e nota released pendem. UI-002 permanece in_progress/passes:false.
+
+### UI-002 — resposta ao bloqueio OSV do primeiro CI
+
+O registro acima descreve a configuração antes da CI source do PR #82 no SHA `2321e7d2031ba3eec3a5b0ed11f039057931419e`; sua afirmação de que lockfiles não mudaram e scanners foram omitidos não vale para a correção atual. Run `45074415558`, job `137368327686`, falhou em Scan lockfiles por `RUSTSEC-2026-0592` em `url 2.5.8`. P-SEC E2 read-only confirmou que a correção lock-only é mínima e coerente com a política; isso não prova alcance pelo app nem substitui scan.
+
+Remediação: `src-tauri/Cargo.lock` somente, `url 2.5.8 → 2.5.9` e `form_urlencoded 1.2.2 → 1.2.3`; nenhum novo crate declarado. Aprovações temporárias Cargo Audit/OSV foram reamarradas ao novo hash de lock mantendo os mesmos três advisory scopes aceitos, versões, target `x86_64-pc-windows-msvc` e expiração `2026-11-27`; nenhum novo finding foi excepcionado. Fixtures passaram OSV 44/44 e Cargo Audit 69/69. Scans reais, fmt/Clippy/testes, build Tauri e nova CI permanecem pendentes.
