@@ -1,0 +1,25 @@
+{
+  "id": "UI-004",
+  "title": "cadastro de categoria",
+  "specPath": "planning/specs/UI-004.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "CAT-004"
+  ],
+  "acceptanceCriteria": [
+    "A tela envia somente o nome ao create_category existente.",
+    "A criação resulta em categoria ativa e preserva o nome aceito por CAT-004, sem normalização silenciosa.",
+    "Erros são acessíveis e não revelam detalhes técnicos; não existem status ou metadados arbitrários."
+  ],
+  "checks": [
+    "Não executado nesta preparação: npm run quality (format, lint, typecheck, testes e coverage aplicáveis).",
+    "Não executado nesta preparação: npm run build e inspeção real conforme VISUAL_INSPECTION.",
+    "Integração/smoke/E2E não executados; funcionalidade não implementada."
+  ],
+  "agentPlan": "P-INT único escritor/integrador; sem delegados ou paralelismo; modelo/esforço não registrado. Reserva documental exata: spec, work-item e handoff deste ID. Paths de código serão reservados em RECON.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "UI-001: released no SHA 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, PR #81, mappings 223→224, CI source/final 44859430338/44860689539. CAT-004: released no SHA 32e4e0194c45060800e70bc7aed0d3fdb82cdc50, CI source/final 39094721622/39095407330; número da nota não registrado nesta fonte. Este é apenas o preparo documental; implementação, testes e inspeção visual não iniciados."
+}

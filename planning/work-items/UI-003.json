@@ -1,0 +1,25 @@
+{
+  "id": "UI-003",
+  "title": "configuração inicial de contas",
+  "specPath": "planning/specs/UI-003.md",
+  "status": "blocked",
+  "dependencies": [
+    "UI-001",
+    "FIN-008"
+  ],
+  "acceptanceCriteria": [
+    "A tela coleta somente nome, tipo existente de AccountType e saldo inicial em centavos.",
+    "A submissão chama create_account pela fronteira de aplicação aprovada e só indica sucesso após retorno.",
+    "Nome, valor inicial e sinal seguem FIN-008 sem normalização/regra adicional na UI."
+  ],
+  "checks": [
+    "Não executado nesta preparação: npm run quality (format, lint, typecheck, testes e coverage aplicáveis).",
+    "Não executado nesta preparação: npm run build e inspeção real conforme VISUAL_INSPECTION.",
+    "Integração financeira e smoke/E2E não executados; FIN-008 não está liberado."
+  ],
+  "agentPlan": "P-INT único escritor/integrador; sem delegados ou paralelismo; modelo/esforço não registrado. Reserva documental exata: spec, work-item e handoff deste ID. Paths de código serão reservados em RECON.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "UI-001: released no SHA 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, PR #81, mappings 223→224, CI source/final 44859430338/44860689539. FIN-008: o work-item no mesmo base registra done/E3/passes:true e source CI 38765481430 no SHA eea53ff05f2df34c5ff8e9aa759b70dc0a25ab57; o handoff mantém CI final/documental, nota e liberação pendentes. Receipt released/CI final/nota de FIN-008 não registrados. Implementação, testes e inspeção visual não iniciados."
+}
