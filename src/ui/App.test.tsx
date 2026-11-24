@@ -53,12 +53,13 @@ test("apresenta cadastro acessivel de categoria", () => {
 test("recarrega contas disponiveis apos criar uma conta", async () => {
   const user = userEvent.setup();
   const id = Array.from({ length: 16 }, (_, index) => index + 1);
-  vi.mocked(accountApi.createAccount).mockResolvedValue(undefined);
-  vi.mocked(entryApi.listAccounts)
-    .mockResolvedValueOnce([])
-    .mockResolvedValueOnce([])
-    .mockResolvedValueOnce([{ id, name: "Conta sintética" }])
-    .mockResolvedValueOnce([{ id, name: "Conta sintética" }]);
+  let accountCreated = false;
+  vi.mocked(accountApi.createAccount).mockImplementation(async () => {
+    accountCreated = true;
+  });
+  vi.mocked(entryApi.listAccounts).mockImplementation(async () =>
+    accountCreated ? [{ id, name: "Conta sintética" }] : [],
+  );
   render(<App />);
 
   await screen.findByText("Cadastre uma conta para registrar uma entrada.");
@@ -78,8 +79,8 @@ test("recarrega contas disponiveis apos criar uma conta", async () => {
 
   expect(
     await screen.findAllByRole("option", { name: "Conta sintética" }),
-  ).toHaveLength(2);
-  expect(entryApi.listAccounts).toHaveBeenCalledTimes(4);
+  ).toHaveLength(4);
+  expect(entryApi.listAccounts).toHaveBeenCalledTimes(6);
 });
 
 test("apresenta o formulário de saída na configuração inicial", async () => {

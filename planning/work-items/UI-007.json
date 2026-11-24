@@ -1,0 +1,36 @@
+{
+  "id": "UI-007",
+  "title": "Formulário de transferência entre contas",
+  "specPath": "planning/specs/UI-007.md",
+  "status": "in_progress",
+  "dependencies": [
+    "UI-001",
+    "FIN-021"
+  ],
+  "acceptanceCriteria": [
+    "Formulário local acessível coleta origem, destino, valor e contexto e apresenta loading, vazio, erro/retry, envio e resultado.",
+    "Centavos são derivados sem Number/float e transferidos como string; regras financeiras são validadas exclusivamente por FIN-021.",
+    "Comando create_transfer estrito usa caso de uso e transação existentes, grant Tauri mínimo e erros estáticos.",
+    "Testes de componente, API, fronteira SQLite sintética, autoridade e inspeção headless cumprem os limites descritos na spec.",
+    "CI source/final na SHA exata, nota release_evidence lida de volta e documentação/mappings atualizados liberam a próxima dependência."
+  ],
+  "checks": [
+    "npm run quality; 13 arquivos/87 testes/thresholds preservados",
+    "npm run build",
+    "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+    "cargo clippy --locked --manifest-path src-tauri/Cargo.toml -- -D warnings",
+    "cargo test --locked --manifest-path src-tauri/Cargo.toml -- --test-threads=1",
+    "npm run tauri -- build --no-bundle (Cargo bin no PATH)",
+    "python -B scripts/check_npm_audit.py; Node 24.21.0/npm 11.19.0 pinados",
+    "python -B scripts/check_osv.py",
+    "python -B scripts/check_cargo_audit.py (Cargo Audit pinado e DB RustSec oficial isolado)",
+    "python -B scripts/check_gitleaks.py",
+    "python -B scripts/test-sast.py; 45 fixtures",
+    "Edge headless/CDP: 8 capturas sintéticas, 1024x720/313x343, sem CUA"
+  ],
+  "agentPlan": "P-INT líder único escritor e executor; P-UI/P-QA, P-SEC, P-REV/P-TRC read-only em missões independentes; base b49c29fe02faf7278a86d88421e83ef65d34e23b; modelos/esforço efetivos e custo não registrado; reserva exata em planning/specs/UI-007.md até CI final e nota released/readback",
+  "evidence": "E3",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Implementação e E3 local executadas sobre base b49c29fe: RED de superfícies ausentes antes do BUILD; UI/API, comando Tauri e grant mínimo registrados em ADR-029; quality/build, Rust full/focal/security e build Tauri passaram. Scans locais atuais têm sourceSha b49c29fe (npm 182/0; OSV 604/4 exceções/0 fora; Cargo 422/0 vulnerabilidades/3 warnings aprovados; Gitleaks 1071/0; SAST fixtures45) e devem ser repetidos no SHA candidato. Capturas, hashes, contraste e overflow no handoff; invoke sintético, sem E2E nativo UI→IPC→SQLite ou WCAG geral. Review final, CI source/final-main e recibo released/readback pendem. Preserve drafts antigos UI-007; UI-008 só após released."
+}
