@@ -1,0 +1,27 @@
+{
+  "id": "UI-009",
+  "title": "cadastro de cliente",
+  "specPath": "planning/specs/UI-009.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "CUS-005"
+  ],
+  "acceptanceCriteria": [
+    "Formulário acessível cria cliente pelo caso de uso existente; nome é obrigatório e mantido sem normalização.",
+    "Telefone ausente vira None; telefone informado segue exatamente a validação CUS-003, sem máscara automática, trim, normalização, unicidade ou formato alternativo.",
+    "Sucesso só é confirmado após persistência; erros não expõem nem registram nome ou telefone.",
+    "Testes de componente e integração SQLite usam fixtures sintéticas; build de produção, inspeção visual, security review, quality/build, checks Rust aplicáveis e CI exata passam."
+  ],
+  "checks": [
+    "npm run quality e npm run build",
+    "Testes de componente para None, texto literal válido, máscara inválida, Unicode, whitespace, sucesso e erro",
+    "Integração do caso de uso/adapter em SQLite temporário; suites Rust, fmt, Clippy e Cargo Audit se Rust for alterado",
+    "Inspeção visual em build de produção real; security review e scanners proporcionais; P-REV; CI source/final-main no SHA exato e recibo de release"
+  ],
+  "agentPlan": "P-INT único escritor/executor; sem delegação nesta rodada. A reserva atual cobre apenas os três artefatos documentais UI-009; reservar paths de implementação antes de codificar.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "E2 cobre leitura das fontes, não comportamento. Dependências: UI-001 receipt supplied, final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, source/final CI 44859430338/44860689539, nota PR81 223->224; CUS-005 final f10b4346182f1fea49b7372d339ed560bc39842e, CI 40054116789/40055133757. Nenhuma tela, comando, teste ou inspeção desta tarefa foi executado."
+}

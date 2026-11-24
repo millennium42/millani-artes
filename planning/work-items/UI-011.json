@@ -1,0 +1,29 @@
+{
+  "id": "UI-011",
+  "title": "recebimento",
+  "specPath": "planning/specs/UI-011.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "RCV-010"
+  ],
+  "acceptanceCriteria": [
+    "A UI lista, identifica e permite selecionar recebíveis individuais com cliente, vencimento e saldo devido, não apenas um total agregado.",
+    "Se necessário, cria read contract individual em aplicação/infra; sem SQL ou cálculo financeiro em React; saldo é derivado e não persiste status de fechamento.",
+    "Recebimento exige valor positivo em centavos, conta e contexto explícitos; parcial/quitação são aceitas e valor acima do devido é rejeitado também pelo backend.",
+    "Após persistência composta real, a lista mostra saldo atualizado e impede novo recebimento sobre saldo zero; falha não confirma nem grava parcialmente.",
+    "Testes de componente e SQLite real, quality/build, security review, inspeção visual de produção e CI remota exata passam."
+  ],
+  "checks": [
+    "npm run quality e npm run build",
+    "Testes de componente para lista vazia/erro/loading, seleção, valor, conta e contexto",
+    "Integração SQLite temporário com aplicação/adapters reais: leitura individual, parcial, quitação, excesso, stale selection e reopen",
+    "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check; cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings; suites Rust debug/release; Cargo Audit e scanners se Rust for alterado",
+    "Inspeção visual em build de produção real; security review; P-REV; CI source/final-main no SHA exato e recibo de release"
+  ],
+  "agentPlan": "P-INT único escritor/executor; sem delegação nesta rodada. A reserva atual cobre apenas os três artefatos documentais UI-011; reservar paths de aplicação, infra e UI exatamente antes de codificar.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "E2 cobre leitura das fontes, não jornada executada. Dependências: UI-001 receipt supplied, final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, source/final CI 44859430338/44860689539, nota PR81 223->224; RCV-010 final bf29f7ee48ec41f0dddacc81968427834956c580, CI 41249520112/41249795611. Base tem read API agregada, não listagem individual no contrato de aplicação; UI/IPC inexistentes."
+}

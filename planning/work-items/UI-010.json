@@ -1,0 +1,28 @@
+{
+  "id": "UI-010",
+  "title": "carrinho de venda",
+  "specPath": "planning/specs/UI-010.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "SAL-020"
+  ],
+  "acceptanceCriteria": [
+    "Carrinho admite item de produto e item livre, quantidade positiva, preço explícito, desconto em uma modalidade e snapshot; item livre não cria produto e não há estoque.",
+    "Não finaliza sem itens. Cada pagamento informa valor em centavos, conta e contexto próprios, sem inferência.",
+    "Se houver saldo devido, cliente e vencimento são obrigatórios; somente pagamentos criam entradas e o residual não altera saldo.",
+    "Use case transacional SAL-020 é exercitado em testes de aplicação/SQLite, incluindo falha sem gravação parcial; build/quality, security review, inspeção visual real e CI exata passam."
+  ],
+  "checks": [
+    "npm run quality e npm run build",
+    "Testes de componente para itens, pagamentos, descontos, estados vazio/erro/loading e campos condicionais",
+    "Integração SQLite pelo finalizador real, snapshot persistido, entradas de pagamentos e rollback relevante",
+    "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check; cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings; suites Rust debug/release; Cargo Audit e scanners se Rust for alterado",
+    "Inspeção visual em build de produção real; security review; P-REV; CI source/final-main no SHA exato e recibo de release"
+  ],
+  "agentPlan": "P-INT único escritor/executor; sem delegação nesta rodada. A reserva atual cobre apenas os três artefatos documentais UI-010; paths de implementação devem ser reservados exatamente antes de codificar.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "E2 cobre leitura de contratos, não jornada executada. Dependências: UI-001 receipt supplied, final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, source/final CI 44859430338/44860689539, nota PR81 223->224; SAL-020 final 73d75299b2cc286cad3e09b8285172b05b14136b, code main 40981957710, docs source/final 40980902637/40984449923. UI/IPC e E2E permanecem não demonstrados."
+}
