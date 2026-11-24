@@ -1,0 +1,25 @@
+{
+  "id": "UI-016",
+  "title": "Garantir labels claros, legibilidade e ausência de overflow no shell e dashboard",
+  "specPath": "planning/specs/UI-016.md",
+  "status": "todo",
+  "dependencies": ["UI-002", "UI-014"],
+  "acceptanceCriteria": [
+    "Link de salto e controles existentes têm rótulos claros/nome acessível; cada projeção UI-014 tem rótulo textual correspondente.",
+    "Inspeção real registra legibilidade e foco/contraste observado sem threshold numérico WCAG inventado.",
+    "Rótulos, valores, sinais e centavos não mostram truncamento nem overflow horizontal aparente nos mesmos viewports exploratórios documentados em UI-002; nenhum viewport é definido como mínimo de produto.",
+    "Conteúdo financeiro permanece somente leitura e inalterado; sem agregação local, filtro, ação, regra, dependência ou capability nova.",
+    "Testes semânticos, npm run quality, npm run build, inspeção visual de produção, SECURITY, review, validadores aplicáveis e CI exata são registrados antes de release."
+  ],
+  "checks": [
+    "Não executado nesta preparação documental: validadores, testes, build, SECURITY, review, inspeção visual e CI.",
+    "Após liberação dos predecessores e implementação: testes de componente para rótulos/nome acessível e associação semântica com valores.",
+    "Após implementação: npm run quality; npm run build; execução real e inspeção conforme docs/quality/VISUAL_INSPECTION.md nos mesmos tamanhos exploratórios de UI-002.",
+    "Após implementação: SECURITY, review read-only, validadores aplicáveis, CI final-main no SHA exato e recibo released."
+  ],
+  "agentPlan": "P-INT/root integra e executa checks; P-TRC/P-PRO preparou estes documentos em worktree isolado, paths disjuntos, integração serial. GPT-6 Luna max solicitado como preferência; modelo/esforço efetivo não registrado. Reserva exata: spec, work-item e handoff UI-016; permanece ativa até CI final e nota publicada.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Os documentos disponíveis registram UI-002 como in_progress/E3 candidato/passes:false e UI-014 como todo/E2/passes:false; não há recibo released de nenhum. Esta preparação não define contraste numérico WCAG nem largura mínima de janela e não cria evidência visual."
+}

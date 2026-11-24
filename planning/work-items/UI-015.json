@@ -1,0 +1,25 @@
+{
+  "id": "UI-015",
+  "title": "Exibir estados reais de vazio, erro, loading e sucesso nos formulários financeiros",
+  "specPath": "planning/specs/UI-015.md",
+  "status": "todo",
+  "dependencies": ["UI-005", "UI-006", "UI-007"],
+  "acceptanceCriteria": [
+    "Cada estado de UI corresponde a uma consulta ou operação real; não criar loader, lista vazia, erro ou sucesso presumido.",
+    "Loading só aparece enquanto consulta/submissão real está pendente; sucesso só após retorno de sucesso do caso de uso.",
+    "Vazio de entrada/saída depende de consulta concluída sem contas selecionáveis; transferência exige menos de duas contas distintas retornadas pela consulta real.",
+    "Falhas reais são apresentadas sem expor detalhes internos ou inventar regra de saldo/resultado financeiro.",
+    "Testes de componente e integração provam estados/transições e fronteira real; inspeção visual segue VISUAL_INSPECTION sem alterar regra, threshold ou dependência."
+  ],
+  "checks": [
+    "Não executado nesta preparação documental: validadores, testes, build, SECURITY, review, inspeção visual e CI.",
+    "Após liberação dos predecessores e implementação: testes de componente dos estados reais e integração com a fronteira real.",
+    "Após implementação: npm run quality; npm run build; execução real e inspeção conforme docs/quality/VISUAL_INSPECTION.md.",
+    "Após implementação: SECURITY, review read-only, validadores aplicáveis, CI final-main no SHA exato e recibo released."
+  ],
+  "agentPlan": "P-INT/root integra e executa checks; P-TRC/P-PRO preparou estes documentos em worktree isolado, paths disjuntos, integração serial. GPT-6 Luna max solicitado como preferência; modelo/esforço efetivo não registrado. Reserva exata: spec, work-item e handoff UI-015; permanece ativa até CI final e nota publicada.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Os documentos disponíveis de UI-005/006/007 nos worktrees irmãos registram todo/E2/passes:false e não mostram recibos released; portanto não liberam UI-015. Este item é apenas preparo documental. Sem execução E3, implementação ou mudança no grafo canônico."
+}
