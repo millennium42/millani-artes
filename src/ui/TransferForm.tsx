@@ -28,11 +28,17 @@ export default function TransferForm({
     null,
   );
   const isSubmittingRef = useRef(false);
+  const retryFocusPendingRef = useRef(false);
+  const retryStatusFocusPendingRef = useRef(false);
+  const retryFocusAllowedRef = useRef(false);
   const currentLoadKeyRef = useRef("");
   const hasLoadedAccountsRef = useRef(false);
   const sourceAccountRef = useRef<HTMLSelectElement>(null);
   const amountRef = useRef<HTMLInputElement>(null);
   const alertRef = useRef<HTMLParagraphElement>(null);
+  const loadingStatusRef = useRef<HTMLParagraphElement>(null);
+  const emptyStatusRef = useRef<HTMLParagraphElement>(null);
+  const retryButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const loadKey = `${accountRefreshKey}:${reloadKey}`;
@@ -43,12 +49,20 @@ export default function TransferForm({
     void listAccounts()
       .then((result) => {
         if (active && currentLoadKeyRef.current === loadKey) {
+          if (retryFocusPendingRef.current)
+            retryFocusAllowedRef.current =
+              document.activeElement === loadingStatusRef.current;
           setAccounts(result);
           hasLoadedAccountsRef.current = true;
         }
       })
       .catch(() => {
-        if (active && currentLoadKeyRef.current === loadKey) setLoadError(true);
+        if (active && currentLoadKeyRef.current === loadKey) {
+          if (retryFocusPendingRef.current)
+            retryFocusAllowedRef.current =
+              document.activeElement === loadingStatusRef.current;
+          setLoadError(true);
+        }
       })
       .finally(() => {
         if (active && currentLoadKeyRef.current === loadKey)
@@ -65,6 +79,32 @@ export default function TransferForm({
     if (focusTarget === "source") sourceAccountRef.current?.focus();
     setFocusTarget(null);
   }, [focusTarget, isSubmitting]);
+
+  useEffect(() => {
+    if (!retryFocusPendingRef.current) return;
+    if (isLoading) {
+      if (retryStatusFocusPendingRef.current) {
+        loadingStatusRef.current?.focus();
+        retryStatusFocusPendingRef.current = false;
+      }
+      return;
+    }
+    retryFocusPendingRef.current = false;
+    if (!retryFocusAllowedRef.current) return;
+    retryFocusAllowedRef.current = false;
+    if (loadError) retryButtonRef.current?.focus();
+    else if (accounts.length > 0) sourceAccountRef.current?.focus();
+    else emptyStatusRef.current?.focus();
+  }, [accounts.length, isLoading, loadError]);
+
+  function retryAccounts() {
+    retryFocusPendingRef.current = true;
+    retryStatusFocusPendingRef.current = true;
+    retryFocusAllowedRef.current = false;
+    setLoadError(false);
+    setIsLoading(true);
+    setReloadKey((key) => key + 1);
+  }
 
   function clearMessages() {
     setAmountError("");
@@ -129,7 +169,13 @@ export default function TransferForm({
     return (
       <section className="setup-section" aria-labelledby="transfer-heading">
         <h2 id="transfer-heading">Registrar uma transferência</h2>
-        <p className="form-status" role="status" aria-live="polite">
+        <p
+          ref={loadingStatusRef}
+          className="form-status"
+          role="status"
+          aria-live="polite"
+          tabIndex={-1}
+        >
           Carregando contas…
         </p>
       </section>
@@ -143,7 +189,7 @@ export default function TransferForm({
         <p className="form-error" role="alert">
           Não foi possível carregar as contas. Tente novamente.
         </p>
-        <button type="button" onClick={() => setReloadKey((key) => key + 1)}>
+        <button type="button" ref={retryButtonRef} onClick={retryAccounts}>
           Tentar novamente
         </button>
       </section>
@@ -155,7 +201,13 @@ export default function TransferForm({
       <section className="setup-section" aria-labelledby="transfer-heading">
         <h2 id="transfer-heading">Registrar uma transferência</h2>
         {isLoading && (
-          <p className="form-status" role="status" aria-live="polite">
+          <p
+            ref={loadingStatusRef}
+            className="form-status"
+            role="status"
+            aria-live="polite"
+            tabIndex={-1}
+          >
             Atualizando contas…
           </p>
         )}
@@ -164,15 +216,17 @@ export default function TransferForm({
             <p className="form-error" role="alert">
               Não foi possível atualizar as contas. Tente novamente.
             </p>
-            <button
-              type="button"
-              onClick={() => setReloadKey((key) => key + 1)}
-            >
+            <button type="button" ref={retryButtonRef} onClick={retryAccounts}>
               Tentar novamente
             </button>
           </>
         )}
-        <p className="form-status" role="status">
+        <p
+          ref={emptyStatusRef}
+          className="form-status"
+          role="status"
+          tabIndex={-1}
+        >
           Cadastre contas para registrar uma transferência.
         </p>
         <button type="button" disabled>
@@ -186,7 +240,13 @@ export default function TransferForm({
     <section className="setup-section" aria-labelledby="transfer-heading">
       <h2 id="transfer-heading">Registrar uma transferência</h2>
       {isLoading && (
-        <p className="form-status" role="status" aria-live="polite">
+        <p
+          ref={loadingStatusRef}
+          className="form-status"
+          role="status"
+          aria-live="polite"
+          tabIndex={-1}
+        >
           Atualizando contas…
         </p>
       )}
@@ -195,7 +255,7 @@ export default function TransferForm({
           <p className="form-error" role="alert">
             Não foi possível atualizar as contas. Tente novamente.
           </p>
-          <button type="button" onClick={() => setReloadKey((key) => key + 1)}>
+          <button type="button" ref={retryButtonRef} onClick={retryAccounts}>
             Tentar novamente
           </button>
         </>

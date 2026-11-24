@@ -81,6 +81,90 @@ test("falha ao carregar contas mostra erro genérico e permite tentar novamente"
   expect(entryApi.listAccounts).toHaveBeenCalledTimes(2);
 });
 
+test("retry mantém o foco durante a carga e o devolve ao resultado", async () => {
+  const user = userEvent.setup();
+  let rejectRetry!: (reason?: unknown) => void;
+  let resolveRetry!: (value: EntryAccount[]) => void;
+  vi.mocked(entryApi.listAccounts)
+    .mockRejectedValueOnce("SQL secreto")
+    .mockReturnValueOnce(
+      new Promise((_resolve, reject) => {
+        rejectRetry = reject;
+      }),
+    )
+    .mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveRetry = resolve;
+      }),
+    );
+  render(<TransferForm />);
+
+  await screen.findByRole("alert");
+  await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
+  expect(document.activeElement).toBe(screen.getByRole("status"));
+
+  rejectRetry("SQL secreto");
+  await waitFor(() => {
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Tentar novamente" }),
+    );
+  });
+
+  await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
+  expect(document.activeElement).toBe(screen.getByRole("status"));
+  resolveRetry([source, destination]);
+  const sourceSelect = await screen.findByRole("combobox", {
+    name: "Conta de origem",
+  });
+  await waitFor(() => expect(document.activeElement).toBe(sourceSelect));
+});
+
+test("retry sem contas deixa o foco na orientação de cadastro", async () => {
+  const user = userEvent.setup();
+  vi.mocked(entryApi.listAccounts)
+    .mockRejectedValueOnce("SQL secreto")
+    .mockResolvedValueOnce([]);
+  render(<TransferForm />);
+
+  await screen.findByRole("alert");
+  await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
+  expect(document.activeElement).toBe(screen.getByRole("status"));
+
+  const emptyStatus = await screen.findByText(
+    "Cadastre contas para registrar uma transferência.",
+  );
+  await waitFor(() => expect(document.activeElement).toBe(emptyStatus));
+});
+
+test("retry não rouba o foco se a pessoa navegar antes do retorno", async () => {
+  const user = userEvent.setup();
+  let resolveRetry!: (value: EntryAccount[]) => void;
+  vi.mocked(entryApi.listAccounts)
+    .mockRejectedValueOnce("SQL secreto")
+    .mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveRetry = resolve;
+      }),
+    );
+  render(
+    <>
+      <button type="button">Outra ação</button>
+      <TransferForm />
+    </>,
+  );
+
+  await screen.findByRole("alert");
+  await user.click(screen.getByRole("button", { name: "Tentar novamente" }));
+  expect(document.activeElement).toBe(screen.getByRole("status"));
+  await user.tab({ shift: true });
+  const otherAction = screen.getByRole("button", { name: "Outra ação" });
+  expect(document.activeElement).toBe(otherAction);
+
+  resolveRetry([source, destination]);
+  await screen.findByRole("combobox", { name: "Conta de origem" });
+  await waitFor(() => expect(document.activeElement).toBe(otherAction));
+});
+
 test("erro de atualização após lista vazia mantém retry acessível", async () => {
   const user = userEvent.setup();
   vi.mocked(entryApi.listAccounts)
