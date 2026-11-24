@@ -1,0 +1,25 @@
+{
+  "id": "UI-013",
+  "title": "Apresentar a jornada de devolução parcial e seus resultados",
+  "specPath": "planning/specs/UI-013.md",
+  "status": "blocked",
+  "dependencies": ["UI-001", "RET-013"],
+  "acceptanceCriteria": [
+    "Reconciliar as dependências formais da jornada parcial de UI-013; RET-013 prova rollback no cancelamento integral de venda quitada, não substitui contratos de devolução parcial.",
+    "Limitar o item à devolução parcial descrita no produto; cancelamento integral exige requisito de UI e dependências explícitos próprios.",
+    "Usar apenas operações existentes para quantidade, redução do devido e reembolso; preservar INV-RET-001 e manter regras financeiras fora da UI.",
+    "Testes de componente e integração real cobrem quantidade disponível, rejeição de excesso, redução do devido e reembolso quando aplicável; mocks isolados não provam integração.",
+    "Executar quality, build de produção e inspeção visual real conforme VISUAL_INSPECTION, sem reduzir thresholds; registrar SECURITY, review e CI no SHA exato."
+  ],
+  "checks": [
+    "Não executado nesta criação documental: reconciliar escopo e dependências da jornada parcial com RET-013, cujo contrato é cancelamento integral de venda quitada.",
+    "Após desbloqueio: testes de componente e integração real para devolução parcial, redução do devido e reembolso quando aplicável.",
+    "Após desbloqueio: npm run quality; npm run build; inspeção visual do build de produção conforme VISUAL_INSPECTION.md.",
+    "Após desbloqueio: SECURITY proporcional, revisão read-only, validadores aplicáveis, CI source/final-main nos SHAs exatos e nota released."
+  ],
+  "agentPlan": "P-INT único escritor desta preparação documental; sem delegados ou paralelismo. Modelo/esforço efetivo: não registrado. Reserva: base origin/main 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e; escrita limitada aos três paths UI-013; ativa até CI final exata e nota publicada.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Blocked: USER_JOURNEYS descreve devolução parcial, redução do devido e reembolso. RET-013 prova rollback de cancelamento integral de venda quitada; não é contrato da jornada parcial. Dependências formais preservadas como no roadmap [UI-001, RET-013] até reconciliação; nenhuma atualização do roadmap foi autorizada neste escopo. UI-001 PR #81/final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, CI 44859430338/44860689539, mappings 223→224. RET-013 funcional final c97924f7ee82852a00fc2f9232837df545077118, CI 41951274660/41953174718; status-sync final 6d27d9fd7e464bb1253a1f64ed286b7175f8f2b8, CI 41966572150/41966956882. Checks e telemetria não registrados; passes:false."
+}
