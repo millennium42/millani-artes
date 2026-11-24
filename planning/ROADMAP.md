@@ -234,8 +234,8 @@ RCV-002 | done/E3/passes:true | Migration 12 `main.receivables` STRICT implement
 
 ## B7 — UI, backup, smoke e instalador
 
-- UI-001 — shell acessível ← INF-002, ARC-001 | liberado E3 no SHA final-main `1cb08dbc12883ebb439ca60d44789dc4ff0daac6`; CI source `38907719490` e final-main `38913807462` verdes nos SHAs registrados. O recibo externo `UI-001-note-publication-20261016.json` confirma a publicação da nota 89, a ref remota exata e a liberação pelo root. UI-002 é o próximo item, após revalidar recibos e paths atuais.
-- UI-002 — foco e teclado do shell ← UI-001
+- UI-001 — shell acessível ← INF-002, ARC-001 | liberado E3 funcional pela nota 89 no SHA `1cb08dbc12883ebb439ca60d44789dc4ff0daac6`; status-sync documental released no SHA final-main `6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e`, após PR #81, source CI #508/run `44859430338` no SHA `56c15613db2967f77691176903405c263f8145e0` e final-main #509/run `44860689539` no SHA exato (23/23 cada). Nota `released` em `refs/notes/evidence`, 224 mappings com 223 preservados. UI-002 é o próximo item.
+- UI-002 — foco e teclado do shell ← UI-001 | `in_progress/E3/passes:false`: checks TypeScript/Tauri e inspeção nativa Tab/Shift+Tab reproduzidos pelo integrador; shell sem controles e foco permaneceu no painel WebView. P-QA considera a prova parcial: `Alt+Tab` não confirmou transferência e `Alt+F4` só demonstrou fechamento nativo; captura compacta 455x343 não é mínimo configurado, e screenshot não foi persistida. P-REV não encontrou P0/P1/P2 no candidato; revisão final após correções, CI remoto source/final-main e nota `released` no SHA exato ainda pendem. UI-003 continua bloqueada até FIN-008 ter recibo `released`.
 - UI-003 — configuração inicial de contas ← UI-001, FIN-008
 - UI-004 — cadastro de categoria ← UI-001, CAT-004
 - UI-005 — formulário de entrada ← UI-001, FIN-017

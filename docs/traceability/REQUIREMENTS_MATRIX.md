@@ -454,6 +454,14 @@ UI-001 liberado E3: inspeção nativa, testes/build e limites estão em `plannin
 
 Nota de publicação: `UI-001-note-publication-20261016.json` confirma o push normal da nota 89, a ref remota exata, a preservação das 88 notas anteriores e a liberação pelo root.
 
+## UI-001 — status-sync documental liberado em 2026-11-21
+
+O status-sync documental foi liberado após merge do PR #81 no SHA final-main `6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e`. CI source #508/run `44859430338` passou 23/23 em `56c15613db2967f77691176903405c263f8145e0`; CI final-main #509/run `44860689539` passou 23/23 no SHA exato. A nota `released` desse SHA está em `refs/notes/evidence`; a ref remota `3f08629e54759b3b0969b1201c4420b45644fc5d` preserva os 223 mappings anteriores e totaliza 224. É somente reconciliação documental; não amplia o escopo funcional da nota 89. Limites de UI-001 e o advisory INFO/Unmaintained temporariamente dispensado para `chrono 0.4.45`/`RUSTSEC-2026-0543` estão descritos na spec e no handoff; o aceite humano separado do risco de manutenção não está registrado.
+
+## UI-002 — foco e teclado do shell estático (E3 local; não liberado)
+
+Contrato em `planning/specs/UI-002.md`, `planning/work-items/UI-002.json` e `planning/handoffs/UI-002.md`: não inventar rota, link, controle ou `tabIndex` enquanto as jornadas não definirem destinos. O integrador reproduziu format/lint/typecheck/test/coverage/build TypeScript e build Tauri de produção no código `6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e`; a janela real no monitor 2 (AAA) expôs somente texto e controles do hospedeiro. Foco inicial e após Tab/Shift+Tab permaneceu no painel WebView; conteúdo permaneceu inalterado. Alt+Tab não confirmou transferência do foco; Alt+F4 fechou a janela. P-QA considera parcial a demonstração de saída/keyboard trap. A captura compacta `455x343` não teve truncamento/scrollbar visível, mas `minWidth`/`minHeight` não estão configurados, então não prova o limite mínimo do produto; a captura ainda não foi persistida. Sem alegação WCAG geral. E2E omitido por não existir jornada executável; sem regra financeira, dados reais ou alteração de código. P-REV final após estas atualizações, CI source/final-main no SHA final e nota `released` ainda pendem; UI-003 permanece bloqueada porque FIN-008 não tem recibo `released`.
+
 ## FIN-009 — leitura de contas, E3 local em 17/10/2026
 
 FIN-009 tem aceite funcional local E3: porta/adapter/lista integral ou erro opaco, campos preservados e leitura sem escrita; testes físicos/criação/reabertura e falhas reproduzidos. P-REV Sol6medium sem P0/P1/P2. CI source exato, CI documental/nota90 e liberação pendentes; in_progress/passesfalse. Sem jornada UI/IPC, consumidor de receita ou instalador.
