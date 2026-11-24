@@ -1,0 +1,25 @@
+{
+  "id": "UI-006",
+  "title": "formulário de saída",
+  "specPath": "planning/specs/UI-006.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "FIN-018"
+  ],
+  "acceptanceCriteria": [
+    "A tela permite selecionar conta existente, valor positivo em centavos e contexto explícito Casa/Fábrica.",
+    "A submissão encaminha conta, amount_cents e contexto ao create_exit e só indica sucesso após retorno.",
+    "A UI não calcula saldo nem inventa política de insuficiência."
+  ],
+  "checks": [
+    "Não executado nesta preparação: npm run quality (format, lint, typecheck, testes e coverage aplicáveis).",
+    "Não executado nesta preparação: npm run build e inspeção real conforme VISUAL_INSPECTION.",
+    "Integração/smoke/E2E não executados; funcionalidade não implementada."
+  ],
+  "agentPlan": "P-INT único escritor/integrador; sem delegados ou paralelismo; modelo/esforço não registrado. Reserva documental exata: spec, work-item e handoff deste ID. Paths de código serão reservados em RECON.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "UI-001: released no SHA 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, PR #81, mappings 223→224, CI source/final 44859430338/44860689539. FIN-018: released no SHA 1b31d51bccbbe568fa82ae32d80b03f109707bb4, CI source/final 39134383058/39135227908; número da nota não registrado nesta fonte. Este é apenas o preparo documental; implementação, testes e inspeção visual não iniciados."
+}

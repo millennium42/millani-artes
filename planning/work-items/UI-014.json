@@ -1,0 +1,26 @@
+{
+  "id": "UI-014",
+  "title": "Exibir as projeções financeiras definidas no dashboard",
+  "specPath": "planning/specs/UI-014.md",
+  "status": "todo",
+  "dependencies": ["UI-001", "DSH-010"],
+  "acceptanceCriteria": [
+    "Exibir as nove projeções DSH-001..009: saldo total e por conta, entradas/saídas do dia, vendas brutas do mês, total a receber/a pagar, resultado Fábrica e gastos Casa.",
+    "Usar resultados reais somente de leitura; não calcular agregados financeiros na UI, gravar dados, ou criar cache como fonte de verdade.",
+    "Não incluir filtros, seletores, gráficos, drill-down ou ações de escrita.",
+    "Testes de componente verificam apresentação dos valores e ausência de controles de escrita; integração prova a fronteira real disponível e nenhuma mutação.",
+    "Passar npm run quality, npm run build e inspeção visual de produção conforme VISUAL_INSPECTION, com thresholds preservados e evidência registrada.",
+    "Registrar SECURITY, review, validadores e CI source/final-main nos SHAs exatos com nota released."
+  ],
+  "checks": [
+    "Não executado nesta criação documental; item permanece todo/E2/passes:false.",
+    "Após implementação: testes de componentes para valores, centavos, sinal e ausência de controles de escrita; integração com a fronteira real disponível.",
+    "Após implementação: npm run quality; npm run build; inspeção visual do build de produção conforme VISUAL_INSPECTION.md.",
+    "Após implementação: SECURITY proporcional, revisão read-only, validadores aplicáveis, CI source/final-main exatos e nota released."
+  ],
+  "agentPlan": "P-INT único escritor desta preparação documental; sem delegados ou paralelismo. Modelo/esforço efetivo: não registrado. Reserva: base origin/main 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e; escrita limitada aos três paths UI-014; ativa até CI final exata e nota publicada.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "UI-014 definido como tela de leitura dos nove resultados DSH-001..009. Não adicionar filtros ou gráficos nem inferir cobertura UI/IPC a partir de DSH-010. UI-001 PR #81/final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, CI 44859430338/44860689539, mappings 223→224. DSH-010 funcional SHA 058a350d66743efd81713dba30f921bc4e5a6cf5, CI 43195431623/43197727082; status-sync SHA f47a8ac45852e9aa2931266a55fc067c55eaa736, CI 43213848275/43214244779, mappings 221→222. Checks e telemetria não registrados; passes:false."
+}

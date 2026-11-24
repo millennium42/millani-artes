@@ -1,0 +1,25 @@
+{
+  "id": "UI-007",
+  "title": "formulário de transferência",
+  "specPath": "planning/specs/UI-007.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "FIN-021"
+  ],
+  "acceptanceCriteria": [
+    "A tela permite selecionar origem e destino distintos, valor positivo em centavos e contexto explícito Casa/Fábrica.",
+    "A submissão encaminha os dois IDs, amount_cents e contexto ao create_transfer e só indica sucesso após retorno.",
+    "A UI não calcula efeitos financeiros; o caso de uso continua autoridade para rejeitar a mesma conta."
+  ],
+  "checks": [
+    "Não executado nesta preparação: npm run quality (format, lint, typecheck, testes e coverage aplicáveis).",
+    "Não executado nesta preparação: npm run build e inspeção real conforme VISUAL_INSPECTION.",
+    "Integração/smoke/E2E não executados; funcionalidade não implementada."
+  ],
+  "agentPlan": "P-INT único escritor/integrador; sem delegados ou paralelismo; modelo/esforço não registrado. Reserva documental exata: spec, work-item e handoff deste ID. Paths de código serão reservados em RECON.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "UI-001: released no SHA 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, PR #81, mappings 223→224, CI source/final 44859430338/44860689539. FIN-021: released no SHA cba42dd8a3b9164dde9f78075c8720cf2182f6c0, CI source/final 39142344305/39143131512; número da nota não registrado nesta fonte. Este é apenas o preparo documental; implementação, testes e inspeção visual não iniciados."
+}

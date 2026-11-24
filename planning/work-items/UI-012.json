@@ -1,0 +1,25 @@
+{
+  "id": "UI-012",
+  "title": "Apresentar a jornada de recorrência com valor informado e pagamento único",
+  "specPath": "planning/specs/UI-012.md",
+  "status": "blocked",
+  "dependencies": ["UI-001", "REC-015"],
+  "acceptanceCriteria": [
+    "Antes de implementar, reconciliar a dependência formal de REC-010 e registrar se informar o valor e pagar são uma jornada única ou etapas separadas.",
+    "Informar valor variável por REC-010 em centavos positivos; nunca passar amount à operação/guarda REC-015, cujo contrato é impedir pagamento repetido.",
+    "Usar somente transições/erros dos casos de uso existentes; preservar INV-REC-001 sem regra financeira na UI, retry automático ou idempotência de sucesso inventada.",
+    "Testar estados/valor na UI e a integração real com a fronteira disponível; testes mockados isolados não comprovam integração.",
+    "Executar quality, build de produção e inspeção visual real conforme VISUAL_INSPECTION, sem reduzir thresholds; registrar SECURITY, review e CI no SHA exato antes de liberar."
+  ],
+  "checks": [
+    "Não executado nesta criação documental: resolver o conflito entre valor de REC-010 e pagamento/guarda de REC-015, incluindo a dependência ausente no roadmap.",
+    "Após desbloqueio: testes de componente e integração real da sequência de valor e pagamento uma vez.",
+    "Após desbloqueio: npm run quality; npm run build; inspeção visual do build de produção conforme VISUAL_INSPECTION.md.",
+    "Após desbloqueio: SECURITY proporcional, revisão read-only, validadores aplicáveis, CI source/final-main nos SHAs exatos e nota released."
+  ],
+  "agentPlan": "P-INT único escritor desta preparação documental; sem delegados ou paralelismo. Modelo/esforço efetivo: não registrado. Reserva: base origin/main 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e; escrita limitada aos três paths UI-012; ativa até CI final exata e nota publicada.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Blocked: USER_JOURNEYS pede informar valor quando necessário; REC-010 é o contrato para fornecer valor variável; REC-015 não recebe amount e protege contra repetição. O roadmap formal só lista UI-001 e REC-015. Não alterar o grafo neste escopo. UI-001 receipt: PR #81/final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, CI 44859430338/44860689539, mappings 223→224. REC-015 receipt: e838958b25d39a0f0aa329ec05d68a9db77334c4, CI 39261345263/39263377906. REC-010 está done/E3 no work item, mas sua relação formal com UI-012 deve ser resolvida antes de iniciar. Checks e telemetria não registrados; passes:false."
+}

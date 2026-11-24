@@ -1,0 +1,27 @@
+{
+  "id": "UI-008",
+  "title": "cadastro de produto",
+  "specPath": "planning/specs/UI-008.md",
+  "status": "todo",
+  "dependencies": [
+    "UI-001",
+    "PRD-005"
+  ],
+  "acceptanceCriteria": [
+    "Formulário acessível cadastra nome, descrição e preço sugerido pelo caso de uso, sem SQL ou regra de domínio na UI.",
+    "Nome whitespace é rejeitado; descrição e nome são preservados; preço zero é aceito, negativo rejeitado e valor transmitido em centavos inteiros sem float.",
+    "Sucesso e erros reais são apresentados sem falsa confirmação ou exposição de detalhes internos; produto criado não altera estoque ou saldo.",
+    "Testes de componente e integração SQLite cobrem validação, zero, erro e gravação; inspeção visual real, security review, quality/build, Rust checks aplicáveis e CI exata passam."
+  ],
+  "checks": [
+    "npm run quality e npm run build",
+    "Teste de integração do caso de uso/adapter com SQLite temporário e dados sintéticos",
+    "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check; cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings; suites Rust debug/release; Cargo Audit se Rust for alterado",
+    "Inspeção visual em build de produção real; security review e scanners proporcionais; P-REV; CI source/final-main no SHA exato e recibo de release"
+  ],
+  "agentPlan": "P-INT único escritor/executor; sem delegação nesta rodada. A reserva atual cobre apenas os três artefatos documentais UI-008; paths de implementação devem ser reservados exatamente antes de codificar.",
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "E2 cobre leitura das fontes e especificação, não comportamento. Dependências: UI-001 receipt supplied, final 6aa4ca23d243cabe6ba7b875e9a92b9244b8fb2e, source/final CI 44859430338/44860689539, nota PR81 223->224; PRD-005 final 6138ef4f45debc6c66f7da8b251f28c3779fb316, CI 39298191906/39300210306. Nenhuma tela, comando, teste ou inspeção desta tarefa foi executado."
+}
