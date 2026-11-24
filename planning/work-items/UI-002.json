@@ -1,0 +1,33 @@
+{
+  "id": "UI-002",
+  "title": "permitir pular o cabeçalho e acessar o conteúdo principal pelo teclado",
+  "specPath": "planning/specs/UI-002.md",
+  "status": "in_progress",
+  "dependencies": [
+    "UI-001"
+  ],
+  "acceptanceCriteria": [
+    "RED focal reprova antes da mudança de produção por ausência de skip link/alvo de foco",
+    "SSR comprova link de salto único antes de header, main#main-content único associado e preservação do shell atual",
+    "Janela real de produção recém-iniciada: sem clique, Tab revela o link; Enter foca main; Shift+Tab retorna ao link",
+    "Foco perceptível e sem overflow horizontal aparente nas viewports inspecionadas; não declarar contraste numérico ou mínimo de produto",
+    "Format/lint/typecheck/test/coverage/build passam com pins e thresholds preservados; sem novos pacotes, capabilities ou regra de negócio",
+    "P-REV sem P0/P1/P2, documentos atualizados, CI remota no SHA exato e recibo released com notas anteriores preservadas"
+  ],
+  "checks": [
+    "npm ci usando o Node/npm pinados e dependências isoladas deste worktree",
+    "RED/GREEN em src/ui/App.test.tsx; npm run format:check, lint, typecheck, test, coverage e build",
+    "cargo fmt, clippy, test e audit se o foco de startup alterar código Rust",
+    "Inspeção de segurança proporcional ao diff e scanners exigidos pelo workflow vigente",
+    "Inspeção manual de produção na WebView: Tab, Enter, Shift+Tab, foco e overflow",
+    "scripts/test-project-map.ps1, scripts/check-project-map.ps1, scripts/test-gitignore.ps1",
+    "scripts/test-evidence-states.ps1, scripts/check-evidence-states.ps1, scripts/test-work-items.ps1, scripts/check-work-items.ps1",
+    "scripts/test-progress-log.ps1, scripts/check-progress-log.ps1 -BaseRef HEAD -TargetRef INDEX, git diff --check",
+    "CI remota final no SHA exato e publicação/verificação do recibo em refs/notes/evidence"
+  ],
+  "agentPlan": "P-INT/root único escritor, executor e produtor de E3; P-PRO GPT-6 Luna max revisão E2 do contrato; P-UI/P-QA auditorias read-only de jornada, teclado e evidência visual; P-REV GPT-6 Luna max read-only no candidato final; sem modelos locais. Reserva ativa deve ser registrada com paths exatos antes de BUILD; delegados não editam nem executam checks.",
+  "evidence": "E3",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "UI-001 está liberada pela nota 89 e seu recibo de publicação. RED/GREEN passou; npm quality, npm build, cargo fmt/clippy/test e build Tauri após o foco nativo terminaram com exit 0. Cargo test: 348 lib, 7 main (1 ignored), 284 SQLite e 40 doctests. O bundle de produção foi inspecionado em 375, 768 e 1366 px sem overflow horizontal; em 375 px Tab revelou o link, Enter focou main, Shift+Tab retornou. Na janela nativa anterior ao foco em startup, a sequência funcionou após clique no conteúdo, mas o primeiro Tab sem clique falhou. O candidato chama webview.set_focus() em PageLoadEvent::Finished e inclui asserts SSR de unicidade. P-UI disse que o hook endereça o problema em princípio; P-QA confirmou a correção do achado de teste, mas a repetição de Tab nativo pós-hook não ocorreu: um prompt do Windows Firewall para Node.js apareceu e foi deixado intacto. Base era origin/main/HEAD 7fa3f52cc04e30fe9d7e2b3502c4ecd6aacce49f; branch codex/ui-002-focus-keyboard. Tree 94b64fbcd1ea73bff1db93ecd5b255f83e7a2151 identifica o snapshot de implementação antes dos registros de segurança/log subsequentes, não o índice atual. Em 2026-11-15, npm audit com Node 24.21.0/npm 11.19.0 examinou 120 dependências e encontrou 0 vulnerabilidades; scripts/test-npm-audit.py passou 40 casos, incluindo 4 invocações reais. package.json SHA-256 0ae5a4d29ee47cc938f6088010577e58bc34a6784ca9f6e93019e996b86a594c; package-lock.json SHA-256 8d18a03398edc734b7761d0a6050b62f36ceb6eceedbad5d34b101726c423c19. O GitHub confirmou em 2026-11-15 que PR #81 permanece aberto e não merged, head 79382b38c9df8014277c88a6eadc58dec6b9d39d; CI run 43751413755 (#507) segue failure em OSV_EXCEPTION_EXPIRED; origin/main continua 7fa3f52cc04e30fe9d7e2b3502c4ecd6aacce49f. Cargo Audit local bloqueou por CARGO_EXCEPTION_EXPIRED; as autorizações OSV e Cargo Audit expiraram em 2026-11-14. Renovações curtas estão pendentes de resposta humana. P-REV read-only inicial no tree d012ef2c878464aee9721981acdd7f9600e3e607: P0/P1=0, P2=2. Os dois P2 são a sequência nativa pós-hook ainda não reproduzida (bloqueia o critério 3) e gates OSV/Cargo Audit/CI pendentes (bloqueiam liberação); o revisor não executou checks. Portanto esta não é a revisão final do SHA de release. CI final e nota released ainda não ocorreram. Telemetria: não registrado. Sem dados reais. Fresh scan-only diagnostics 2026-11-15 21:00 UTC, without exemptions and without changing approvals: pinned OSV Scanner 2.6.0 SHA e0ed7644118b717b028c249ee9d3515024e55e8510747ca08906eb96765354d6 over package-lock SHA 8d18a03398edc734b7761d0a6050b62f36ceb6eceedbad5d34b101726c423c19 and Cargo.lock SHA 68d2fc69b4b1c87ca1b30b1eec879e5d9726570d013aa68fa271a84131a47433 returned glib 0.18.5 GHSA-wrw7-89jp-8q8g/RUSTSEC-2024-0429 and proc-macro-error 1.0.4 RUSTSEC-2024-0370; the expired allowed block-buffer 0.10.4 GHSA-qwgh-2vcv-g2f7 was absent, so OSV scope differs and same-scope renewal is not authorized. Pinned Cargo Audit 0.22.2 SHA 0157f5ce1ce9fd4fb0a1f7c79af1229771d1f80b6c2613ddb0d9200a8ba73946 with isolated RustSec DB 02e2517f457a359fc6d3440ea4560c8ea188fee8 updated 2026-11-15T10:59:21+01:00 found zero vulnerabilities and exactly glib 0.18.5 unsound RUSTSEC-2024-0429 plus proc-macro-error 1.0.4 unmaintained RUSTSEC-2024-0370. Cargo.toml SHA 8bf107e28bb0646142adac0c4099c6d7dd00586e42b3acb313badd320eb8ff5e. Zero-exception validation returned CARGO_WARNINGS_UNAPPROVED, not a pass. Global Cargo advisory DB was dirty and untouched; diagnostic scratches removed. No approvals changed."
+}
