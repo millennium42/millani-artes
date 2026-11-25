@@ -8,6 +8,7 @@ fn main() {
             "create_exit",
             "create_transfer",
             "create_product",
+            "create_customer",
             "security_probe_report",
         ]));
     tauri_build::try_build(attributes).expect("TAURI_BUILD_FAILED");

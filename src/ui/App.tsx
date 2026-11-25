@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createAccount, type AccountTypeKey } from "./accountApi";
 import { parseInitialBalanceCents } from "./accountInput";
 import CategoryForm from "./CategoryForm";
+import CustomerForm from "./CustomerForm";
 import EntryForm from "./EntryForm";
 import ExitForm from "./ExitForm";
 import ProductForm from "./ProductForm";
@@ -189,6 +190,7 @@ export default function App() {
           <CategoryForm />
         </section>
         <ProductForm />
+        <CustomerForm />
         <EntryForm accountRefreshKey={accountRefreshKey} />
         <ExitForm accountRefreshKey={accountRefreshKey} />
         <TransferForm accountRefreshKey={accountRefreshKey} />

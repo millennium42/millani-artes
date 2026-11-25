@@ -1,0 +1,27 @@
+{
+  "id": "UI-009",
+  "title": "cadastro de cliente",
+  "specPath": "planning/specs/UI-009.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "CUS-005"],
+  "acceptanceCriteria": [
+    "CustomerForm cadastra nome e telefone opcional sem listar/editar clientes, CRM ou modificar vendas.",
+    "Payload exato name:string/phone:string|null chama somente create_customer e AdapterSqliteCustomerStore; preserva texto e validação fica no domínio.",
+    "Telefone ausente é null; telefone informado segue exatamente (DD) 9XXXX-XXXX sem máscara, trim ou normalização; erros são estáticos e não expõem PII.",
+    "Comando usa AppDatabaseWriteLock, persistência transacional existente, recovery após falha e somente allow-create-customer na capability local main.",
+    "Vitest/API, autoridade e testes SQLite temporários cobrem None/Some, inválidos sem escrita, lock, rollback/recovery/retry; teste Windows-only Wry submete formulário real via IPC e confirma customer+audit.",
+    "Quality/build frontend, fmt/clippy/test/audit/build Rust/Tauri, scans locais, review e validadores documentais passam sem alterar thresholds ou adicionar dependência.",
+    "Inspeção visual manual dispensada pela exceção E4 UI-008–UI-016; sem alegação WCAG. CI remoto permanece sem consulta até depois de 29/11/2026; release/readback pendentes e passes permanece false."
+  ],
+  "checks": [
+    "RED antes do BUILD: CustomerForm/customerApi ausentes e autoridade create_customer negada; registrar resultado executado.",
+    "npm run quality; npm run build; fmt/clippy/test debug/release/audit; build Tauri; teste Wry native_ui_submit_creates_customer_through_ipc_and_sqlite.",
+    "Scans locais Gitleaks, OSV, npm audit, Cargo Audit e capabilities Tauri com exceções existentes e hashes registrados; sem CI remoto até 29/11/2026.",
+    "P-REV/P-SEC read-only; project map, work items, evidence states, progress append-only, gitignore e diff check.",
+    "CI source/final e receipt/readback: não consultados nesta etapa; pendentes de retomada após 29/11/2026."
+  ],
+  "evidence": "E3",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Candidato local UI-009 em codex/ui009-customer-20261125: formulário/API React e comando Tauri create_customer usam CUS-005/SQLite, AppDatabaseWriteLock e capability allow-create-customer apenas em main local. Vitest focal 20/20; npm run quality 109/109 em 17 arquivos; frontend build; Rust fmt/clippy/debug/release; build Tauri; Wry oculto UI→IPC→SQLite 1/1; autoridade e fixtures de segurança passaram. Os quatro manifests/lockfiles conservam os hashes auditados na UI-008; resultado Gitleaks do SHA de código será anexado após commit. Revisão focal local sem achado bloqueador. Evidência E3 parcial, status in_progress/passes:false. CI remoto e release/readback pendentes até depois de 29/11/2026 por E4; inspeção visual dispensada, sem alegação WCAG. Riscos: aprovações de dependências vencem 27/11; CUS-005 readback não revalidado; teste nativo sintético/focal não fecha invariantes globais."
+}

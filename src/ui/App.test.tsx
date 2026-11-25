@@ -60,6 +60,16 @@ test("apresenta cadastro de produto na configuração inicial", () => {
   expect(screen.getByRole("button", { name: "Salvar produto" })).toBeTruthy();
 });
 
+test("apresenta cadastro de cliente na configuração inicial", () => {
+  render(<App />);
+
+  expect(
+    screen.getByRole("heading", { name: "Cadastrar cliente", level: 2 }),
+  ).toBeTruthy();
+  expect(screen.getByRole("textbox", { name: "Nome do cliente" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Salvar cliente" })).toBeTruthy();
+});
+
 test("recarrega contas disponiveis apos criar uma conta", async () => {
   const user = userEvent.setup();
   const id = Array.from({ length: 16 }, (_, index) => index + 1);

@@ -49,6 +49,7 @@ fn unselected_capability_cannot_grant_commands() {
         vec![
             "allow-create-account".to_owned(),
             "allow-create-category".to_owned(),
+            "allow-create-customer".to_owned(),
             "allow-create-entry".to_owned(),
             "allow-create-exit".to_owned(),
             "allow-create-product".to_owned(),
@@ -160,9 +161,36 @@ fn product_creation_is_limited_to_the_local_main_webview() {
             .is_none());
     }
 
-    for command in ["create_customer", "create_sale", "plugin:fs|read_text_file"] {
+    for command in ["create_sale", "plugin:fs|read_text_file"] {
         assert!(authority
             .resolve_access(command, "main", "main", &Origin::Local)
+            .is_none());
+    }
+}
+
+#[test]
+fn customer_creation_is_limited_to_the_local_main_webview() {
+    let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+    assert_eq!(context.config().app.windows.len(), 1);
+    assert_eq!(context.config().app.windows[0].label, "main");
+    let authority = context.runtime_authority_mut();
+    let remote = Origin::Remote {
+        url: "https://example.invalid".parse().unwrap(),
+    };
+
+    assert!(authority
+        .resolve_access("create_customer", "main", "main", &Origin::Local)
+        .is_some());
+    assert!(authority
+        .resolve_access("create_customer", "main", "main", &remote)
+        .is_none());
+
+    for (window, webview) in [("other", "other"), ("main", "other")] {
+        assert!(authority
+            .resolve_access("create_customer", window, webview, &Origin::Local)
+            .is_none());
+        assert!(authority
+            .resolve_access("create_customer", window, webview, &remote)
             .is_none());
     }
 }
