@@ -9,6 +9,12 @@ fn main() {
             "create_transfer",
             "create_product",
             "create_customer",
+            "list_sale_catalog",
+            "add_product_sale_item",
+            "add_free_sale_item",
+            "read_sale",
+            "remove_sale_item",
+            "finalize_sale",
             "security_probe_report",
         ]));
     tauri_build::try_build(attributes).expect("TAURI_BUILD_FAILED");

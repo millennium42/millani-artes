@@ -47,6 +47,8 @@ fn unselected_capability_cannot_grant_commands() {
     assert_eq!(
         permissions,
         vec![
+            "allow-add-free-sale-item".to_owned(),
+            "allow-add-product-sale-item".to_owned(),
             "allow-create-account".to_owned(),
             "allow-create-category".to_owned(),
             "allow-create-customer".to_owned(),
@@ -54,7 +56,11 @@ fn unselected_capability_cannot_grant_commands() {
             "allow-create-exit".to_owned(),
             "allow-create-product".to_owned(),
             "allow-create-transfer".to_owned(),
-            "allow-list-accounts".to_owned()
+            "allow-finalize-sale".to_owned(),
+            "allow-list-accounts".to_owned(),
+            "allow-list-sale-catalog".to_owned(),
+            "allow-read-sale".to_owned(),
+            "allow-remove-sale-item".to_owned()
         ]
     );
 }
@@ -192,6 +198,39 @@ fn customer_creation_is_limited_to_the_local_main_webview() {
         assert!(authority
             .resolve_access("create_customer", window, webview, &remote)
             .is_none());
+    }
+}
+
+#[test]
+fn sale_commands_are_limited_to_the_local_main_webview() {
+    let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+    let authority = context.runtime_authority_mut();
+    let remote = Origin::Remote {
+        url: "https://example.invalid".parse().unwrap(),
+    };
+
+    for command in [
+        "list_sale_catalog",
+        "add_product_sale_item",
+        "add_free_sale_item",
+        "read_sale",
+        "remove_sale_item",
+        "finalize_sale",
+    ] {
+        assert!(authority
+            .resolve_access(command, "main", "main", &Origin::Local)
+            .is_some());
+        assert!(authority
+            .resolve_access(command, "main", "main", &remote)
+            .is_none());
+        for (window, webview) in [("other", "other"), ("main", "other")] {
+            assert!(authority
+                .resolve_access(command, window, webview, &Origin::Local)
+                .is_none());
+            assert!(authority
+                .resolve_access(command, window, webview, &remote)
+                .is_none());
+        }
     }
 }
 

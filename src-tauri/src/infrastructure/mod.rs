@@ -4,6 +4,7 @@ pub(crate) mod customer_setup;
 pub(crate) mod entry_setup;
 pub(crate) mod exit_setup;
 pub(crate) mod product_setup;
+pub(crate) mod sale_setup;
 pub(crate) mod transfer_setup;
 
 use std::io::Write;
@@ -35,6 +36,7 @@ pub(crate) fn startup() -> tauri::Result<()> {
             let transfer_store = transfer_setup::initialize_transfer_store_at(&data_dir)?;
             let product_store = product_setup::initialize_product_store_at(&data_dir)?;
             let customer_store = customer_setup::initialize_customer_store_at(&data_dir)?;
+            let sale_store = sale_setup::initialize_sale_store_at(&data_dir)?;
             app.manage(AppDatabaseWriteLock::default());
             app.manage(account_setup::AccountSetupState::new(
                 account_store,
@@ -62,8 +64,9 @@ pub(crate) fn startup() -> tauri::Result<()> {
             ));
             app.manage(customer_setup::CustomerSetupState::new(
                 customer_store,
-                data_dir,
+                data_dir.clone(),
             ));
+            app.manage(sale_setup::SaleSetupState::new(sale_store, data_dir));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -74,7 +77,13 @@ pub(crate) fn startup() -> tauri::Result<()> {
             exit_setup::create_exit,
             transfer_setup::create_transfer,
             product_setup::create_product,
-            customer_setup::create_customer
+            customer_setup::create_customer,
+            sale_setup::list_sale_catalog,
+            sale_setup::add_product_sale_item,
+            sale_setup::add_free_sale_item,
+            sale_setup::read_sale,
+            sale_setup::remove_sale_item,
+            sale_setup::finalize_sale
         ])
         .run(tauri::generate_context!())
 }

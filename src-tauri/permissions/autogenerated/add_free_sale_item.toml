@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-add-free-sale-item"
+description = "Enables the add_free_sale_item command without any pre-configured scope."
+commands.allow = ["add_free_sale_item"]
+
+[[permission]]
+identifier = "deny-add-free-sale-item"
+description = "Denies the add_free_sale_item command without any pre-configured scope."
+commands.deny = ["add_free_sale_item"]

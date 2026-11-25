@@ -7,6 +7,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import * as accountApi from "./accountApi";
 import * as entryApi from "./entryApi";
+import * as saleApi from "./saleApi";
 
 vi.mock("./accountApi", () => ({
   createAccount: vi.fn(),
@@ -21,8 +22,24 @@ vi.mock("./entryApi", () => ({
   createEntry: vi.fn(),
 }));
 
+vi.mock("./saleApi", () => ({
+  listSaleAccounts: vi.fn().mockResolvedValue([]),
+  listSaleCatalog: vi.fn().mockResolvedValue({ products: [], customers: [] }),
+  readSale: vi.fn().mockResolvedValue(null),
+  addProductSaleItem: vi.fn(),
+  addFreeSaleItem: vi.fn(),
+  removeSaleItem: vi.fn(),
+  finalizeSale: vi.fn(),
+}));
+
 beforeEach(() => {
   vi.mocked(entryApi.listAccounts).mockResolvedValue([]);
+  vi.mocked(saleApi.listSaleAccounts).mockResolvedValue([]);
+  vi.mocked(saleApi.listSaleCatalog).mockResolvedValue({
+    products: [],
+    customers: [],
+  });
+  vi.mocked(saleApi.readSale).mockResolvedValue(null);
 });
 
 afterEach(() => {
@@ -68,6 +85,14 @@ test("apresenta cadastro de cliente na configuração inicial", () => {
   ).toBeTruthy();
   expect(screen.getByRole("textbox", { name: "Nome do cliente" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Salvar cliente" })).toBeTruthy();
+});
+
+test("apresenta o carrinho de venda na configuração inicial", () => {
+  render(<App />);
+
+  expect(
+    screen.getByRole("heading", { name: "Montar uma venda", level: 2 }),
+  ).toBeTruthy();
 });
 
 test("recarrega contas disponiveis apos criar uma conta", async () => {

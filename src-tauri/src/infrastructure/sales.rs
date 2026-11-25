@@ -2,6 +2,9 @@ use crate::application::add_free_item::{FreeItemStore, FreeItemWrite};
 use crate::application::add_product_item::{ProductItemWrite, SaleError, SaleStore};
 use crate::application::finalize_sale::{FinalizeSaleWrite, FinalizedSale, SaleFinalizationStore};
 use crate::application::list_month_sales::MonthSaleReadStore;
+use crate::application::list_sale_catalog::{
+    CustomerOption, ProductOption, SaleCatalog, SaleCatalogReadStore,
+};
 use crate::application::remove_sale_item::{RemoveSaleItemWrite, SaleItemRemovalStore};
 use crate::database::{append_audit_event, execute_write_transaction, AuditEvent};
 use crate::domain::{
@@ -369,6 +372,64 @@ impl SaleFinalizationStore for AdapterSqliteSaleStore {
             }
             Err(_) => Err(SaleError::StoreFailed),
         }
+    }
+}
+
+impl SaleCatalogReadStore for AdapterSqliteSaleStore {
+    type Error = ();
+
+    fn read_sale_catalog(&self) -> Result<SaleCatalog, Self::Error> {
+        let connection = self.connection.as_ref().ok_or(())?;
+        let products = {
+            let mut statement = connection
+                .prepare(
+                    "SELECT id, name, description, suggested_price_cents
+                     FROM main.products WHERE is_active = 1 ORDER BY name COLLATE NOCASE, id",
+                )
+                .map_err(|_| ())?;
+            let rows = statement
+                .query_map([], |row| {
+                    let bytes: Vec<u8> = row.get(0)?;
+                    let id = bytes
+                        .try_into()
+                        .map_err(|_| rusqlite::Error::InvalidQuery)?;
+                    Ok(ProductOption {
+                        id,
+                        name: row.get(1)?,
+                        description: row.get(2)?,
+                        suggested_price_cents: row.get(3)?,
+                    })
+                })
+                .map_err(|_| ())?
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|_| ())?;
+            rows
+        };
+        let customers = {
+            let mut statement = connection
+                .prepare("SELECT id, name FROM main.customers ORDER BY name COLLATE NOCASE, id")
+                .map_err(|_| ())?;
+            let rows = statement
+                .query_map([], |row| {
+                    let bytes: Vec<u8> = row.get(0)?;
+                    let id = bytes
+                        .try_into()
+                        .map_err(|_| rusqlite::Error::InvalidQuery)?;
+                    Ok(CustomerOption {
+                        id,
+                        name: row.get(1)?,
+                    })
+                })
+                .map_err(|_| ())?
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|_| ())?;
+            rows
+        };
+
+        Ok(SaleCatalog {
+            products,
+            customers,
+        })
     }
 }
 

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remove-sale-item"
+description = "Enables the remove_sale_item command without any pre-configured scope."
+commands.allow = ["remove_sale_item"]
+
+[[permission]]
+identifier = "deny-remove-sale-item"
+description = "Denies the remove_sale_item command without any pre-configured scope."
+commands.deny = ["remove_sale_item"]

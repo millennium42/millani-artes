@@ -24,7 +24,7 @@
       "capabilities": [
         {
           "identifier": "main-local-deny",
-          "description": "SEC-001 / ADR-021 / ADR-025 / ADR-026 / ADR-027 / ADR-028 / ADR-030 / ADR-031: local main webview; account, category, entry, exit, transfer, product and customer setup commands only. Tests: src/security_tests.rs.",
+          "description": "SEC-001 / ADR-021 / ADR-025 / ADR-026 / ADR-027 / ADR-028 / ADR-030 / ADR-031 / ADR-032: local main webview; account, category, entry, exit, transfer, product, customer and sale setup commands only. Tests: src/security_tests.rs.",
           "local": true,
           "windows": [],
           "permissions": [
@@ -35,7 +35,13 @@
             "allow-create-exit",
             "allow-create-transfer",
             "allow-create-product",
-            "allow-create-customer"
+            "allow-create-customer",
+            "allow-list-sale-catalog",
+            "allow-add-product-sale-item",
+            "allow-add-free-sale-item",
+            "allow-read-sale",
+            "allow-remove-sale-item",
+            "allow-finalize-sale"
           ],
           "webviews": [
             "main"

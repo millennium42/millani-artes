@@ -27,6 +27,7 @@ pub mod application {
     pub mod list_movements;
     pub mod list_payables;
     pub mod list_receivables;
+    pub mod list_sale_catalog;
     pub mod list_today_entries;
     pub mod list_today_exits;
     pub mod mark_obligation_overdue;

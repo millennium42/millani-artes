@@ -6,6 +6,7 @@ import CustomerForm from "./CustomerForm";
 import EntryForm from "./EntryForm";
 import ExitForm from "./ExitForm";
 import ProductForm from "./ProductForm";
+import SaleCart from "./SaleCart";
 import TransferForm from "./TransferForm";
 
 const accountTypes: ReadonlyArray<{ value: AccountTypeKey; label: string }> = [
@@ -191,6 +192,7 @@ export default function App() {
         </section>
         <ProductForm />
         <CustomerForm />
+        <SaleCart />
         <EntryForm accountRefreshKey={accountRefreshKey} />
         <ExitForm accountRefreshKey={accountRefreshKey} />
         <TransferForm accountRefreshKey={accountRefreshKey} />
