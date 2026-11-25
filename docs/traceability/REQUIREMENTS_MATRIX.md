@@ -1079,3 +1079,7 @@ No SHA `1313bc8541aa7081f8cf087ae43c5adb0e655897`, a UI React→IPC→RCV-010 li
 ## UI-012 — recorrências (E3 local; passes:false)
 
 UI-001 e REC-015 são dependências diretas. No SHA `2fcaf601c87a95389bd3ab240f445c9ba64fba19`, a UI cria recorrência fixa/variável com a obrigação inicial, consulta competência, gera obrigação faltante, informa valor variável, marca vencida após vencimento e paga em conta/contexto persistidos. O payload expõe campos mínimos sem saldo nem ID de movimento. React quality 151/151, build, testes Rust release e Wry oculto UI→IPC→SQLite passaram; teste REC-014 de rollback também passou no alvo integral. E3 focal não fecha `INV-REC-001` global, smoke/produção ou WCAG. Cargo Audit bloqueou antes de analisar porque o advisory DB local está sujo; CI/readback remoto pendem por E4.
+
+## UI-013 — devoluções e reembolsos (E2/RECON; passes:false)
+
+UI-001 e RET-013 são dependências diretas. A spec reserva uma tela React→IPC para quantidade retornável, reserva reembolsável e cancelamento integral quitado, reutilizando RET-005–013 sem nova regra financeira/migration. E3 ainda não foi executada. Não alegar INV-RET-001/INV-FIN-005/006/007 global, SMK-008, WCAG ou release. Visual/WCAG e CI/readback remoto seguem as exceções E4.

@@ -123,3 +123,7 @@ ADR-032 adiciona somente `list_sale_catalog`, `add_product_sale_item`, `add_free
 ## UI-011 — contrato de recebimento local planejado
 
 ADR-033 aceita acrescentar apenas `list_open_receivables` e `record_receivable_receipt` com permissões individuais à capability local `main-local-deny` para webview `main`. A listagem retorna IDs, nome do cliente, vencimento e saldo positivo; a escrita reutiliza RCV-010, payload JSON exato e a trava compartilhada. Neste estágio E2, grants, manifest, handler e authority ainda não foram implementados nem verificados. Sem permissões de plugin, filesystem, shell, rede, SQL ou origem remota.
+
+## UI-013 — contrato local de devolução/reembolso planejado
+
+ADR-035 propõe grants individuais apenas para `list_returnable_sales`, `record_sale_return`, `record_sale_refund`, `preview_sale_cancellation` e `cancel_paid_sale`, na capability local `main-local-deny`/webview `main`. O payload usa JSON exato e trava compartilhada; a leitura exclui telefone/saldo de conta e as operações delegam validação transacional a RET. Esta seção é E2: nenhum grant/comando/authority UI-013 foi implementado ou verificado ainda. Sem permissões core/plugin, filesystem, shell, rede, SQL direto ou origem remota.

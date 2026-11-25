@@ -65,3 +65,7 @@ Dois comandos e grants estreitos expõem IDs/nome/vencimento/saldo positivo e re
 ## UI-012 — interface de recorrências (E3 local; passes:false)
 
 Oito comandos e grants explícitos cobrem listagem/criação/geração/valor/vencimento/pagamento somente para `local/main`; testes negam origem remota e webview não selecionado. Parsers validam chaves exatas, IDs e centavos canônicos; erros são estáticos; todos usam `AppDatabaseWriteLock`, com caso focal de lock envenenado sem escrita. A projeção tem dez campos e não retorna movimento, saldo de conta ou telefone; `list_accounts` fornece ID/nome. Wry oculto UI→IPC→SQLite passou 1/1. Gitleaks 8.30.1 no SHA `2fcaf601c87a95389bd3ab240f445c9ba64fba19`: 1.064 commits, 0 findings. Plugin check: 0 detectados. Cargo Audit foi bloqueado antes da análise por `CARGO_DATABASE_DIRTY`; manifests/lockfiles não foram alterados. E3 focal não prova ataque remoto real nem segurança geral; visual/WCAG e CI/readback ficam adiados por E4.
+
+## UI-013 — devoluções e reembolsos (planejado E2)
+
+A proposta limita a listagem a snapshots/quantidades/reservas necessárias, adiciona comandos de devolução, reembolso e cancelamento com payload exato e grants individuais local/main. Não expõe telefone, saldo de conta, movimentos ou erros internos. Parser, authority, trava, retorno ambíguo e atomicidade ainda precisam ser verificados localmente; sem alegação de segurança geral. Visual/WCAG e CI/readback adiados por E4.

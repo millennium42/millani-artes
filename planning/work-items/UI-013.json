@@ -1,0 +1,26 @@
+{
+  "id": "UI-013",
+  "title": "devoluções e reembolsos",
+  "specPath": "planning/specs/UI-013.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "RET-013"],
+  "acceptanceCriteria": [
+    "Listar vendas finalizadas não canceladas com quantidade retornável ou saldo reembolsável, sem telefone ou saldo de conta.",
+    "Registrar devolução parcial usando os cálculos RET existentes; a devolução reduz o devido ou reserva excedente, sem criar saída.",
+    "Registrar reembolso parcial limitado à reserva restante, com conta e contexto explícitos; criar saída/auditoria exatamente uma vez.",
+    "Pré-visualizar e confirmar cancelamento integral apenas de venda quitada, com uma conta para todos os reembolsos e contexto explícito por rota.",
+    "Parser JSON exato, IDs e centavos canônicos, erros estáticos, AppDatabaseWriteLock e grants individuais apenas local/main.",
+    "React/API, SQLite file-backed, authority e Wry oculto cobrem atualização, stale preview, rejeição e atomicidade/rollback sem escrita parcial.",
+    "Checks locais frontend/Rust/Tauri/security/documentos passam sem threshold menor ou dependência nova; visual/WCAG dispensadas por EXC-UI-008-016-VISUAL e CI/readback remotos adiados por EXC-UI-008-016-REMOTE-GATES-DEFERRED.",
+    "Manter in_progress/E3/passes:false até CI source/final e receipt/readback posteriores; sem release, SMK-008 ou invariantes globais."
+  ],
+  "checks": [
+    "RECON local na branch codex/ui013-return-20261125 a partir do HEAD 83ab5c1451d912d1310759e1823aada7132ec3b5; CI remoto não consultado por E4.",
+    "UI-001, RET-005–RET-013, regras comerciais, invariantes, migrações 010–017, casos de uso/adapters, trava, capability e padrões React inspecionados.",
+    "RECON: UI/API/comandos/grants de devolução e reembolso ausentes; use cases de devolução, reembolso e cancelamento já existentes."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Reserva de paths definida antes do RED/BUILD. A UI reutiliza RET-006/007/010/012/013; não adiciona política financeira, schema ou dependência. Visual/WCAG e CI/readback remoto adiados por E4."
+}

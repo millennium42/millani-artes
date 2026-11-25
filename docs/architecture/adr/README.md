@@ -10,3 +10,4 @@ ADRs aceitos registram contexto, decisão, alternativas, consequências, riscos 
 - [ADR-032 — carrinho de venda local](ADR-032-ui010-sale-cart.md): catálogo mínimo, comandos Tauri estreitos e integração com SAL-020 para UI-010.
 - [ADR-033 — recebimento local de pendências](ADR-033-ui011-receivable-receipt.md): leitura mínima e recebimento atômico pela interface local para UI-011.
 - [ADR-034 — interface local de recorrências](ADR-034-ui012-recurrences.md): competência explícita e transições pelas operações existentes para UI-012.
+- [ADR-035 — interface local de devoluções e reembolsos](ADR-035-ui013-returns-refunds.md): devolução, reserva/reembolso e cancelamento explícito pelas operações RET existentes para UI-013.

@@ -332,3 +332,7 @@ O teste SQLite file-backed finaliza venda com item de produto e item livre, paga
 ## UI-012 — recorrências (E3 local; passes:false)
 
 O teste Wry oculto React→IPC→SQLite provou criação de recorrência fixa e obrigação, pagamento pela conta selecionada, estado `paid` e uma única saída com conta/valor/contexto exatos. Testes file-backed cobrem criação fixa/variável, competência sem obrigação, valor, vencido, pagamento repetido, duplicidade de geração, parser e lock envenenado; integração REC-014 cobre rollback. REC-015 permanece autoridade de não duplicação. Evidência focal no SHA `2fcaf601c87a95389bd3ab240f445c9ba64fba19`; não fecha `INV-REC-001` globalmente nem outras origens/processos, SMK-007/009 ou produção.
+
+### UI-013 — devoluções e reembolsos (planejado E2)
+
+RET-005/006/007/010/012/013 são os oráculos existentes: restante por item, dívida antes de excedente, reembolso parcial limitado, saída única por conta/contexto, cancelamento integral quitado e rollback. RED/BUILD ainda não executados; plano pede SQLite file-backed de retorno/reserva/cancelamento, stale preview e Wry oculto. Sem fechamento de INV-RET-001 ou INV-FIN-005/006/007 global, SMK-008, CI/readback ou produção.
