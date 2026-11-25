@@ -1,0 +1,25 @@
+{
+  "id": "UI-016",
+  "title": "rótulos, contraste focal e reflow do dashboard",
+  "specPath": "planning/specs/UI-016.md",
+  "status": "in_progress",
+  "dependencies": ["UI-002", "UI-014"],
+  "acceptanceCriteria": [
+    "Dashboard preserva nomes acessíveis e semântica de títulos e pares dt/dd para os oito indicadores.",
+    "Borda dos cartões do dashboard passa a usar token existente de contraste mais forte sem alterar a paleta geral ou declarar WCAG.",
+    "Cabeçalho do dashboard pode quebrar quando o espaço horizontal é reduzido; texto e valores mantêm wrapping defensivo.",
+    "Quality e build frontend passam sem novos pacotes ou threshold reduzido.",
+    "Manter in_progress/E3/passes:false; visual/medição de layout e CI/readback remoto ficam dispensados/adiados por E4."
+  ],
+  "checks": [
+    "RECON local na branch codex/ui016-labels-contrast-overflow-20261125, base commitada 712361469406778766f046c2d576142626344aaf.",
+    "Shell/forms inspecionados: labels referenciam IDs e testes consultam nomes; Dashboard usa heading, botão nomeado e dt/dd.",
+    "Contraste calculado da borda d8d4cc: 1,48:1 sobre branco e 1,35:1 sobre fundo da página; token existente 6b7280: 4,83:1 e 4,40:1 respectivamente.",
+    "Risco estático identificado: dashboard-header usa flex sem wrap; sem medida real de viewport por decisão E4.",
+    "Sem alteração a backend, API, IPC, regra de dinheiro, capability, migration ou dependência; CI remoto não consultado."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Escopo exclusivo do dashboard de UI-014; labels de formulários continuam cobertos por seus próprios itens. Sem captura/visual, scrollWidth, WCAG geral ou CI/readback remoto por E4."
+}
