@@ -13,13 +13,16 @@
   ],
   "checks": [
     "RECON local na branch codex/ui016-labels-contrast-overflow-20261125, base commitada 712361469406778766f046c2d576142626344aaf.",
+    "BUILD focal no commit 7b17490352d3c6b0e8c5e2782ff353353aa77d42: dashboard-header pode quebrar; botão limita largura; borda de cartão usa token 6b7280.",
     "Shell/forms inspecionados: labels referenciam IDs e testes consultam nomes; Dashboard usa heading, botão nomeado e dt/dd.",
     "Contraste calculado da borda d8d4cc: 1,48:1 sobre branco e 1,35:1 sobre fundo da página; token existente 6b7280: 4,83:1 e 4,40:1 respectivamente.",
     "Risco estático identificado: dashboard-header usa flex sem wrap; sem medida real de viewport por decisão E4.",
+    "RED/VERIFY: assert CSS focal detectou flex-wrap e borda ausentes antes do BUILD e passou depois; não é teste de layout/scrollWidth.",
+    "npm run quality passou em 28 arquivos/174 testes, 91,12/86,48/92,16/93,48; npm run build passou.",
     "Sem alteração a backend, API, IPC, regra de dinheiro, capability, migration ou dependência; CI remoto não consultado."
   ],
-  "evidence": "E2",
+  "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "Escopo exclusivo do dashboard de UI-014; labels de formulários continuam cobertos por seus próprios itens. Sem captura/visual, scrollWidth, WCAG geral ou CI/readback remoto por E4."
+  "notes": "Escopo exclusivo do dashboard de UI-014; labels de formulários continuam cobertos por seus próprios itens. Código commitado em 7b17490352d3c6b0e8c5e2782ff353353aa77d42. Mantém in_progress/E3/passes:false: sem captura/visual, scrollWidth, WCAG geral ou CI/readback remoto por E4."
 }

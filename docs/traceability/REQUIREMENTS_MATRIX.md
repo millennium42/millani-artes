@@ -1004,9 +1004,9 @@ SECURITY local na base: Cargo Audit 422 dependências/zero vulnerabilidades/dois
 
 [Spec](../../planning/specs/UI-015.md), [work item](../../planning/work-items/UI-015.json) e [handoff](../../planning/handoffs/UI-015.md). O código focal `74987f1cfa0d22e3f81647d345f4ed373ce99e94` alinha o nome acessível pendente de EntryForm/ExitForm com TransferForm; RED confirmou a falta e testes conferem botão desabilitado, status anunciado e submissão única. UI-005/006/007 mantêm estados de carregamento, vazio/insuficiente, erro/retry e atualização em segundo plano; seus testes existentes exercitam preservação de campos/foco. `npm run quality` passou 174/174 (91,12/86,48/92,16/93,48), build passou. Sem mudança financeira/IPC; visual/WCAG e CI/readback remoto omitidos por E4. Manter `in_progress/E3/passes:false`.
 
-## UI-016 — semântica, contraste focal e reflow do dashboard (E2 recon)
+## UI-016 — semântica, contraste focal e reflow do dashboard (E3 local; in_progress/passes:false)
 
-[Spec](../../planning/specs/UI-016.md), [work item](../../planning/work-items/UI-016.json) e [handoff](../../planning/handoffs/UI-016.md). Labels e nomes do dashboard já têm estrutura semântica; borda `#d8d4cc` dos cards contrasta 1,48:1 no branco; dashboard-header não quebra flex. Reserva local limita-se a reforçar essa borda pelo token existente e permitir wrapping do header. Visual, medida real de layout e WCAG ficam dispensados por E4.
+[Spec](../../planning/specs/UI-016.md), [work item](../../planning/work-items/UI-016.json) e [handoff](../../planning/handoffs/UI-016.md). Código local `7b17490352d3c6b0e8c5e2782ff353353aa77d42`: labels/nomes semânticos do dashboard protegidos em teste, cartões usam `#6b7280` (4,83:1 no branco) e header flex aceita wrap. Assert CSS focal não mede viewport/scrollWidth. Quality 174/174 (91,12/86,48/92,16/93,48) e build passaram. Visual, medida real de layout, WCAG geral e CI/readback remoto dispensados/adiados por E4; manter `in_progress/E3/passes:false`.
 
 ## DSH-010 — projeções sem escrita (liberado individualmente B6 E3)
 
