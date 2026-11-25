@@ -53,9 +53,14 @@ h2 {
 
 .dashboard-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.dashboard-header > div {
+  min-width: 0;
 }
 
 .dashboard-grid {
@@ -68,7 +73,7 @@ h2 {
 .dashboard-card {
   min-width: 0;
   padding: 0.8rem;
-  border: 1px solid #d8d4cc;
+  border: 1px solid #6b7280;
   border-radius: 0.45rem;
   background: #fff;
 }
@@ -163,7 +168,8 @@ button:disabled {
 
 .dashboard-header button {
   width: auto;
-  flex: 0 0 auto;
+  max-width: 100%;
+  flex: 0 1 auto;
 }
 
 :focus-visible {

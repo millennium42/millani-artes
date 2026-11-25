@@ -46,6 +46,24 @@ test("mostra as nove projeções DSH com moeda legível", async () => {
   ]) {
     expect(await screen.findByText(label)).toBeTruthy();
   }
+  expect(
+    screen.getByRole("heading", { name: "Resumo financeiro", level: 2 }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("heading", { name: "Saldo por conta", level: 3 }),
+  ).toBeTruthy();
+  for (const label of [
+    "Saldo total",
+    "Entradas de hoje",
+    "Saídas de hoje",
+    "Vendas brutas do mês",
+    "A receber",
+    "A pagar",
+    "Resultado da Fábrica",
+    "Gastos da Casa",
+  ]) {
+    expect(screen.getByText(label).tagName).toBe("DT");
+  }
   expect(screen.getByText("Conta sintética")).toBeTruthy();
   expect(screen.getByText("Saldo total").nextElementSibling?.textContent).toBe(
     "R$ 102,25",
