@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-create-variable-recurrence"
+description = "Enables the create_variable_recurrence command without any pre-configured scope."
+commands.allow = ["create_variable_recurrence"]
+
+[[permission]]
+identifier = "deny-create-variable-recurrence"
+description = "Denies the create_variable_recurrence command without any pre-configured scope."
+commands.deny = ["create_variable_recurrence"]

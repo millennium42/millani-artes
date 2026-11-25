@@ -54,15 +54,23 @@ fn unselected_capability_cannot_grant_commands() {
             "allow-create-customer".to_owned(),
             "allow-create-entry".to_owned(),
             "allow-create-exit".to_owned(),
+            "allow-create-fixed-recurrence".to_owned(),
             "allow-create-product".to_owned(),
             "allow-create-transfer".to_owned(),
+            "allow-create-variable-recurrence".to_owned(),
             "allow-finalize-sale".to_owned(),
+            "allow-generate-fixed-obligation".to_owned(),
+            "allow-generate-variable-obligation".to_owned(),
             "allow-list-accounts".to_owned(),
             "allow-list-open-receivables".to_owned(),
+            "allow-list-recurrence-period".to_owned(),
             "allow-list-sale-catalog".to_owned(),
+            "allow-mark-obligation-overdue".to_owned(),
+            "allow-pay-recurrence".to_owned(),
             "allow-read-sale".to_owned(),
             "allow-record-receivable-receipt".to_owned(),
-            "allow-remove-sale-item".to_owned()
+            "allow-remove-sale-item".to_owned(),
+            "allow-supply-obligation-amount".to_owned()
         ]
     );
 }
@@ -101,6 +109,44 @@ fn create_account_command_is_limited_to_the_local_main_webview() {
         assert!(authority
             .resolve_access(command, "main", "main", &Origin::Local)
             .is_none());
+    }
+}
+
+#[test]
+fn recurrence_commands_are_limited_to_the_local_main_webview() {
+    let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+    let authority = context.runtime_authority_mut();
+    let remote = Origin::Remote {
+        url: "https://example.invalid".parse().unwrap(),
+    };
+    for command in [
+        "list_recurrence_period",
+        "create_fixed_recurrence",
+        "create_variable_recurrence",
+        "generate_fixed_obligation",
+        "generate_variable_obligation",
+        "supply_obligation_amount",
+        "mark_obligation_overdue",
+        "pay_recurrence",
+    ] {
+        assert!(
+            authority
+                .resolve_access(command, "main", "main", &Origin::Local)
+                .is_some(),
+            "RECURRENCE_LOCAL_COMMAND_DENIED: {command}"
+        );
+        assert!(
+            authority
+                .resolve_access(command, "main", "main", &remote)
+                .is_none(),
+            "RECURRENCE_REMOTE_COMMAND_ALLOWED: {command}"
+        );
+        assert!(
+            authority
+                .resolve_access(command, "other", "other", &Origin::Local)
+                .is_none(),
+            "RECURRENCE_OTHER_WEBVIEW_COMMAND_ALLOWED: {command}"
+        );
     }
 }
 

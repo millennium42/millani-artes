@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-recurrence-period"
+description = "Enables the list_recurrence_period command without any pre-configured scope."
+commands.allow = ["list_recurrence_period"]
+
+[[permission]]
+identifier = "deny-list-recurrence-period"
+description = "Denies the list_recurrence_period command without any pre-configured scope."
+commands.deny = ["list_recurrence_period"]

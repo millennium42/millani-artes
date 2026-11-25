@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pay-recurrence"
+description = "Enables the pay_recurrence command without any pre-configured scope."
+commands.allow = ["pay_recurrence"]
+
+[[permission]]
+identifier = "deny-pay-recurrence"
+description = "Denies the pay_recurrence command without any pre-configured scope."
+commands.deny = ["pay_recurrence"]

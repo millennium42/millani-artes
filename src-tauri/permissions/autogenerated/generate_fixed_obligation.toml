@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-generate-fixed-obligation"
+description = "Enables the generate_fixed_obligation command without any pre-configured scope."
+commands.allow = ["generate_fixed_obligation"]
+
+[[permission]]
+identifier = "deny-generate-fixed-obligation"
+description = "Denies the generate_fixed_obligation command without any pre-configured scope."
+commands.deny = ["generate_fixed_obligation"]

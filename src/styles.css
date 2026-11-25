@@ -201,6 +201,45 @@ button:disabled {
   font-size: 1.1rem;
 }
 
+.recurrence-period,
+.recurrence-fields {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.recurrence-account {
+  margin-block: 0.8rem;
+}
+
+.recurrence-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recurrence-list li {
+  display: grid;
+  gap: 0.65rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid #d8d4cc;
+}
+
+.recurrence-list h3,
+.recurrence-list p {
+  margin: 0;
+}
+
+.recurrence-list p + p {
+  margin-block-start: 0.3rem;
+}
+
+.recurrence-row-action {
+  display: grid;
+  gap: 0.45rem;
+}
+
 @media (min-width: 600px) {
   header {
     padding: 1rem 1.5rem;
@@ -211,6 +250,14 @@ button:disabled {
   }
 
   .sale-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recurrence-period {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recurrence-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

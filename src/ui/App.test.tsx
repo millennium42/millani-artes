@@ -8,6 +8,7 @@ import App from "./App";
 import * as accountApi from "./accountApi";
 import * as entryApi from "./entryApi";
 import * as receivableApi from "./receivableApi";
+import * as recurrenceApi from "./recurrenceApi";
 import * as saleApi from "./saleApi";
 
 vi.mock("./accountApi", () => ({
@@ -28,6 +29,17 @@ vi.mock("./receivableApi", () => ({
   recordReceivableReceipt: vi.fn(),
 }));
 
+vi.mock("./recurrenceApi", () => ({
+  createFixedRecurrence: vi.fn(),
+  createVariableRecurrence: vi.fn(),
+  generateFixedObligation: vi.fn(),
+  generateVariableObligation: vi.fn(),
+  listRecurrencePeriod: vi.fn(),
+  markObligationOverdue: vi.fn(),
+  payRecurrence: vi.fn(),
+  supplyObligationAmount: vi.fn(),
+}));
+
 vi.mock("./saleApi", () => ({
   listSaleAccounts: vi.fn().mockResolvedValue([]),
   listSaleCatalog: vi.fn().mockResolvedValue({ products: [], customers: [] }),
@@ -42,6 +54,7 @@ beforeEach(() => {
   vi.mocked(entryApi.listAccounts).mockResolvedValue([]);
   vi.mocked(receivableApi.listOpenReceivables).mockResolvedValue([]);
   vi.mocked(receivableApi.recordReceivableReceipt).mockResolvedValue(undefined);
+  vi.mocked(recurrenceApi.listRecurrencePeriod).mockResolvedValue([]);
   vi.mocked(saleApi.listSaleAccounts).mockResolvedValue([]);
   vi.mocked(saleApi.listSaleCatalog).mockResolvedValue({
     products: [],
@@ -144,7 +157,7 @@ test("recarrega contas disponiveis apos criar uma conta", async () => {
   expect(
     await screen.findAllByRole("option", { name: "Conta sintética" }),
   ).toHaveLength(2);
-  expect(entryApi.listAccounts).toHaveBeenCalledTimes(8);
+  expect(entryApi.listAccounts).toHaveBeenCalledTimes(10);
 });
 
 test("apresenta o formulário de saída na configuração inicial", async () => {

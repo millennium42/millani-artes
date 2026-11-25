@@ -24,7 +24,7 @@
       "capabilities": [
         {
           "identifier": "main-local-deny",
-          "description": "SEC-001 / ADR-021 / ADR-025 / ADR-026 / ADR-027 / ADR-028 / ADR-030 / ADR-031 / ADR-032 / ADR-033: local main webview; account, category, entry, exit, transfer, product, customer, sale and receivable setup commands only. Tests: src/security_tests.rs.",
+          "description": "SEC-001 / ADR-021 / ADR-025 / ADR-026 / ADR-027 / ADR-028 / ADR-030 / ADR-031 / ADR-032 / ADR-033 / ADR-034: local main webview; account, category, entry, exit, transfer, product, customer, sale, receivable and recurrence commands only. Tests: src/security_tests.rs.",
           "local": true,
           "windows": [],
           "permissions": [
@@ -43,6 +43,14 @@
             "allow-remove-sale-item",
             "allow-finalize-sale",
             "allow-list-open-receivables",
+            "allow-list-recurrence-period",
+            "allow-create-fixed-recurrence",
+            "allow-create-variable-recurrence",
+            "allow-generate-fixed-obligation",
+            "allow-generate-variable-obligation",
+            "allow-supply-obligation-amount",
+            "allow-mark-obligation-overdue",
+            "allow-pay-recurrence",
             "allow-record-receivable-receipt"
           ],
           "webviews": [

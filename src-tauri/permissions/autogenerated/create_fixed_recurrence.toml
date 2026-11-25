@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-create-fixed-recurrence"
+description = "Enables the create_fixed_recurrence command without any pre-configured scope."
+commands.allow = ["create_fixed_recurrence"]
+
+[[permission]]
+identifier = "deny-create-fixed-recurrence"
+description = "Denies the create_fixed_recurrence command without any pre-configured scope."
+commands.deny = ["create_fixed_recurrence"]

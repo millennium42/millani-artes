@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mark-obligation-overdue"
+description = "Enables the mark_obligation_overdue command without any pre-configured scope."
+commands.allow = ["mark_obligation_overdue"]
+
+[[permission]]
+identifier = "deny-mark-obligation-overdue"
+description = "Denies the mark_obligation_overdue command without any pre-configured scope."
+commands.deny = ["mark_obligation_overdue"]

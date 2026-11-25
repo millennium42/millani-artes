@@ -5,6 +5,7 @@ pub(crate) mod entry_setup;
 pub(crate) mod exit_setup;
 pub(crate) mod product_setup;
 pub(crate) mod receivable_setup;
+pub(crate) mod recurrence_setup;
 pub(crate) mod sale_setup;
 pub(crate) mod transfer_setup;
 
@@ -41,6 +42,7 @@ pub(crate) fn startup() -> tauri::Result<()> {
             let receivable_store =
                 receivable_setup::initialize_receivable_receipt_store_at(&data_dir)?;
             let receivable_reader = account_setup::initialize_database_at(&data_dir)?;
+            let recurrence_state = recurrence_setup::initialize_recurrence_setup_at(&data_dir)?;
             app.manage(AppDatabaseWriteLock::default());
             app.manage(account_setup::AccountSetupState::new(
                 account_store,
@@ -79,6 +81,7 @@ pub(crate) fn startup() -> tauri::Result<()> {
                 receivable_reader,
                 data_dir,
             ));
+            app.manage(recurrence_state);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -97,7 +100,15 @@ pub(crate) fn startup() -> tauri::Result<()> {
             sale_setup::remove_sale_item,
             sale_setup::finalize_sale,
             receivable_setup::list_open_receivables,
-            receivable_setup::record_receivable_receipt
+            receivable_setup::record_receivable_receipt,
+            recurrence_setup::list_recurrence_period,
+            recurrence_setup::create_fixed_recurrence,
+            recurrence_setup::create_variable_recurrence,
+            recurrence_setup::generate_fixed_obligation,
+            recurrence_setup::generate_variable_obligation,
+            recurrence_setup::supply_obligation_amount,
+            recurrence_setup::mark_obligation_overdue,
+            recurrence_setup::pay_recurrence
         ])
         .run(tauri::generate_context!())
 }

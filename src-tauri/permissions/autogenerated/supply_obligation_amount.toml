@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-supply-obligation-amount"
+description = "Enables the supply_obligation_amount command without any pre-configured scope."
+commands.allow = ["supply_obligation_amount"]
+
+[[permission]]
+identifier = "deny-supply-obligation-amount"
+description = "Denies the supply_obligation_amount command without any pre-configured scope."
+commands.deny = ["supply_obligation_amount"]
