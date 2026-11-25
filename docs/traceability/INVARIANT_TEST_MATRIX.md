@@ -322,3 +322,6 @@ Vitest testa caller e estados da UI; os mocks de `invoke` isolados não provam i
 
 `customer_setup_tests.rs` e Wry oculto verificam que cadastrar cliente acrescenta exatamente um registro de cliente e um `customer_create` em SQLite temporário, mantendo `movements`, `sales` e `receivables` vazias. Isso é uma asserção focal da operação, não fecha INV-SAL-002, INV-FIN-* ou qualquer invariável global. Rejeições de payload, nome/telefone, lock envenenado e falha de auditoria permanecem sem escrita parcial; recovery/retry volta a criar cliente + auditoria.
 *** End of File
+## UI-010 — venda/carrinho (planejado E2)
+
+Oráculo planejado reutiliza SAL-020: venda finalizada, entradas exatamente alocadas por conta/contexto, residual calculado e um recebível com cliente/vencimento em uma transação. O saldo segue projeção, não a UI. Nenhuma invariável financeira é fechada por este registro de plano; aguardam execução local e decisão temporal para o campo `due_at_ms`.

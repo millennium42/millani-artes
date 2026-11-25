@@ -1069,3 +1069,6 @@ Limites: teste Wry é oculto, sintético, focal e executado explicitamente fora 
 
 UI-009 conecta formulário React → `create_customer` → CUS-005/SQLite. Testes provam nome/telefone literais, telefone ausente como `null`, cliente + `customer_create` audit atômicos, erros sem PII e ausência de escrita para payload/validação inválidos. Wry oculto passou 1/1 com dados e perfil temporários; contagens confirmaram cliente/auditoria e nenhum movimento, venda ou recebível. Isso não prova vínculo de cliente a uma venda/pendência, UI de seleção, SMK-005, fechamento de INV-SAL-002, segurança geral ou WCAG; ver [spec](../../planning/specs/UI-009.md) e [handoff](../../planning/handoffs/UI-009.md). `passes:false`; CI source/final e recibo/readback pendentes por E4.
 *** End of File
+## UI-010 — carrinho de venda (E2 planejado)
+
+UI-010 pretende conectar catalog mínimo, snapshots de produto/item livre, pagamentos iniciais e residual ao SAL-020. Até o checkpoint de RECON não há interface/comandos Tauri para venda; sem prova UI→IPC→SQLite, uso de dados, SMK-005 ou INV-SAL-001/002/003/005/006/007 pela tela. Conversão de `due_at_ms` aguarda decisão humana. Evidência operacional só será publicada após execução local.

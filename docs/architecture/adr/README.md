@@ -7,3 +7,4 @@ ADRs aceitos registram contexto, decisão, alternativas, consequências, riscos 
 - [ADR-029 — registro de transferência pela interface](ADR-029-ui007-transfer-form.md): comando Tauri create_transfer e capability local mínima para UI-007.
 - [ADR-030 — cadastro de produto pela interface](ADR-030-ui008-product-form.md): contrato do comando create_product e capability local mínima para UI-008.
 - [ADR-031 — cadastro de cliente pela interface](ADR-031-ui009-customer-form.md): payload mínimo, integração CUS-005 e capability local para UI-009.
+- [ADR-032 — carrinho de venda local](ADR-032-ui010-sale-cart.md): catálogo mínimo, comandos Tauri estreitos e integração com SAL-020 para UI-010.

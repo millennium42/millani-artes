@@ -1,0 +1,28 @@
+{
+  "id": "UI-010",
+  "title": "carrinho de venda",
+  "specPath": "planning/specs/UI-010.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "UI-008", "UI-009", "SAL-020"],
+  "acceptanceCriteria": [
+    "Carrinho acrescenta snapshots de produtos ativos ou itens livres, aceita quantity inteira/preço/desconto existentes e remove linhas de venda aberta.",
+    "Catálogo retorna somente produtos ativos, clientes ID/nome e usa list_accounts; phone/saldos/auditoria não são expostos.",
+    "Pagamentos iniciais zero ou mais, cada um com conta, valor e contexto próprio; residual positivo exige cliente/vencimento e SAL-020 calcula o devido.",
+    "Requests JSON exatos, i64 textuais, erros estáticos, AppDatabaseWriteLock e somente seis comandos na capability local main.",
+    "Rascunho aberto reidrata por ID sem duplicar linha/finalização; Wry oculto UI→IPC→SQLite comprova snapshot, pagamentos, residual/recebível e audit.",
+    "Vitest, Rust file-backed/authority, quality/build/frontend, Rust fmt/clippy/test/audit/build Tauri, security, review e validadores passam sem threshold/dependência nova.",
+    "Conversão visual de vencimento aguarda decisão humana; depois registrar regra em BUSINESS_RULES e spec antes de concluir UI.",
+    "Inspeção visual dispensada por E4 UI-008–UI-016; sem WCAG. Não consultar CI remoto até depois de 29/11/2026; manter passes:false e receipt pendente."
+  ],
+  "checks": [
+    "RECON de UI-001, SAL-020, dados catálogo e callers concluída; due date semantic decision request pendente.",
+    "RED focal antes de BUILD; Vitest/UI/API/saleInput; SQLite file-backed, authority e teste Wry oculto.",
+    "npm run quality/build; Rust fmt/clippy/debug/release/audit; build Tauri; scanners/fixtures aplicáveis.",
+    "Review read-only focal; spec, work item, matrices, handoff, roadmap, progress append-only; validators/map/gitignore/diff.",
+    "CI remoto e readback não consultados por E4; pendentes até depois de 29/11/2026."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": true,
+  "passes": false,
+  "notes": "RECON E2 em codex/ui010-sale-cart-20261125, base 27ed5450. UI-001/SAL-020 registrados como dependências em artefatos locais; nenhum CI remoto foi consultado por E4. Base técnica tem add/read/remove/finalize sale use cases e SQLite AdapterSqliteSaleStore; faltam catálogo products/customers, Tauri commands e UI cart. Pendência humana: semântica date→due_at_ms na pendência de venda; pergunta enviada em 25/11/2026. Sem implementação iniciada. UI-008/009 seguem passes:false mas E4 permite sequência local."
+}
