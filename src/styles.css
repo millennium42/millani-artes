@@ -47,6 +47,65 @@ h2 {
   border-block-start: 1px solid #d8d4cc;
 }
 
+.dashboard {
+  margin-block: 1.25rem 1.75rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #d8d4cc;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+.dashboard-card dt {
+  color: #414b56;
+  font-size: 0.875rem;
+}
+
+.dashboard-card dd {
+  margin: 0.35rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-accounts {
+  margin-block-start: 1rem;
+}
+
+.dashboard-accounts ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-accounts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-block-end: 1px solid #d8d4cc;
+}
+
 .intro {
   margin: 0 0 0.75rem;
 }
@@ -102,6 +161,11 @@ button:disabled {
   cursor: wait;
 }
 
+.dashboard-header button {
+  width: auto;
+  flex: 0 0 auto;
+}
+
 :focus-visible {
   outline: 3px solid #005fcc;
   outline-offset: 2px;
@@ -154,6 +218,17 @@ button:disabled {
 
 .receivable-option span {
   font-weight: 400;
+}
+
+.dashboard-accounts li span,
+.dashboard-accounts li strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-accounts li strong {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
 }
 
 .sale-items {

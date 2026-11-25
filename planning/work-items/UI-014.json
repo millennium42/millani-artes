@@ -5,22 +5,26 @@
   "status": "in_progress",
   "dependencies": ["UI-001", "DSH-010"],
   "acceptanceCriteria": [
-    "Exibir total e saldos por conta, entradas/saídas do dia, venda bruta do mês, a receber/a pagar, resultado da Fábrica e gastos da Casa via projeções DSH existentes.",
-    "Exibir valores monetários formatados em React a partir de strings canônicas; não introduzir cálculos financeiros de produto.",
-    "Carregar ao abrir e atualizar explicitamente por uma única API/IPC de leitura, sem retry automático nem escrita.",
-    "Parser exato, erros estáticos, conexão query_only e grant individual apenas main local/webview main.",
-    "Vitest API/componente, Rust file-backed, autoridade e Wry funcional oculto quando suportado cobrem a jornada, sem screenshot.",
-    "Checks locais frontend/Rust/Tauri/security/documentos passam sem reduzir thresholds/dependências; gates visuais/remotos seguem EXC-UI-008-016.",
-    "Manter in_progress/E3/passes:false até CI source/final e receipt/readback posteriores; não declarar release ou invariantes globais."
+    "Exibir saldo total e por conta, entradas/saídas de hoje, venda bruta do mês, a receber/a pagar, resultado da Fábrica e gastos da Casa pelas projeções DSH existentes.",
+    "Formatar no React strings canônicas de centavos sem introduzir regras ou cálculos financeiros novos; não enviar IDs de conta à tela.",
+    "Carregar ao abrir e atualizar explicitamente por uma única API/IPC de leitura, sem retry automático nem escrita financeira.",
+    "Validar forma exata, sinal e limites i64 na resposta; erros estáticos, conexões query_only e grant só para main local/webview main.",
+    "Vitest API/componente, Rust file-backed e authority cobrem a nova fronteira; Wry oculto pode confirmar a jornada quando a execução nativa local completar, sem screenshot.",
+    "Checks locais frontend/Rust/Tauri/security/documentos passam sem reduzir thresholds/dependências; visual/WCAG é dispensada e CI/readback remoto é adiado por EXC-UI-008-016.",
+    "Manter in_progress/E3/passes:false sem declarar release, CI remoto, invariantes globais ou produção."
   ],
   "checks": [
-    "RECON na branch codex/ui014-dashboard-20261125, HEAD c1cae9a3; CI remoto não consultado por E4.",
-    "UI-001, DSH-001..010, projeções, adapters, regras de data BR UTC−3 fixo, DSH-010 query_only, App shell, Tauri authority/capabilities e padrões React inspecionados.",
-    "RED/BUILD/TEST/SECURITY/REVIEW/VERIFY/CI/LEARN ainda não executados; nenhum teste executado nesta RECON.",
-    "Sem snapshot/inspeção visual, sem query de CI remoto e sem dependência/migration planejada."
+    "RECON na branch codex/ui014-dashboard-20261125, base 0f43f6c4295b78ada0ca40cea709bdb7d98075fd; código deste item no tree f3cef0e8f81778d351d25ff0440f0eb44267d9d6; CI remoto não consultado por E4.",
+    "RED reproduziu UI/API ausentes (Vitest), comando/estado backend ausentes (Cargo) e authority sem grant. BUILD adicionou painel React, parser estrito, comando Tauri somente leitura com query_only, grant individual e teste local/main.",
+    "Frontend: npm run quality passou em 28 arquivos/174 testes; cobertura statements 90,99%, branches 86,26%, functions 92,16%, lines 93,48%. npm run build passou.",
+    "Rust: fmt --check, Clippy --all-targets -D warnings e Cargo test serial --all-targets passaram: lib 353/353, binário 71 passed/7 ignored, SQLite harness 284/284. O teste de authority do dashboard passou 1/1; testes file-backed cobrem projeções query_only e erro estático.",
+    "Uma execução paralela --all-targets falhou uma vez em teste preexistente de devolução que espera diretório temporário ausente; o teste isolado passou 1/1, a suíte do binário passou 71/71 aplicáveis e a suíte serial completa passou. A causa raiz não foi demonstrada.",
+    "Cargo Audit no src-tauri/Cargo.lock: 422 dependências, 0 vulnerabilidades e 3 avisos herdados permitidos (chrono/proc-macro-error sem manutenção; glib soundness). check_tauri_plugins.py passou com 0 plugins.",
+    "Wry oculto foi tentado duas vezes; o monitor encerrou o app aos 35 s e 90 s, e a leitura final mostrou status dashboard-loaded com exit code 1. Não contar como prova funcional nativa; o harness instável foi removido. Nenhum screenshot foi produzido.",
+    "Review focal estática sem achado bloqueador observado; lista sem paginação não foi benchmarkada. Validadores documentais do fechamento ainda pendentes; visual/WCAG dispensada; CI/readback remoto permanece adiado por E4."
   ],
-  "evidence": "E2",
+  "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "ADR-036 propõe uma leitura local que reutiliza DSH-001..009 sem cálculo novo, gravação ou agregados. DSH-010 é prova distinta e não prova UI/IPC; manter in_progress/E3/passes:false na execução local, visual/WCAG e CI/readback remoto dispensados por E4."
+  "notes": "O painel apresenta somente nome/saldo por conta, sem IDs, e as oito demais projeções em strings de centavos; uma chamada Tauri usa casos de uso/adapters existentes e conexões read-only/query_only. A resposta combinada não garante snapshot atômico diante de escritores externos. Permanecem pendentes os validadores documentais e, por decisão humana, CI/readback remoto após 29/11/2026; isso não impede o sequenciamento local para UI-015, mas não autoriza released/passes:true."
 }

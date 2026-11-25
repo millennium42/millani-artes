@@ -1,6 +1,7 @@
 pub(crate) mod account_setup;
 pub(crate) mod category_setup;
 pub(crate) mod customer_setup;
+pub(crate) mod dashboard_setup;
 pub(crate) mod entry_setup;
 pub(crate) mod exit_setup;
 pub(crate) mod product_setup;
@@ -85,6 +86,7 @@ pub(crate) fn startup() -> tauri::Result<()> {
             ));
             app.manage(recurrence_state);
             app.manage(sale_return_state);
+            app.manage(dashboard_setup::DashboardSetupState::new(data_dir));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -116,7 +118,8 @@ pub(crate) fn startup() -> tauri::Result<()> {
             sale_return_setup::record_sale_return,
             sale_return_setup::record_sale_refund,
             sale_return_setup::preview_sale_cancellation,
-            sale_return_setup::cancel_paid_sale
+            sale_return_setup::cancel_paid_sale,
+            dashboard_setup::read_dashboard_snapshot
         ])
         .run(tauri::generate_context!())
 }

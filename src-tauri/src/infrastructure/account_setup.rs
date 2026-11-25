@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::SystemTime;
 
-const DATABASE_FILE_NAME: &str = "millani-artes.sqlite3";
+pub(super) const DATABASE_FILE_NAME: &str = "millani-artes.sqlite3";
 const LATEST_SCHEMA_VERSION: u32 = 17;
 
 pub(crate) struct AccountSetupState {

@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import * as accountApi from "./accountApi";
+import * as dashboardApi from "./dashboardApi";
 import * as entryApi from "./entryApi";
 import * as receivableApi from "./receivableApi";
 import * as recurrenceApi from "./recurrenceApi";
@@ -14,6 +15,10 @@ import * as saleApi from "./saleApi";
 
 vi.mock("./accountApi", () => ({
   createAccount: vi.fn(),
+}));
+
+vi.mock("./dashboardApi", () => ({
+  readDashboardSnapshot: vi.fn(),
 }));
 
 vi.mock("./categoryApi", () => ({
@@ -60,6 +65,17 @@ vi.mock("./saleApi", () => ({
 }));
 
 beforeEach(() => {
+  vi.mocked(dashboardApi.readDashboardSnapshot).mockResolvedValue({
+    totalBalanceCents: "0",
+    accountBalances: [],
+    todayEntryCents: "0",
+    todayExitCents: "0",
+    monthSalesCents: "0",
+    receivableDueCents: "0",
+    payableDueCents: "0",
+    factoryResultCents: "0",
+    homeExpensesCents: "0",
+  });
   vi.mocked(entryApi.listAccounts).mockResolvedValue([]);
   vi.mocked(receivableApi.listOpenReceivables).mockResolvedValue([]);
   vi.mocked(receivableApi.recordReceivableReceipt).mockResolvedValue(undefined);
@@ -78,12 +94,21 @@ afterEach(() => {
   vi.resetAllMocks();
 });
 
-test("apresenta a marca e a configuração de contas", () => {
+test("apresenta a marca, o resumo e a configuração de contas", () => {
   const markup = renderToStaticMarkup(<App />);
 
   expect(markup).toContain("<header>Millani Artes</header>");
-  expect(markup).toContain("<h1>Configure suas contas</h1>");
+  expect(markup).toContain("<h1>Visão geral</h1>");
+  expect(markup).toContain("<h2>Contas</h2>");
   expect(markup).not.toContain("Aplicativo local em construção.");
+});
+
+test("monta o resumo financeiro do dashboard", async () => {
+  render(<App />);
+
+  expect(
+    await screen.findByRole("heading", { name: "Resumo financeiro", level: 2 }),
+  ).toBeTruthy();
 });
 
 test("monta a seção de recebimentos da jornada de cobrança", async () => {
@@ -192,8 +217,13 @@ test("expõe campos rotulados e percorre o formulário por teclado", async () =>
   const type = screen.getByRole("combobox", { name: "Tipo de conta" });
   const balance = screen.getByRole("textbox", { name: "Saldo inicial (R$)" });
   const submit = screen.getByRole("button", { name: "Salvar conta" });
+  const refresh = await screen.findByRole("button", {
+    name: "Atualizar resumo",
+  });
 
   expect(type.querySelectorAll("option")).toHaveLength(5);
+  await user.tab();
+  expect(document.activeElement).toBe(refresh);
   await user.tab();
   expect(document.activeElement).toBe(name);
   await user.tab();

@@ -70,6 +70,7 @@ fn unselected_capability_cannot_grant_commands() {
             "allow-mark-obligation-overdue".to_owned(),
             "allow-pay-recurrence".to_owned(),
             "allow-preview-sale-cancellation".to_owned(),
+            "allow-read-dashboard-snapshot".to_owned(),
             "allow-read-sale".to_owned(),
             "allow-record-receivable-receipt".to_owned(),
             "allow-record-sale-refund".to_owned(),
@@ -111,6 +112,35 @@ fn create_account_command_is_limited_to_the_local_main_webview() {
         "list_movements",
         "plugin:fs|read_text_file",
     ] {
+        assert!(authority
+            .resolve_access(command, "main", "main", &Origin::Local)
+            .is_none());
+    }
+}
+
+#[test]
+fn dashboard_read_is_limited_to_the_local_main_webview() {
+    let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+    let authority = context.runtime_authority_mut();
+    let remote = Origin::Remote {
+        url: "https://example.invalid".parse().unwrap(),
+    };
+
+    assert!(authority
+        .resolve_access("read_dashboard_snapshot", "main", "main", &Origin::Local)
+        .is_some());
+    assert!(authority
+        .resolve_access("read_dashboard_snapshot", "main", "main", &remote)
+        .is_none());
+    for (window, webview) in [("other", "other"), ("main", "other")] {
+        assert!(authority
+            .resolve_access("read_dashboard_snapshot", window, webview, &Origin::Local)
+            .is_none());
+        assert!(authority
+            .resolve_access("read_dashboard_snapshot", window, webview, &remote)
+            .is_none());
+    }
+    for command in ["list_movements", "plugin:fs|read_text_file"] {
         assert!(authority
             .resolve_access(command, "main", "main", &Origin::Local)
             .is_none());

@@ -3,6 +3,7 @@ import { createAccount, type AccountTypeKey } from "./accountApi";
 import { parseInitialBalanceCents } from "./accountInput";
 import CategoryForm from "./CategoryForm";
 import CustomerForm from "./CustomerForm";
+import Dashboard from "./Dashboard";
 import EntryForm from "./EntryForm";
 import ExitForm from "./ExitForm";
 import ProductForm from "./ProductForm";
@@ -84,108 +85,113 @@ export default function App() {
     <>
       <header>Millani Artes</header>
       <main>
-        <h1>Configure suas contas</h1>
-        <p className="intro">Cadastre uma ou mais contas para começar.</p>
-        <form onSubmit={submit}>
-          <fieldset disabled={isSubmitting}>
-            <div className="field">
-              <label htmlFor="account-name">Nome da conta</label>
-              <input
-                ref={nameRef}
-                id="account-name"
-                name="name"
-                type="text"
-                autoComplete="off"
-                required
-                value={name}
-                aria-invalid={nameError !== ""}
-                aria-describedby={nameError ? "name-error" : undefined}
-                onChange={(event) => {
-                  setName(event.target.value);
-                  clearMessages();
-                }}
-              />
-              {nameError && (
-                <p className="field-error" id="name-error" role="alert">
-                  {nameError}
-                </p>
-              )}
-            </div>
+        <h1>Visão geral</h1>
+        <p className="intro">Acompanhe os principais valores do seu caixa.</p>
+        <Dashboard />
+        <section className="setup-section">
+          <h2>Contas</h2>
+          <p className="intro">Cadastre uma ou mais contas para começar.</p>
+          <form onSubmit={submit}>
+            <fieldset disabled={isSubmitting}>
+              <div className="field">
+                <label htmlFor="account-name">Nome da conta</label>
+                <input
+                  ref={nameRef}
+                  id="account-name"
+                  name="name"
+                  type="text"
+                  autoComplete="off"
+                  required
+                  value={name}
+                  aria-invalid={nameError !== ""}
+                  aria-describedby={nameError ? "name-error" : undefined}
+                  onChange={(event) => {
+                    setName(event.target.value);
+                    clearMessages();
+                  }}
+                />
+                {nameError && (
+                  <p className="field-error" id="name-error" role="alert">
+                    {nameError}
+                  </p>
+                )}
+              </div>
 
-            <div className="field">
-              <label htmlFor="account-type">Tipo de conta</label>
-              <select
-                id="account-type"
-                name="accountType"
-                required
-                value={accountType}
-                onChange={(event) => {
-                  setAccountType(event.target.value as AccountTypeKey | "");
-                  clearMessages();
-                }}
-              >
-                <option value="" disabled>
-                  Selecione um tipo
-                </option>
-                {accountTypes.map((type) => (
-                  <option key={type.value} value={type.value}>
-                    {type.label}
+              <div className="field">
+                <label htmlFor="account-type">Tipo de conta</label>
+                <select
+                  id="account-type"
+                  name="accountType"
+                  required
+                  value={accountType}
+                  onChange={(event) => {
+                    setAccountType(event.target.value as AccountTypeKey | "");
+                    clearMessages();
+                  }}
+                >
+                  <option value="" disabled>
+                    Selecione um tipo
                   </option>
-                ))}
-              </select>
-            </div>
+                  {accountTypes.map((type) => (
+                    <option key={type.value} value={type.value}>
+                      {type.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            <div className="field">
-              <label htmlFor="initial-balance">Saldo inicial (R$)</label>
-              <input
-                ref={balanceRef}
-                id="initial-balance"
-                name="initialBalance"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                required
-                value={balance}
-                aria-invalid={balanceError !== ""}
-                aria-describedby={
-                  balanceError ? "balance-help balance-error" : "balance-help"
-                }
-                onChange={(event) => {
-                  setBalance(event.target.value);
-                  clearMessages();
-                }}
-              />
-              <p className="field-help" id="balance-help">
-                {BALANCE_HELP}
-              </p>
-              {balanceError && (
-                <p className="field-error" id="balance-error" role="alert">
-                  {balanceError}
+              <div className="field">
+                <label htmlFor="initial-balance">Saldo inicial (R$)</label>
+                <input
+                  ref={balanceRef}
+                  id="initial-balance"
+                  name="initialBalance"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  required
+                  value={balance}
+                  aria-invalid={balanceError !== ""}
+                  aria-describedby={
+                    balanceError ? "balance-help balance-error" : "balance-help"
+                  }
+                  onChange={(event) => {
+                    setBalance(event.target.value);
+                    clearMessages();
+                  }}
+                />
+                <p className="field-help" id="balance-help">
+                  {BALANCE_HELP}
+                </p>
+                {balanceError && (
+                  <p className="field-error" id="balance-error" role="alert">
+                    {balanceError}
+                  </p>
+                )}
+              </div>
+
+              {formError && (
+                <p className="form-error" role="alert">
+                  {formError}
                 </p>
               )}
-            </div>
 
-            {formError && (
-              <p className="form-error" role="alert">
-                {formError}
-              </p>
-            )}
-
-            <button type="submit">
-              {isSubmitting ? "Salvando…" : "Salvar conta"}
-            </button>
-          </fieldset>
-        </form>
-        {isSubmitting && (
-          <p className="form-status" role="status" aria-live="polite">
-            Salvando…
-          </p>
-        )}
-        {notice && (
-          <p className="form-status success" role="status" aria-live="polite">
-            {notice}
-          </p>
-        )}
+              <button type="submit">
+                {isSubmitting ? "Salvando…" : "Salvar conta"}
+              </button>
+            </fieldset>
+          </form>
+          {isSubmitting && (
+            <p className="form-status" role="status" aria-live="polite">
+              Salvando…
+            </p>
+          )}
+          {notice && (
+            <p className="form-status success" role="status" aria-live="polite">
+              {notice}
+            </p>
+          )}
+        </section>
         <section className="setup-section">
           <h2>Categorias</h2>
           <p className="intro">

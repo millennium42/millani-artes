@@ -22,6 +22,7 @@ fn main() {
             "record_sale_refund",
             "preview_sale_cancellation",
             "cancel_paid_sale",
+            "read_dashboard_snapshot",
             "security_probe_report",
         ]));
     tauri_build::try_build(attributes).expect("TAURI_BUILD_FAILED");

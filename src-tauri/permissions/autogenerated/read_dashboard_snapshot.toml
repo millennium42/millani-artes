@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-read-dashboard-snapshot"
+description = "Enables the read_dashboard_snapshot command without any pre-configured scope."
+commands.allow = ["read_dashboard_snapshot"]
+
+[[permission]]
+identifier = "deny-read-dashboard-snapshot"
+description = "Denies the read_dashboard_snapshot command without any pre-configured scope."
+commands.deny = ["read_dashboard_snapshot"]
