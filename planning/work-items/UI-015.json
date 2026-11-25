@@ -12,13 +12,17 @@
     "Manter in_progress/E3/passes:false; gates visuais/WCAG e CI/readback remoto seguem E4; não declarar release ou produção."
   ],
   "checks": [
-    "RECON local na branch codex/ui015-empty-error-loading-20261125, base commitada 8ae6e6dc0a7a1e77f228b22e9098c5c6c7dce965.",
-    "UI-005/006/007 fornecem carregamento, vazio/insuficiente, erro/retry e refresh; testes existentes verificam preservação do formulário/foco.",
-    "Diferença identificada: EntryForm e ExitForm não mudam o rótulo do botão em envio pendente; TransferForm já exibe Registrando....",
-    "Sem novo backend, contrato IPC, capability, migration, dependência ou ADR; CI remoto não consultado por E4."
+    "RECON local na branch codex/ui015-empty-error-loading-20261125; SPEC/RECON commit b1b2c530dec2ab29604729de6ec8eab750df3a23.",
+    "Implementação focal commitada no SHA 74987f1cfa0d22e3f81647d345f4ed373ce99e94; o código verificado não mudou depois da suíte final.",
+    "RED: os dois testes de sucesso pendente falharam antes do BUILD porque não havia botão acessível Registrando… em EntryForm/ExitForm.",
+    "BUILD: EntryForm/ExitForm agora usam rótulo Registrando… durante a chamada pendente; testes verificam nome acessível, disabled herdado do fieldset e role=status.",
+    "Quality final: 28 arquivos, 174/174 testes; 91,12% statements, 86,48% branches, 92,16% functions, 93,48% lines; Biome format/lint e TypeScript passaram. Frontend build passou.",
+    "Uma asserção pós-BUILD usou button.disabled e falhou por medir a propriedade errada de um botão desabilitado pelo fieldset; substituída por matches(':disabled'), depois suíte integral passou.",
+    "Uma primeira compilação TypeScript também apontou que o seletor tipado como HTMLElement não expõe .form; o botão de sucesso pendente foi tipado HTMLButtonElement e o typecheck final passou.",
+    "Review focal: sem mudança de regra financeira, IPC, autoridade, persistência, dependência ou capability; correção de apresentação em dois botões. Sem captura/visual/WCAG ou CI/readback remoto por E4."
   ],
-  "evidence": "E2",
+  "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "Reserva focal para feedback pendente coerente nos três formulários. Não reauditar provas dos itens dependentes; visual/WCAG e CI/readback remoto permanecem dispensados/adiados por E4."
+  "notes": "Feedback pendente coerente nos três formulários: status anunciado e controles bloqueados, com o botão também anunciando Registrando…. Os estados iniciais/vazios/erro/retry/refetch dos itens UI-005/006/007 permanecem cobertos por seus testes já existentes. Mantém in_progress/E3/passes:false porque os gates visuais/WCAG e CI/readback remoto foram dispensados/adiados por E4."
 }
