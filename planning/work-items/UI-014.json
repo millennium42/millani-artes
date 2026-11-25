@@ -1,0 +1,26 @@
+{
+  "id": "UI-014",
+  "title": "dashboard financeiro local",
+  "specPath": "planning/specs/UI-014.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "DSH-010"],
+  "acceptanceCriteria": [
+    "Exibir total e saldos por conta, entradas/saídas do dia, venda bruta do mês, a receber/a pagar, resultado da Fábrica e gastos da Casa via projeções DSH existentes.",
+    "Exibir valores monetários formatados em React a partir de strings canônicas; não introduzir cálculos financeiros de produto.",
+    "Carregar ao abrir e atualizar explicitamente por uma única API/IPC de leitura, sem retry automático nem escrita.",
+    "Parser exato, erros estáticos, conexão query_only e grant individual apenas main local/webview main.",
+    "Vitest API/componente, Rust file-backed, autoridade e Wry funcional oculto quando suportado cobrem a jornada, sem screenshot.",
+    "Checks locais frontend/Rust/Tauri/security/documentos passam sem reduzir thresholds/dependências; gates visuais/remotos seguem EXC-UI-008-016.",
+    "Manter in_progress/E3/passes:false até CI source/final e receipt/readback posteriores; não declarar release ou invariantes globais."
+  ],
+  "checks": [
+    "RECON na branch codex/ui014-dashboard-20261125, HEAD c1cae9a3; CI remoto não consultado por E4.",
+    "UI-001, DSH-001..010, projeções, adapters, regras de data BR UTC−3 fixo, DSH-010 query_only, App shell, Tauri authority/capabilities e padrões React inspecionados.",
+    "RED/BUILD/TEST/SECURITY/REVIEW/VERIFY/CI/LEARN ainda não executados; nenhum teste executado nesta RECON.",
+    "Sem snapshot/inspeção visual, sem query de CI remoto e sem dependência/migration planejada."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "ADR-036 propõe uma leitura local que reutiliza DSH-001..009 sem cálculo novo, gravação ou agregados. DSH-010 é prova distinta e não prova UI/IPC; manter in_progress/E3/passes:false na execução local, visual/WCAG e CI/readback remoto dispensados por E4."
+}

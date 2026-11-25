@@ -69,3 +69,7 @@ Oito comandos e grants explícitos cobrem listagem/criação/geração/valor/ven
 ## UI-013 — devoluções e reembolsos (E3 local; passes:false)
 
 Cinco comandos e grants explícitos limitam a tela a local/main: listar vendas elegíveis, devolver, reembolsar, pré-visualizar e cancelar integralmente. Parser JSON exato valida IDs, quantidade/centavos e contexto; erros são estáticos, a trava de escrita é compartilhada, e a projeção não expõe telefone, saldo, movimento, SQL ou payload. Authority nega origens remotas/webviews não selecionados. SQLite file-backed cobre devolução sem saída, reembolso parcial, stale preview sem escrita e cancelamento atômico; Wry oculto 1/1 cobre UI→IPC→SQLite para devolução/reembolso, não para preview/cancelamento. Capability temporária `core:event:allow-emit` existe apenas no harness Wry para diagnóstico e não está na capability do produto. Cargo Audit registrou 0 vulnerabilidades e 3 avisos herdados; Gitleaks/OSV/npm audit/SAST não foram executados. Não é teste de ataque remoto nem conclusão de segurança geral; sem visual/WCAG ou CI/readback por E4.
+
+## UI-014 — leitura do dashboard (recon E2)
+
+O risco é expor uma superfície IPC ampla ou divergir das regras DSH. ADR-036 reserva um comando local que chama projeções existentes, serializa somente métricas e saldos por nome, usa `query_only` e mapeia falhas a erro estático. Grant, handler, parser, authority e UI→IPC ainda não foram implementados; nenhuma conclusão de segurança é alegada nesta fase.

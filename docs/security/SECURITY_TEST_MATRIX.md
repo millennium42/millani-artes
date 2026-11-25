@@ -644,3 +644,7 @@ Parser rejeita chaves extras/centavos não canônicos; autoridade permite apenas
 ## UI-013 — devoluções e reembolsos (E3 local; passes:false)
 
 Cinco permissões explícitas concedem apenas comandos de listagem, devolução, reembolso, preview e cancelamento integral à origem local/main; authority rejeita origem remota e webview não selecionado. Parsers exatos/erros estáticos, lock compartilhado e payload mínimo foram testados; SQLite file-backed prova saldo parcial, conta/contexto, stale preview sem escrita e cancelamento atômico. Wry oculto 1/1 prova a jornada React→IPC→SQLite para retorno/reembolso, sem preview/cancelamento Wry. `core:event:allow-emit` só é adicionado dinamicamente pelo harness de teste e não altera a capability do produto. Cargo Audit encontrou 0 vulnerabilidades e 3 avisos herdados (`chrono` e `proc-macro-error` sem manutenção; `glib` soundness); Gitleaks, OSV, npm audit e SAST não executados; nenhuma dependência alterada. Sem ataque remoto real, segurança geral, visual/WCAG ou CI/readback por E4.
+
+## UI-014 — leitura local do dashboard (planejado E2)
+
+ADR-036 reserva somente `read_dashboard_snapshot` em `main-local-deny`/webview `main`. Cobertura planejada: parser de tupla exata e centavos, erros estáticos, conexão `query_only`, falha de escrita em banco file-backed e authority que nega origem remota/webview não selecionado. A tela, comando, permission e testes ainda não existem; DSH-010 não comprova esta nova fronteira.
