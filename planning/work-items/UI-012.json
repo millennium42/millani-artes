@@ -16,11 +16,15 @@
   ],
   "checks": [
     "RECON local na branch codex/ui012-recurrence-20261125 a partir do HEAD c6bbac89816af2b02ff2cda5eb3ffbc887c0a26b; CI remoto não consultado por E4.",
-    "REC-001–REC-015, migração 007, casos de uso/adapters, invariantes, calendário, Tauri setup, capability e padrões React inspecionados; UI/IPC recorrência ausentes.",
-    "E2 reserva de paths e ADR-034 antes da implementação; RED de tela/API/parser/authority a executar antes do BUILD."
+    "REC-001–REC-015, migração 007, casos de uso/adapters, invariantes, calendário, Tauri setup, capability e padrões React inspecionados; UI/IPC recorrência ausentes no RECON.",
+    "E3 local no SHA 2fcaf601c87a95389bd3ab240f445c9ba64fba19: npm run quality passou format/lint/typecheck e 151/151 Vitest; cobertura 90,87% statements, 86,15% branches, 90,49% functions, 93,55% lines. Build frontend e Tauri --no-bundle passaram.",
+    "Rust: fmt --check, Clippy --all-targets -D warnings e testes passaram. Suíte release completa no código 847b28ce: lib 353/353, app 63 passou/6 ignorados, integrações 284/284, doctests 40/40; novo teste da trava envenenada passou isolado em debug e release no SHA atual.",
+    "Wry oculto Windows UI→IPC→SQLite temporário passou 1/1: criação fixa, pagamento, uma saída, projeção e leitura persistida; teste focal não equivale a smoke de produção.",
+    "SECURITY: authority local/main e negativa de origens/webviews não selecionados passou; plugin check passou (0 plugins); Gitleaks 8.30.1 passou no SHA atual, 1.064 commits e 0 findings. Cargo Audit bloqueou antes de analisar com CARGO_DATABASE_DIRTY; database global preservado; esta fatia não mudou manifests/lockfiles.",
+    "Inspeção visual/WCAG dispensadas por EXC-UI-008-016-VISUAL; CI source/final e receipt/readback remotos adiados por EXC-UI-008-016-REMOTE-GATES-DEFERRED; manter passes:false."
   ],
-  "evidence": "E2",
+  "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "Fatia React→IPC→casos REC existentes→SQLite para regras fixas/variáveis e obrigações mensais. Não inclui CRUD de regra, execução agendada nem edição de regras. E4 permite avançar localmente sem CI/readback e dispensa inspeção visual/WCAG, sem dispensar testes locais, segurança, review ou reconciliação documental."
+  "notes": "Fatia React→IPC→casos REC existentes→SQLite para regras fixas/variáveis e obrigações mensais. Não inclui CRUD de regra, execução agendada nem edição de regras. E4 permite avançar localmente sem CI/readback e dispensa inspeção visual/WCAG; Cargo Audit não foi concluído porque o advisory DB local estava sujo. Sem release, CI/readback remoto, WCAG geral, produção ou fechamento global de INV-REC-001."
 }
