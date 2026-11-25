@@ -119,3 +119,7 @@ ADR-031 adiciona apenas `allow-create-customer` a `main-local-deny`, com `local=
 ## UI-010 — comandos locais do carrinho
 
 ADR-032 adiciona somente `list_sale_catalog`, `add_product_sale_item`, `add_free_sale_item`, `read_sale`, `remove_sale_item` e `finalize_sale` à capability local `main-local-deny`/webview `main`. `security_tests.rs` permite a origem local/main e nega origem remota e webviews não selecionados. Authority prova a configuração atual; seletores de window/webview são OR e não provam isolamento de futuras janelas. Testes Rust e Wry focal passaram; UI-010 permanece `in_progress/E3/passes:false` até CI/readback posteriores por E4.
+
+## UI-011 — contrato de recebimento local planejado
+
+ADR-033 aceita acrescentar apenas `list_open_receivables` e `record_receivable_receipt` com permissões individuais à capability local `main-local-deny` para webview `main`. A listagem retorna IDs, nome do cliente, vencimento e saldo positivo; a escrita reutiliza RCV-010, payload JSON exato e a trava compartilhada. Neste estágio E2, grants, manifest, handler e authority ainda não foram implementados nem verificados. Sem permissões de plugin, filesystem, shell, rede, SQL ou origem remota.

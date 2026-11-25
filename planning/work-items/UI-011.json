@@ -1,0 +1,26 @@
+{
+  "id": "UI-011",
+  "title": "recebimento de pendências",
+  "specPath": "planning/specs/UI-011.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "RCV-010"],
+  "acceptanceCriteria": [
+    "Listar recebíveis de vendas finalizadas com saldo positivo calculado pelo contrato canônico, incluindo recibos e reduções por devolução; excluir quitados.",
+    "Retornar somente ID do recebível/venda, nome do cliente, vencimento e saldo restante; telefone, saldo de conta, SQL e auditoria não chegam à UI.",
+    "Registrar uma parcela ou quitação com exatamente um recebível, conta existente, valor positivo até o devido e contexto Casa/Fábrica por chamada.",
+    "Reutilizar record_receivable_receipt e AdapterSqliteReceivableReceiptStore para gravar recibo, entrada em uma conta e auditorias atomicamente; o backend revalida o saldo.",
+    "Comandos Tauri list_open_receivables/record_receivable_receipt exigem resposta estática, parser exato para escrita, trava compartilhada e grants dedicados local/main.",
+    "React/API/Rust/SQLite/Wry provam lista, leitura após escrita, conta/contexto escolhidos, atomicidade, rejeição sem escrita, preservação em erro e bloqueio de envio repetido.",
+    "Checks locais frontend/Rust/Tauri/segurança/documentos passam sem thresholds reduzidos/dependências novas; inspeção visual/WCAG dispensadas por EXC-UI-008-016-VISUAL; CI/readback adiados por EXC-UI-008-016-REMOTE-GATES-DEFERRED.",
+    "Manter in_progress/E3/passes:false até CI remoto source/final e receipt/readback posteriores; sem declarar release ou invariantes globais."
+  ],
+  "checks": [
+    "RECON local concluída na branch codex/ui011-receipt-20261125 a partir do HEAD local 5be7bfb4ee9b168f2d21403a4e617d2bdc5676a8; CI remoto não consultado pela E4.",
+    "Contrato RCV-010, fluxo de recebimento, query do dashboard, list_accounts, AppDatabaseWriteLock, parsers Tauri, authority e padrões React lidos.",
+    "E2: spec/ADR/work-item/handoff e paths de implementação reservados; nenhum RED, BUILD ou teste executado até agora."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Fatia UI→IPC→SQLite para localizar e receber saldo pendente. E4 permite avançar localmente sem CI/readback e dispensa inspeção visual/WCAG, sem dispensar testes locais, segurança, revisão ou reconciliação documental."
+}

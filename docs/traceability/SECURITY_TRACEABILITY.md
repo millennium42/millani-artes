@@ -58,3 +58,7 @@ A fronteira recebe somente `{name, phone}` JSON, preservados literalmente, e ace
 ## UI-010 — superfície local do carrinho (E3 focal)
 
 A fronteira lista produtos ativos e clientes somente por ID/nome; telefone não é consultado. Os seis comandos usam capability local/main. Parsers aceitam somente objetos/campos exatos, IDs de 16 bytes e i64 textuais canônicos; respostas de erro são estáticas. Testes Rust cobrem parser, catálogo, lock, linhas/snapshots, pagamentos, recebível e auditoria; authority permite local/main e nega origem remota/webviews não selecionados. O teste Wry oculto React→IPC→SQLite passou 1/1 com dados e perfil temporários. Isso é evidência focal, não segurança global, invariantes financeiras, produção ou WCAG. Gitleaks não está instalado; os scans de dependências foram reaproveitados por hashes idênticos aos UI-008. CI/readback não consultados por E4.
+
+## UI-011 — superfície planejada de recebimento (E2)
+
+Contrato reservado: lista de dados mínimos (IDs, nome, vencimento, devido; sem telefone/saldo de conta), leitura apenas de vendas finalizadas e saldo positivo calculado pelo backend; escrita por JSON exato com IDs/centavos/contexto, erros estáticos, trava compartilhada e dois grants dedicados local/main. Ainda sem implementação, testes ou prova de authority. Esta linha registra plano, não segurança executada.

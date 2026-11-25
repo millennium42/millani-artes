@@ -325,3 +325,7 @@ Vitest testa caller e estados da UI; os mocks de `invoke` isolados não provam i
 ## UI-010 — venda/carrinho (E3 focal)
 
 O teste SQLite file-backed finaliza venda com item de produto e item livre, pagamento de 800 centavos em conta/contexto escolhidos, residual de 1000 centavos e recebível associado ao cliente e ao `due_at_ms` informado; confere movimento, auditoria e rejeição de reenvio. O teste Wry oculto percorre React→IPC→SQLite e confirma snapshot, pagamento, residual, cliente e vencimento. São asserções focais do fluxo UI-010; não fecham INV-SAL-001/002/003/005/006/007 globalmente, outras origens, relatório, smoke oficial ou uso de produção.
+
+## UI-011 — recebimento de pendências (planejado E2)
+
+Critério planejado: listar somente projeções positivas do devido após recibos e reduções por devolução; depois de um recebimento parcial, o saldo exibido diminui; após a parcela final, o recebível sai da lista. Verificar que a transação real acrescenta recibo, entrada em exatamente uma conta escolhida e auditorias, e que excesso/falha não produz escrita parcial. RECON ainda não executou esses testes; não declara fechamento global de INV-FIN-004/006/007.
