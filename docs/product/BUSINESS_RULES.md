@@ -15,6 +15,9 @@ Cada pagamento inicial de uma venda tem seu próprio contexto Casa/Fábrica, esc
 
 - Vencimento mensal: quando o dia escolhido não existir, usar o último dia do mês; considerar o vencimento até o fim do dia no horário de Brasília. Decisão humana registrada em 19/10/2026, na resposta à pergunta de calendário durante REC-011.
 
+## Vencimento no carrinho de venda UI-010 — decisão humana de 25/11/2026
+Ao criar saldo pendente pela UI-010, a pessoa informa data e hora explícitas no fuso local do computador. A interface interpreta o campo `datetime-local` nesse fuso e converte o horário para instante Unix-ms em `due_at_ms`; não aplica fim do dia nem offset fixo UTC−3. Decisão humana recebida nesta conversa: “Manter data e hora no fuso local do computador”, em resposta à pergunta mais recente sobre a interpretação do formulário. Esta regra é específica ao carrinho UI-010 e não altera regras de vencimento de recorrência.
+
 ## Entradas do dia no dashboard — decisão humana de 05/11/2026
 
 Para DSH-003, “hoje” é o dia civil de Brasília com offset fixo UTC−3, do início desse dia inclusive ao início do dia seguinte exclusivo. Conta como entrada do dia um movimento atualmente classificado como entrada cujo evento original `movement_entry_create` ocorreu nessa janela. A data é a do evento original em UTC; edições de valor ou contexto não a alteram, e uma saída convertida em entrada por `movement_update` não conta como entrada criada no dia. Decisão humana recebida em 05/11/2026 nesta conversa: “Continue com o recomendado”, em resposta à recomendação completa de DSH-003; horário exato não registrado. O offset é fixo e não aplica regras históricas de IANA/DST.

@@ -116,6 +116,6 @@ Estado deste checkout: candidato escaneado localmente no SHA 9ec0cab3a55843d2cb3
 
 ADR-031 adiciona apenas `allow-create-customer` a `main-local-deny`, com `local=true` e `webviews=["main"]`; não adiciona permissões core/plugin, filesystem, shell, rede, SQL ou outras origens. `build.rs`, manifesto gerado e `invoke_handler` registram somente `create_customer`. `security_tests.rs` permite origem local no par main atual e nega origem remota e webviews não selecionados. A autoridade é provada para a configuração atual; seletores window/webview são OR e não se infere proteção de futuras janelas. UI-009 permanece `in_progress/E3/passes:false`; CI/readback pendentes por E4.
 *** End of File
-## UI-010 — planejamento da superfície de venda (ainda sem grants)
+## UI-010 — comandos locais do carrinho
 
-ADR-032 planeja somente `list_sale_catalog`, `add_product_sale_item`, `add_free_sale_item`, `read_sale`, `remove_sale_item` e `finalize_sale` na capability local `main-local-deny`/webview `main`. Até esta RECON nenhum grant UI-010 está ativo nem foi testado; atualizar esta seção somente após implementação e teste da authority. Seletores de window/webview são OR; não declarar isolamento de futuras janelas.
+ADR-032 adiciona somente `list_sale_catalog`, `add_product_sale_item`, `add_free_sale_item`, `read_sale`, `remove_sale_item` e `finalize_sale` à capability local `main-local-deny`/webview `main`. `security_tests.rs` permite a origem local/main e nega origem remota e webviews não selecionados. Authority prova a configuração atual; seletores de window/webview são OR e não provam isolamento de futuras janelas. Testes Rust e Wry focal passaram; UI-010 permanece `in_progress/E3/passes:false` até CI/readback posteriores por E4.

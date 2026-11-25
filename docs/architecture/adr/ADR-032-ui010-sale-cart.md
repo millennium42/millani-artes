@@ -1,6 +1,6 @@
 # ADR-032 — carrinho de venda local
 
-Status: decisão de arquitetura aceita sob autorização humana explícita para desenvolver UI-008–UI-016; a semântica de vencimento continua sujeita à escolha humana pendente registrada na spec UI-010.
+Status: decisão de arquitetura aceita sob autorização humana explícita para desenvolver UI-008–UI-016. A escolha humana de data/hora local explícita do computador para UI-010 está registrada em `BUSINESS_RULES.md` e nesta spec.
 
 ## Contexto
 
@@ -14,7 +14,7 @@ SAL-020 e os use cases para adicionar/remover/ler linhas existem, mas não há c
 - Reutilizar `add_product_item`, `add_free_item`, `read_sale`, `remove_sale_item`, `finalize_sale`, `AdapterSqliteSaleStore`, `AppDatabaseWriteLock`, uuid/clock existentes e as regras SAL-001–020. React calcula somente prévia com inteiros; backend recalcula e valida.
 - Persistir cada item da venda aberta via caso de uso, reidratar um único rascunho pelo ID local e impedir envio repetido de venda já finalizada. O storage WebView guarda somente o ID da venda.
 - Não criar history/search/CRM de vendas, novos fluxos de recebimento, migration, tabela, dependência, plugin, capability ampla ou saldo direto.
-- Não decidir em ADR o significado civil de `due_at_ms`; registrar a escolha humana no `BUSINESS_RULES.md` e na spec antes do código correspondente.
+- Para UI-010, usar data e hora explícitas em `datetime-local`, interpretadas no fuso local do computador e convertidas a Unix-ms. Não aplicar fim do dia nem UTC−3 fixo; a regra específica foi escolhida pela usuária e registrada em `BUSINESS_RULES.md`.
 
 ## Alternativas
 
@@ -24,4 +24,4 @@ SAL-020 e os use cases para adicionar/remover/ler linhas existem, mas não há c
 
 ## Consequências e revisão
 
-A interface poderá montar e finalizar venda local usando contratos existentes. Authority prova somente configuração atual; seletores window/webview são OR. E2E Wry oculto confirma o fluxo focal, não é inspeção visual, acessibilidade geral, segurança global ou fechamento de invariantes financeiras. E4 permite avançar localmente com CI/readback pendentes até depois de 29/11/2026.
+A interface monta e finaliza venda local usando contratos existentes. Authority prova somente configuração atual; seletores window/webview são OR. E2E Wry oculto confirma o fluxo focal, não é inspeção visual, acessibilidade geral, segurança global ou fechamento de invariantes financeiras. E4 permite avançar localmente com CI/readback pendentes até depois de 29/11/2026.

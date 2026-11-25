@@ -3,26 +3,35 @@
   "title": "carrinho de venda",
   "specPath": "planning/specs/UI-010.md",
   "status": "in_progress",
-  "dependencies": ["UI-001", "UI-008", "UI-009", "SAL-020"],
+  "dependencies": [
+    "UI-001",
+    "UI-008",
+    "UI-009",
+    "SAL-020"
+  ],
   "acceptanceCriteria": [
-    "Carrinho acrescenta snapshots de produtos ativos ou itens livres, aceita quantity inteira/preço/desconto existentes e remove linhas de venda aberta.",
-    "Catálogo retorna somente produtos ativos, clientes ID/nome e usa list_accounts; phone/saldos/auditoria não são expostos.",
-    "Pagamentos iniciais zero ou mais, cada um com conta, valor e contexto próprio; residual positivo exige cliente/vencimento e SAL-020 calcula o devido.",
-    "Requests JSON exatos, i64 textuais, erros estáticos, AppDatabaseWriteLock e somente seis comandos na capability local main.",
-    "Rascunho aberto reidrata por ID sem duplicar linha/finalização; Wry oculto UI→IPC→SQLite comprova snapshot, pagamentos, residual/recebível e audit.",
-    "Vitest, Rust file-backed/authority, quality/build/frontend, Rust fmt/clippy/test/audit/build Tauri, security, review e validadores passam sem threshold/dependência nova.",
-    "Conversão visual de vencimento aguarda decisão humana; depois registrar regra em BUSINESS_RULES e spec antes de concluir UI.",
-    "Inspeção visual dispensada por E4 UI-008–UI-016; sem WCAG. Não consultar CI remoto até depois de 29/11/2026; manter passes:false e receipt pendente."
+    "Carrinho adiciona snapshots de produtos ativos ou itens livres, aceita quantidade inteira/preço/desconto existentes e remove linhas de venda aberta.",
+    "Catálogo retorna somente produtos ativos, clientes ID/nome e usa list_accounts; telefone, saldos e auditoria não são expostos.",
+    "Pagamentos iniciais aceitam zero ou mais alocações, cada uma com conta, valor e contexto; residual positivo exige cliente/vencimento e SAL-020 calcula o devido.",
+    "Requests JSON exatos, i64 textuais canônicos, erros estáticos, AppDatabaseWriteLock e somente seis comandos na capability local main.",
+    "Rascunho aberto reidrata por ID sem duplicar linha/finalização; teste Wry oculto UI→IPC→SQLite confirma snapshot, pagamento, residual/recebível, cliente e vencimento.",
+    "O vencimento usa data/hora explícitas em datetime-local no fuso local do computador, convertidas em Unix-ms conforme decisão humana registrada em BUSINESS_RULES.md.",
+    "Vitest, Rust file-backed/authority, quality/build, fmt/clippy/test debug/release, Wry e build Tauri passaram; dependências são cobertas por hashes idênticos a UI-008.",
+    "Inspeção visual dispensada por E4, sem declaração WCAG; CI remoto e receipt/readback adiados até depois de 29/11/2026; manter passes:false."
   ],
   "checks": [
-    "RECON de UI-001, SAL-020, dados catálogo e callers concluída; due date semantic decision request pendente.",
-    "RED focal antes de BUILD; Vitest/UI/API/saleInput; SQLite file-backed, authority e teste Wry oculto.",
-    "npm run quality/build; Rust fmt/clippy/debug/release/audit; build Tauri; scanners/fixtures aplicáveis.",
-    "Review read-only focal; spec, work item, matrices, handoff, roadmap, progress append-only; validators/map/gitignore/diff.",
-    "CI remoto e readback não consultados por E4; pendentes até depois de 29/11/2026."
+    "RECON local de UI-001/SAL-020, contratos, catálogo, capability e callers concluída; decisão de data/hora local registrada em BUSINESS_RULES.md/spec.",
+    "npm run quality: format, lint, typecheck e coverage; 127/127 testes em 20 arquivos; statements 92,86%, branches 89,49%, functions 92,61%, lines 94,88%.",
+    "npm run build e build Tauri --no-bundle --ci passaram; Tauri criou millani-artes.exe.",
+    "Rust fmt --check, Clippy all-targets -D warnings, testes debug/release e teste Wry focal 1/1 passaram.",
+    "Fixtures locais passaram: Gitleaks 16, OSV 44, npm audit 40, Cargo Audit 69, SAST 45, CI audits 42 e plugins Tauri 37 + 2 CLI.",
+    "OSV/npm/Cargo de dependências são reutilizados por hashes idênticos a UI-008; exceções aprovadas expiram em 27/11/2026.",
+    "Gitleaks source e cargo-audit não estão instalados; nenhum novo scan de segredo foi executado.",
+    "Validadores work-item/evidence/map/gitignore e fixtures documentais passaram; check-progress-log passou BASE f266da04→INDEX, preservando 1084131 bytes históricos.",
+    "CI remoto e receipt/readback não consultados por E4; pendentes até depois de 29/11/2026."
   ],
-  "evidence": "E2",
-  "humanGateRequired": true,
+  "evidence": "E3",
+  "humanGateRequired": false,
   "passes": false,
-  "notes": "RECON E2 em codex/ui010-sale-cart-20261125, base 27ed5450. UI-001/SAL-020 registrados como dependências em artefatos locais; nenhum CI remoto foi consultado por E4. Base técnica tem add/read/remove/finalize sale use cases e SQLite AdapterSqliteSaleStore; faltam catálogo products/customers, Tauri commands e UI cart. Pendência humana: semântica date→due_at_ms na pendência de venda; pergunta enviada em 25/11/2026. Sem implementação iniciada. UI-008/009 seguem passes:false mas E4 permite sequência local."
+  "notes": "UI-010 implementada no commit f266da04 da branch codex/ui010-sale-cart-20261125. Decisão humana mais recente: data e hora explícitas no fuso local do computador; regra registrada no produto e spec. Checks locais de frontend, Rust, Tauri e Wry passaram. Fixtures documentais e de segurança passaram; SAST foi somente fixture. Scans de dependências têm hashes idênticos aos de UI-008. Gitleaks e cargo-audit não estão instalados e scan novo de segredos não foi executado. Nenhum CI remoto foi consultado por E4. UI-008/009 e UI-010 mantêm passes:false enquanto faltam CI source/final e readback; E4 permite iniciar UI-011 após fechamento local."
 }
