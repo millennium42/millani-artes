@@ -4,6 +4,7 @@ pub(crate) mod customer_setup;
 pub(crate) mod entry_setup;
 pub(crate) mod exit_setup;
 pub(crate) mod product_setup;
+pub(crate) mod receivable_setup;
 pub(crate) mod sale_setup;
 pub(crate) mod transfer_setup;
 
@@ -37,6 +38,9 @@ pub(crate) fn startup() -> tauri::Result<()> {
             let product_store = product_setup::initialize_product_store_at(&data_dir)?;
             let customer_store = customer_setup::initialize_customer_store_at(&data_dir)?;
             let sale_store = sale_setup::initialize_sale_store_at(&data_dir)?;
+            let receivable_store =
+                receivable_setup::initialize_receivable_receipt_store_at(&data_dir)?;
+            let receivable_reader = account_setup::initialize_database_at(&data_dir)?;
             app.manage(AppDatabaseWriteLock::default());
             app.manage(account_setup::AccountSetupState::new(
                 account_store,
@@ -66,7 +70,15 @@ pub(crate) fn startup() -> tauri::Result<()> {
                 customer_store,
                 data_dir.clone(),
             ));
-            app.manage(sale_setup::SaleSetupState::new(sale_store, data_dir));
+            app.manage(sale_setup::SaleSetupState::new(
+                sale_store,
+                data_dir.clone(),
+            ));
+            app.manage(receivable_setup::ReceivableSetupState::new(
+                receivable_store,
+                receivable_reader,
+                data_dir,
+            ));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -83,7 +95,9 @@ pub(crate) fn startup() -> tauri::Result<()> {
             sale_setup::add_free_sale_item,
             sale_setup::read_sale,
             sale_setup::remove_sale_item,
-            sale_setup::finalize_sale
+            sale_setup::finalize_sale,
+            receivable_setup::list_open_receivables,
+            receivable_setup::record_receivable_receipt
         ])
         .run(tauri::generate_context!())
 }

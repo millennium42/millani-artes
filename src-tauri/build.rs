@@ -15,6 +15,8 @@ fn main() {
             "read_sale",
             "remove_sale_item",
             "finalize_sale",
+            "list_open_receivables",
+            "record_receivable_receipt",
             "security_probe_report",
         ]));
     tauri_build::try_build(attributes).expect("TAURI_BUILD_FAILED");

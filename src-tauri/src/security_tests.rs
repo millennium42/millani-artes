@@ -58,8 +58,10 @@ fn unselected_capability_cannot_grant_commands() {
             "allow-create-transfer".to_owned(),
             "allow-finalize-sale".to_owned(),
             "allow-list-accounts".to_owned(),
+            "allow-list-open-receivables".to_owned(),
             "allow-list-sale-catalog".to_owned(),
             "allow-read-sale".to_owned(),
+            "allow-record-receivable-receipt".to_owned(),
             "allow-remove-sale-item".to_owned()
         ]
     );
@@ -217,6 +219,32 @@ fn sale_commands_are_limited_to_the_local_main_webview() {
         "remove_sale_item",
         "finalize_sale",
     ] {
+        assert!(authority
+            .resolve_access(command, "main", "main", &Origin::Local)
+            .is_some());
+        assert!(authority
+            .resolve_access(command, "main", "main", &remote)
+            .is_none());
+        for (window, webview) in [("other", "other"), ("main", "other")] {
+            assert!(authority
+                .resolve_access(command, window, webview, &Origin::Local)
+                .is_none());
+            assert!(authority
+                .resolve_access(command, window, webview, &remote)
+                .is_none());
+        }
+    }
+}
+
+#[test]
+fn receivable_commands_are_limited_to_the_local_main_webview() {
+    let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+    let authority = context.runtime_authority_mut();
+    let remote = Origin::Remote {
+        url: "https://example.invalid".parse().unwrap(),
+    };
+
+    for command in ["list_open_receivables", "record_receivable_receipt"] {
         assert!(authority
             .resolve_access(command, "main", "main", &Origin::Local)
             .is_some());

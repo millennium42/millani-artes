@@ -6,6 +6,7 @@ import CustomerForm from "./CustomerForm";
 import EntryForm from "./EntryForm";
 import ExitForm from "./ExitForm";
 import ProductForm from "./ProductForm";
+import ReceivablesForm from "./ReceivablesForm";
 import SaleCart from "./SaleCart";
 import TransferForm from "./TransferForm";
 
@@ -193,6 +194,7 @@ export default function App() {
         <ProductForm />
         <CustomerForm />
         <SaleCart />
+        <ReceivablesForm accountRefreshKey={accountRefreshKey} />
         <EntryForm accountRefreshKey={accountRefreshKey} />
         <ExitForm accountRefreshKey={accountRefreshKey} />
         <TransferForm accountRefreshKey={accountRefreshKey} />

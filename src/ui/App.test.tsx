@@ -7,6 +7,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import * as accountApi from "./accountApi";
 import * as entryApi from "./entryApi";
+import * as receivableApi from "./receivableApi";
 import * as saleApi from "./saleApi";
 
 vi.mock("./accountApi", () => ({
@@ -22,6 +23,11 @@ vi.mock("./entryApi", () => ({
   createEntry: vi.fn(),
 }));
 
+vi.mock("./receivableApi", () => ({
+  listOpenReceivables: vi.fn(),
+  recordReceivableReceipt: vi.fn(),
+}));
+
 vi.mock("./saleApi", () => ({
   listSaleAccounts: vi.fn().mockResolvedValue([]),
   listSaleCatalog: vi.fn().mockResolvedValue({ products: [], customers: [] }),
@@ -34,6 +40,8 @@ vi.mock("./saleApi", () => ({
 
 beforeEach(() => {
   vi.mocked(entryApi.listAccounts).mockResolvedValue([]);
+  vi.mocked(receivableApi.listOpenReceivables).mockResolvedValue([]);
+  vi.mocked(receivableApi.recordReceivableReceipt).mockResolvedValue(undefined);
   vi.mocked(saleApi.listSaleAccounts).mockResolvedValue([]);
   vi.mocked(saleApi.listSaleCatalog).mockResolvedValue({
     products: [],
@@ -53,6 +61,14 @@ test("apresenta a marca e a configuração de contas", () => {
   expect(markup).toContain("<header>Millani Artes</header>");
   expect(markup).toContain("<h1>Configure suas contas</h1>");
   expect(markup).not.toContain("Aplicativo local em construção.");
+});
+
+test("monta a seção de recebimentos da jornada de cobrança", async () => {
+  render(<App />);
+
+  expect(
+    await screen.findByRole("heading", { name: "Recebimentos", level: 2 }),
+  ).toBeTruthy();
 });
 
 test("apresenta cadastro acessivel de categoria", () => {
@@ -103,6 +119,8 @@ test("recarrega contas disponiveis apos criar uma conta", async () => {
     .mockResolvedValueOnce([])
     .mockResolvedValueOnce([])
     .mockResolvedValueOnce([])
+    .mockResolvedValueOnce([])
+    .mockResolvedValueOnce([{ id, name: "Conta sintética" }])
     .mockResolvedValueOnce([{ id, name: "Conta sintética" }])
     .mockResolvedValueOnce([{ id, name: "Conta sintética" }])
     .mockResolvedValueOnce([{ id, name: "Conta sintética" }]);
@@ -126,7 +144,7 @@ test("recarrega contas disponiveis apos criar uma conta", async () => {
   expect(
     await screen.findAllByRole("option", { name: "Conta sintética" }),
   ).toHaveLength(2);
-  expect(entryApi.listAccounts).toHaveBeenCalledTimes(6);
+  expect(entryApi.listAccounts).toHaveBeenCalledTimes(8);
 });
 
 test("apresenta o formulário de saída na configuração inicial", async () => {

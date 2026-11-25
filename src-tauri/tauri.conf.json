@@ -24,7 +24,7 @@
       "capabilities": [
         {
           "identifier": "main-local-deny",
-          "description": "SEC-001 / ADR-021 / ADR-025 / ADR-026 / ADR-027 / ADR-028 / ADR-030 / ADR-031 / ADR-032: local main webview; account, category, entry, exit, transfer, product, customer and sale setup commands only. Tests: src/security_tests.rs.",
+          "description": "SEC-001 / ADR-021 / ADR-025 / ADR-026 / ADR-027 / ADR-028 / ADR-030 / ADR-031 / ADR-032 / ADR-033: local main webview; account, category, entry, exit, transfer, product, customer, sale and receivable setup commands only. Tests: src/security_tests.rs.",
           "local": true,
           "windows": [],
           "permissions": [
@@ -41,7 +41,9 @@
             "allow-add-free-sale-item",
             "allow-read-sale",
             "allow-remove-sale-item",
-            "allow-finalize-sale"
+            "allow-finalize-sale",
+            "allow-list-open-receivables",
+            "allow-record-receivable-receipt"
           ],
           "webviews": [
             "main"

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-record-receivable-receipt"
+description = "Enables the record_receivable_receipt command without any pre-configured scope."
+commands.allow = ["record_receivable_receipt"]
+
+[[permission]]
+identifier = "deny-record-receivable-receipt"
+description = "Denies the record_receivable_receipt command without any pre-configured scope."
+commands.deny = ["record_receivable_receipt"]

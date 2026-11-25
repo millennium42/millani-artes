@@ -135,6 +135,27 @@ button:disabled {
   gap: 0.55rem;
 }
 
+.receivable-option {
+  display: flex;
+  align-items: start;
+  gap: 0.55rem;
+  padding-block: 0.55rem;
+  border-block-end: 1px solid #d8d4cc;
+  cursor: pointer;
+}
+
+.receivable-option input[type="radio"] {
+  flex: none;
+  width: auto;
+  min-height: auto;
+  margin-block-start: 0.15rem;
+  accent-color: #25303b;
+}
+
+.receivable-option span {
+  font-weight: 400;
+}
+
 .sale-items {
   display: grid;
   gap: 0.75rem;
