@@ -1,0 +1,26 @@
+{
+  "id": "UI-012",
+  "title": "interface de recorrências",
+  "specPath": "planning/specs/UI-012.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "REC-015"],
+  "acceptanceCriteria": [
+    "Criar recorrências mensais fixas/variáveis e a obrigação inicial na competência escolhida usando os casos de uso existentes; gerar competências posteriores uma vez por regra/ano/mês.",
+    "Listar configuração e obrigações da competência com estado, vencimento e valor mínimos; permitir consultar outra competência sem saldo de conta ou dados desnecessários.",
+    "Informar valor positivo somente em obrigação variável aguardando valor; atualizar vencimento somente após due_at_ms pelo caso REC-011.",
+    "Pagar obrigação a pagar/vencida em uma conta escolhida, usando contexto persistido e REC-015 para evitar segunda saída; sem retry automático.",
+    "Parser JSON exato, IDs/centavos canônicos, erros estáticos, lock compartilhado e grants somente local/main.",
+    "React/API, SQLite file-backed, authority e Wry oculto provam geração, atualização, pagamento, rejeição, rollback/readback e ausência de saída duplicada.",
+    "Checks locais frontend/Rust/Tauri/security/documentos passam sem redução de thresholds ou dependência nova; visual/WCAG dispensados por EXC-UI-008-016-VISUAL; CI/readback adiados por EXC-UI-008-016-REMOTE-GATES-DEFERRED.",
+    "Manter in_progress/E3/passes:false até CI remoto source/final e receipt/readback posteriores; sem declarar release ou invariantes globais."
+  ],
+  "checks": [
+    "RECON local na branch codex/ui012-recurrence-20261125 a partir do HEAD c6bbac89816af2b02ff2cda5eb3ffbc887c0a26b; CI remoto não consultado por E4.",
+    "REC-001–REC-015, migração 007, casos de uso/adapters, invariantes, calendário, Tauri setup, capability e padrões React inspecionados; UI/IPC recorrência ausentes.",
+    "E2 reserva de paths e ADR-034 antes da implementação; RED de tela/API/parser/authority a executar antes do BUILD."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Fatia React→IPC→casos REC existentes→SQLite para regras fixas/variáveis e obrigações mensais. Não inclui CRUD de regra, execução agendada nem edição de regras. E4 permite avançar localmente sem CI/readback e dispensa inspeção visual/WCAG, sem dispensar testes locais, segurança, review ou reconciliação documental."
+}

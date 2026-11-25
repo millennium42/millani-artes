@@ -62,3 +62,6 @@ A fronteira lista produtos ativos e clientes somente por ID/nome; telefone não 
 ## UI-011 — superfície de recebimento (E3 local)
 
 Dois comandos e grants estreitos expõem IDs/nome/vencimento/saldo positivo e recebem JSON exato; telefone, saldos de conta, SQL e payload não são enviados à UI. Testes validam authority local/main, origem remota/webviews não selecionados, erros estáticos, lock, rollback e dados file-backed; Wry oculto React→IPC→SQLite passou 1/1. Evidência focal, não teste de ataque remoto nem segurança geral. Sem dependência/manifests alterados; CI/readback por E4 pendentes; inspeção visual/WCAG dispensadas.
+## UI-012 — interface de recorrências (E2 RECON)
+
+Superfície planejada: uma listagem de competência e comandos estreitos para criar/gerar regra fixa/variável, informar valor, marcar vencida e pagar. Usar JSON exato, IDs/centavos canônicos, erro estático, `AppDatabaseWriteLock` e grants explícitos somente local/main. Payloads mínimos; `list_accounts` retorna ID/nome; não devolver saldo. RED de autoridade e parser pendente antes do BUILD. Sem teste ou conclusão de segurança neste RECON.

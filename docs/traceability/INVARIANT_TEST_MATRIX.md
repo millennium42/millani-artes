@@ -329,3 +329,6 @@ O teste SQLite file-backed finaliza venda com item de produto e item livre, paga
 ## UI-011 — recebimento de pendências (E3 local)
 
 `lists_only_open_finalized_receivables_with_minimal_customer_data` verifica venda finalizada, saldo após recibos e redução por devolução, nome sem telefone e exclusão de venda aberta. `records_partial_and_final_receipts_then_hides_the_settled_due` prova atualização após parcela e quitação, conta/contexto e duas auditorias por recebimento; os testes de request/audit/lock rejeitam entrada inválida e falhas sem escrita parcial. React/API 22 testes focais passaram dentro de `npm run quality` (138/138); Wry oculto UI→IPC→SQLite passou 1/1. Evidência focal de INV-FIN-004/006/007, sem fechamento global, SMK-006, CI/readback ou produção.
+## UI-012 — recorrências (planejado E2)
+
+Provar React→IPC→REC gerador/valor/vencimento/pagamento→SQLite para regra fixa/variável, competência única, transições válidas, conta/contexto, erro/rollback e pagamento sem segunda saída. REC-015 é a autoridade de não duplicação; um teste UI focal não fecha `INV-REC-001` globalmente nem outras origens/processos. Ainda não executado.

@@ -9,3 +9,4 @@ ADRs aceitos registram contexto, decisão, alternativas, consequências, riscos 
 - [ADR-031 — cadastro de cliente pela interface](ADR-031-ui009-customer-form.md): payload mínimo, integração CUS-005 e capability local para UI-009.
 - [ADR-032 — carrinho de venda local](ADR-032-ui010-sale-cart.md): catálogo mínimo, comandos Tauri estreitos e integração com SAL-020 para UI-010.
 - [ADR-033 — recebimento local de pendências](ADR-033-ui011-receivable-receipt.md): leitura mínima e recebimento atômico pela interface local para UI-011.
+- [ADR-034 — interface local de recorrências](ADR-034-ui012-recurrences.md): competência explícita e transições pelas operações existentes para UI-012.

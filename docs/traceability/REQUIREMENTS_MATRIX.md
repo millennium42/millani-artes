@@ -1076,3 +1076,6 @@ UI-010 conecta catálogo mínimo, snapshots de produto/item livre, pagamentos in
 ## UI-011 — recebimento de pendências (E3 local; passes:false)
 
 No SHA `1313bc8541aa7081f8cf087ae43c5adb0e655897`, a UI React→IPC→RCV-010 lista apenas saldos positivos de vendas finalizadas, incluindo recibos e reduções por devolução, sem telefone. Uma parcela ou quitação cria recibo, movimento de entrada na conta/contexto escolhidos e auditorias atomicamente; estado file-backed confirma atualização após parcela e remoção após quitação. Vitest 138/138, Rust fmt/clippy/debug/release, build frontend/Tauri e Wry oculto 1/1 passaram. Teste focal não fecha INV-FIN-004/006/007 globalmente, SMK-006, produção ou WCAG. CI source/final e receipt/readback não consultados por E4; `passes:false`.
+## UI-012 — recorrências (E2 RECON)
+
+UI-001 e REC-015 são as dependências diretas. UI/IPC inexistentes; migration 007, geradores, valor por ocorrência, estado vencido e pagamento já estão no backend. A fatia planejada liga criação + primeira competência, geração mensal selecionada, valor variável, atualização explícita de vencimento e pagamento em conta à configuração/obrigação persistidas. Reutilizar UTC−3 fixo/fim de dia de REC-011; `datetime-local` da UI-010 é específico a vendas. Nenhum teste UI-012 executado; sem claim de implementação ou invariant closure.

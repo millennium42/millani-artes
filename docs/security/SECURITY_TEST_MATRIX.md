@@ -637,3 +637,6 @@ Gitleaks 8.30.1 examinou 1.052 commits, 0 findings; binário SHA-256 17157e2ee8b
 ## UI-011 — recebimento (E3 local; passes:false)
 
 Dois comandos Tauri e grants explícitos limitam listagem e registro a local/main; testes negam origens/webviews não selecionados. Parser exato valida IDs de 16 bytes, centavos canônicos e contexto; erros são estáticos; consulta não lê telefone; `AppDatabaseWriteLock` serializa escrita/leitura. Testes SQLite cobrem saldo líquido após recibos/devoluções, parcelamento, quitação, rollback e autoridade; Wry oculto UI→IPC→SQLite passou 1/1. Não é teste de ataque remoto nem conclusão de segurança geral. Hashes dos quatro manifests idênticos à base UI-011; nenhum scanner de dependência/segredo foi reexecutado; registros e indisponibilidade local de Gitleaks/cargo-audit estão em UI-010. Sem CI/readback por E4; sem WCAG ou visual.
+## UI-012 — recorrências (planejado E2)
+
+Provas pendentes: parser/IDs/centavos/período exatos; chaves extras rejeitadas; grants local/main sem origem remota/webviews não selecionados; códigos de erro sem detalhes internos; lock compartilhado; SQLite rollback/reopen e pagamento único pelo use case REC-015. A UI não recebe saldos de conta. Ainda sem comandos, testes ou conclusão de segurança.
