@@ -264,7 +264,9 @@ export default function EntryForm({ accountRefreshKey = 0 }: EntryFormProps) {
               {formError}
             </p>
           )}
-          <button type="submit">Registrar entrada</button>
+          <button type="submit">
+            {isSubmitting ? "Registrando…" : "Registrar entrada"}
+          </button>
         </fieldset>
       </form>
       {isSubmitting && (

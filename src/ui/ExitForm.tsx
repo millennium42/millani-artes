@@ -265,7 +265,9 @@ export default function ExitForm({ accountRefreshKey = 0 }: ExitFormProps) {
               {formError}
             </p>
           )}
-          <button type="submit">Registrar saída</button>
+          <button type="submit">
+            {isSubmitting ? "Registrando…" : "Registrar saída"}
+          </button>
         </fieldset>
       </form>
       {isSubmitting && (

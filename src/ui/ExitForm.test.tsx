@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, test, vi } from "vitest";
 import ExitForm from "./ExitForm";
@@ -198,10 +204,25 @@ test("sucesso confirmado limpa o formulário e devolve foco à conta", async () 
     screen.getByRole("combobox", { name: "Contexto" }),
     "factory",
   );
-  const submit = screen.getByRole("button", { name: "Registrar saída" });
+  const submit = screen.getByRole("button", {
+    name: "Registrar saída",
+  }) as HTMLButtonElement;
   await user.click(submit);
 
   expect(submit.matches(":disabled")).toBe(true);
+  expect(
+    (
+      screen.getByRole("button", {
+        name: "Registrando…",
+      }) as HTMLButtonElement
+    ).matches(":disabled"),
+  ).toBe(true);
+  expect(screen.getByRole("status").textContent).toContain(
+    "Registrando saída…",
+  );
+  if (submit.form === null) throw new Error("UI015_FORM_MISSING");
+  fireEvent.submit(submit.form);
+  expect(exitApi.createExit).toHaveBeenCalledTimes(1);
   expect(exitApi.createExit).toHaveBeenCalledWith({
     accountId,
     amountCents: "1234",
