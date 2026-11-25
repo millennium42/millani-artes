@@ -9,6 +9,7 @@ import * as accountApi from "./accountApi";
 import * as entryApi from "./entryApi";
 import * as receivableApi from "./receivableApi";
 import * as recurrenceApi from "./recurrenceApi";
+import * as returnsApi from "./returnsApi";
 import * as saleApi from "./saleApi";
 
 vi.mock("./accountApi", () => ({
@@ -40,6 +41,14 @@ vi.mock("./recurrenceApi", () => ({
   supplyObligationAmount: vi.fn(),
 }));
 
+vi.mock("./returnsApi", () => ({
+  cancelPaidSale: vi.fn(),
+  listReturnableSales: vi.fn(),
+  previewSaleCancellation: vi.fn(),
+  recordSaleRefund: vi.fn(),
+  recordSaleReturn: vi.fn(),
+}));
+
 vi.mock("./saleApi", () => ({
   listSaleAccounts: vi.fn().mockResolvedValue([]),
   listSaleCatalog: vi.fn().mockResolvedValue({ products: [], customers: [] }),
@@ -55,6 +64,7 @@ beforeEach(() => {
   vi.mocked(receivableApi.listOpenReceivables).mockResolvedValue([]);
   vi.mocked(receivableApi.recordReceivableReceipt).mockResolvedValue(undefined);
   vi.mocked(recurrenceApi.listRecurrencePeriod).mockResolvedValue([]);
+  vi.mocked(returnsApi.listReturnableSales).mockResolvedValue([]);
   vi.mocked(saleApi.listSaleAccounts).mockResolvedValue([]);
   vi.mocked(saleApi.listSaleCatalog).mockResolvedValue({
     products: [],

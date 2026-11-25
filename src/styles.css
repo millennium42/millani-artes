@@ -231,6 +231,12 @@ button:disabled {
   margin: 0;
 }
 
+.return-sale h3,
+.return-sale h4,
+.return-sale p {
+  margin: 0;
+}
+
 .recurrence-list p + p {
   margin-block-start: 0.3rem;
 }
@@ -238,6 +244,38 @@ button:disabled {
 .recurrence-row-action {
   display: grid;
   gap: 0.45rem;
+}
+
+.return-sale-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.return-sale-list > li {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid #d8d4cc;
+}
+
+.return-row-action,
+.return-refunds,
+.return-cancellation-preview {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.return-cancellation-preview {
+  padding: 0.75rem;
+  border: 1px solid #d8d4cc;
+  border-radius: 0.35rem;
+}
+
+.return-cancellation-preview ul {
+  margin-block: 0;
 }
 
 @media (min-width: 600px) {

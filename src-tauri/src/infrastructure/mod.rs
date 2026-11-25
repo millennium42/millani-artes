@@ -6,6 +6,7 @@ pub(crate) mod exit_setup;
 pub(crate) mod product_setup;
 pub(crate) mod receivable_setup;
 pub(crate) mod recurrence_setup;
+pub(crate) mod sale_return_setup;
 pub(crate) mod sale_setup;
 pub(crate) mod transfer_setup;
 
@@ -43,6 +44,7 @@ pub(crate) fn startup() -> tauri::Result<()> {
                 receivable_setup::initialize_receivable_receipt_store_at(&data_dir)?;
             let receivable_reader = account_setup::initialize_database_at(&data_dir)?;
             let recurrence_state = recurrence_setup::initialize_recurrence_setup_at(&data_dir)?;
+            let sale_return_state = sale_return_setup::SaleReturnSetupState::new(data_dir.clone());
             app.manage(AppDatabaseWriteLock::default());
             app.manage(account_setup::AccountSetupState::new(
                 account_store,
@@ -79,9 +81,10 @@ pub(crate) fn startup() -> tauri::Result<()> {
             app.manage(receivable_setup::ReceivableSetupState::new(
                 receivable_store,
                 receivable_reader,
-                data_dir,
+                data_dir.clone(),
             ));
             app.manage(recurrence_state);
+            app.manage(sale_return_state);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -108,7 +111,12 @@ pub(crate) fn startup() -> tauri::Result<()> {
             recurrence_setup::generate_variable_obligation,
             recurrence_setup::supply_obligation_amount,
             recurrence_setup::mark_obligation_overdue,
-            recurrence_setup::pay_recurrence
+            recurrence_setup::pay_recurrence,
+            sale_return_setup::list_returnable_sales,
+            sale_return_setup::record_sale_return,
+            sale_return_setup::record_sale_refund,
+            sale_return_setup::preview_sale_cancellation,
+            sale_return_setup::cancel_paid_sale
         ])
         .run(tauri::generate_context!())
 }
@@ -129,6 +137,10 @@ pub(crate) fn emit_failure(failure: Failure) {
 #[cfg(test)]
 #[path = "exit_setup_tests.rs"]
 mod exit_setup_tests;
+
+#[cfg(test)]
+#[path = "sale_return_setup_tests.rs"]
+mod sale_return_setup_tests;
 
 #[cfg(test)]
 #[path = "transfer_setup_tests.rs"]

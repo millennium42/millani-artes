@@ -17,10 +17,16 @@
   "checks": [
     "RECON local na branch codex/ui013-return-20261125 a partir do HEAD 83ab5c1451d912d1310759e1823aada7132ec3b5; CI remoto não consultado por E4.",
     "UI-001, RET-005–RET-013, regras comerciais, invariantes, migrações 010–017, casos de uso/adapters, trava, capability e padrões React inspecionados.",
-    "RECON: UI/API/comandos/grants de devolução e reembolso ausentes; use cases de devolução, reembolso e cancelamento já existentes."
+    "RED precedeu BUILD: Vitest de API/componente e teste de authority cobriram ausência inicial de módulos/grants.",
+    "npm run quality passou: 26 arquivos, 162/162 testes; 90,77% statements, 85,74% branches, 91,91% functions, 93,26% lines. npm run build passou.",
+    "Rust fmt --check, clippy --all-targets -- -D warnings e cargo test completos passaram; teste Wry oculto 1/1 confirmou devolução/reembolso React→IPC→SQLite com Vite local 127.0.0.1:1420.",
+    "SQLite file-backed cobre devolução sem saída, reembolso parcial/conta/contexto, preview adulterado sem escrita e cancelamento atômico. Authority testa apenas local/main.",
+    "cargo audit: 0 vulnerabilidades e 3 avisos herdados (chrono 0.4.45 e proc-macro-error 1.0.4 não mantidos; glib 0.18.5 soundness). Sem dependências alteradas.",
+    "Validadores documentais locais passaram: work-items/evidence 208, fixtures 70/25/26, mapa 28 fontes/1056 arquivos, gitignore 28/4 e append-only preservou 1088335 bytes históricos em HEAD→INDEX.",
+    "Review focal estática sem achado bloqueador observado; projeção sem paginação/benchmark de histórico. Gitleaks, OSV, npm audit e SAST não executados; visual/WCAG dispensadas e CI/readback remotos não consultados por E4."
   ],
-  "evidence": "E2",
+  "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "Reserva de paths definida antes do RED/BUILD. A UI reutiliza RET-006/007/010/012/013; não adiciona política financeira, schema ou dependência. Visual/WCAG e CI/readback remoto adiados por E4."
+  "notes": "Reserva de paths definida antes do RED/BUILD. A UI reutiliza RET-006/007/010/012/013; não adiciona política financeira, schema ou dependência. Wry confirma somente devolução/reembolso; cancelamento não teve E2E Wry. Visual/WCAG e CI/readback remoto adiados por E4. Manter in_progress/E3/passes:false; sem release, SMK-008 ou fechamento global de invariantes."
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-preview-sale-cancellation"
+description = "Enables the preview_sale_cancellation command without any pre-configured scope."
+commands.allow = ["preview_sale_cancellation"]
+
+[[permission]]
+identifier = "deny-preview-sale-cancellation"
+description = "Denies the preview_sale_cancellation command without any pre-configured scope."
+commands.deny = ["preview_sale_cancellation"]

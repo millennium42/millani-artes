@@ -49,6 +49,7 @@ fn unselected_capability_cannot_grant_commands() {
         vec![
             "allow-add-free-sale-item".to_owned(),
             "allow-add-product-sale-item".to_owned(),
+            "allow-cancel-paid-sale".to_owned(),
             "allow-create-account".to_owned(),
             "allow-create-category".to_owned(),
             "allow-create-customer".to_owned(),
@@ -64,11 +65,15 @@ fn unselected_capability_cannot_grant_commands() {
             "allow-list-accounts".to_owned(),
             "allow-list-open-receivables".to_owned(),
             "allow-list-recurrence-period".to_owned(),
+            "allow-list-returnable-sales".to_owned(),
             "allow-list-sale-catalog".to_owned(),
             "allow-mark-obligation-overdue".to_owned(),
             "allow-pay-recurrence".to_owned(),
+            "allow-preview-sale-cancellation".to_owned(),
             "allow-read-sale".to_owned(),
             "allow-record-receivable-receipt".to_owned(),
+            "allow-record-sale-refund".to_owned(),
+            "allow-record-sale-return".to_owned(),
             "allow-remove-sale-item".to_owned(),
             "allow-supply-obligation-amount".to_owned()
         ]
@@ -291,6 +296,38 @@ fn receivable_commands_are_limited_to_the_local_main_webview() {
     };
 
     for command in ["list_open_receivables", "record_receivable_receipt"] {
+        assert!(authority
+            .resolve_access(command, "main", "main", &Origin::Local)
+            .is_some());
+        assert!(authority
+            .resolve_access(command, "main", "main", &remote)
+            .is_none());
+        for (window, webview) in [("other", "other"), ("main", "other")] {
+            assert!(authority
+                .resolve_access(command, window, webview, &Origin::Local)
+                .is_none());
+            assert!(authority
+                .resolve_access(command, window, webview, &remote)
+                .is_none());
+        }
+    }
+}
+
+#[test]
+fn return_and_cancellation_commands_are_limited_to_the_local_main_webview() {
+    let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+    let authority = context.runtime_authority_mut();
+    let remote = Origin::Remote {
+        url: "https://example.invalid".parse().unwrap(),
+    };
+
+    for command in [
+        "list_returnable_sales",
+        "record_sale_return",
+        "record_sale_refund",
+        "preview_sale_cancellation",
+        "cancel_paid_sale",
+    ] {
         assert!(authority
             .resolve_access(command, "main", "main", &Origin::Local)
             .is_some());
