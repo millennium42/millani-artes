@@ -11,15 +11,18 @@
     "Reutilizar record_receivable_receipt e AdapterSqliteReceivableReceiptStore para gravar recibo, entrada em uma conta e auditorias atomicamente; o backend revalida o saldo.",
     "Comandos Tauri list_open_receivables/record_receivable_receipt exigem resposta estática, parser exato para escrita, trava compartilhada e grants dedicados local/main.",
     "React/API/Rust/SQLite/Wry provam lista, leitura após escrita, conta/contexto escolhidos, atomicidade, rejeição sem escrita, preservação em erro e bloqueio de envio repetido.",
+    "Um resultado IPC ambíguo atualiza o saldo e exige confirmação explícita antes de permitir nova tentativa; contas recarregam após cadastro na tela raiz.",
     "Checks locais frontend/Rust/Tauri/segurança/documentos passam sem thresholds reduzidos/dependências novas; inspeção visual/WCAG dispensadas por EXC-UI-008-016-VISUAL; CI/readback adiados por EXC-UI-008-016-REMOTE-GATES-DEFERRED.",
     "Manter in_progress/E3/passes:false até CI remoto source/final e receipt/readback posteriores; sem declarar release ou invariantes globais."
   ],
   "checks": [
     "RECON local concluída na branch codex/ui011-receipt-20261125 a partir do HEAD local 5be7bfb4ee9b168f2d21403a4e617d2bdc5676a8; CI remoto não consultado pela E4.",
     "Contrato RCV-010, fluxo de recebimento, query do dashboard, list_accounts, AppDatabaseWriteLock, parsers Tauri, authority e padrões React lidos.",
-    "E2: spec/ADR/work-item/handoff e paths de implementação reservados; nenhum RED, BUILD ou teste executado até agora."
+    "E2 documental commitado; RED esperado registrado para API/componente, listagem Rust e capability antes do BUILD.",
+    "E3 no SHA 1313bc8541aa7081f8cf087ae43c5adb0e655897: npm quality 138/138 e build frontend; Rust fmt/clippy/debug/release; Wry oculto 1/1; build Tauri sem bundle.",
+    "Testes Rust completos por modo: 353 biblioteca, 58 binário + 5 ignorados, 284 SQLite e 40 doctests; focal UI-011 inclui 17 biblioteca, 6 setup e 37 SQLite; sem dependências novas. CI/readback não consultados por E4."
   ],
-  "evidence": "E2",
+  "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
   "notes": "Fatia UI→IPC→SQLite para localizar e receber saldo pendente. E4 permite avançar localmente sem CI/readback e dispensa inspeção visual/WCAG, sem dispensar testes locais, segurança, revisão ou reconciliação documental."
