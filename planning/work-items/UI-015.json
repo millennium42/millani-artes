@@ -1,0 +1,24 @@
+{
+  "id": "UI-015",
+  "title": "estados de carregamento, vazio e erro nos formulários com conta",
+  "specPath": "planning/specs/UI-015.md",
+  "status": "in_progress",
+  "dependencies": ["UI-005", "UI-006", "UI-007"],
+  "acceptanceCriteria": [
+    "Entrada e saída mostram rótulo pendente Registrando… durante envio, como a transferência, e mantêm controles bloqueados e status anunciado.",
+    "Estados de conta carregando, vazio/insuficiente, erro/retry e refresh em segundo plano preservando valores/foco permanecem cobertos nos três formulários.",
+    "Testes de componente conferem o estado enquanto a promessa de escrita permanece pendente e depois confirmam o sucesso; nenhum envio duplicado é criado.",
+    "Quality e build frontend passam sem alteração de dependências ou thresholds.",
+    "Manter in_progress/E3/passes:false; gates visuais/WCAG e CI/readback remoto seguem E4; não declarar release ou produção."
+  ],
+  "checks": [
+    "RECON local na branch codex/ui015-empty-error-loading-20261125, base commitada 8ae6e6dc0a7a1e77f228b22e9098c5c6c7dce965.",
+    "UI-005/006/007 fornecem carregamento, vazio/insuficiente, erro/retry e refresh; testes existentes verificam preservação do formulário/foco.",
+    "Diferença identificada: EntryForm e ExitForm não mudam o rótulo do botão em envio pendente; TransferForm já exibe Registrando....",
+    "Sem novo backend, contrato IPC, capability, migration, dependência ou ADR; CI remoto não consultado por E4."
+  ],
+  "evidence": "E2",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Reserva focal para feedback pendente coerente nos três formulários. Não reauditar provas dos itens dependentes; visual/WCAG e CI/readback remoto permanecem dispensados/adiados por E4."
+}
