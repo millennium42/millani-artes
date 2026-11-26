@@ -24,7 +24,8 @@
     "cargo audit --locked --file src-tauri/Cargo.lock",
     "Scans no SHA 3a3f3fa9df8a126cb418e1a9ac321577986d8647: Gitleaks 1.052/0; OSV 604 pacotes/4 aprovações vigentes/0 fora; npm 182/0; Cargo Audit 422/0 vulnerabilidades/3 avisos aprovados; plugins Tauri 0; SAST fixtures-only. Teste Tauri/Wry oculto executado com perfil e banco temporários; dispensa visual E4 registrada em planning/exceptions/UI-008-016-VISUAL.md.",
     "P-REV read-only; CI source/final e release_evidence no SHA exato",
-    "Status-sync local: project-map 28 fontes/979 arquivos; evidence 25 fixtures/203 work items; work-items 70 fixtures/203; gitignore 28 artefatos/4 fontes preservadas; progress-log 26 fixtures e append-only HEAD->INDEX preservou 1.076.038 bytes históricos; seletor frontend false/20 fixtures; plugins Tauri 37 fixtures + 2 CLI/0 plugins/0 registros ADR; diff cached --check passou."
+    "Status-sync local: project-map 28 fontes/979 arquivos; evidence 25 fixtures/203 work items; work-items 70 fixtures/203; gitignore 28 artefatos/4 fontes preservadas; progress-log 26 fixtures e append-only HEAD->INDEX preservou 1.076.038 bytes históricos; seletor frontend false/20 fixtures; plugins Tauri 37 fixtures + 2 CLI/0 plugins/0 registros ADR; diff cached --check passou.",
+    "Checkpoint de 25/11/2026: UI-009–UI-016 também foram concluídas localmente sob decisão E4; a nota de que UI-009 não havia iniciado era um checkpoint anterior. Todos os nove seguem in_progress/E3/passes:false até CI source/final e receipt/readback após 29/11."
   ],
   "evidence": "E3",
   "humanGateRequired": false,

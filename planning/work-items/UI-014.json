@@ -21,10 +21,11 @@
     "Uma execução paralela --all-targets falhou uma vez em teste preexistente de devolução que espera diretório temporário ausente; o teste isolado passou 1/1, a suíte do binário passou 71/71 aplicáveis e a suíte serial completa passou. A causa raiz não foi demonstrada.",
     "Cargo Audit no src-tauri/Cargo.lock: 422 dependências, 0 vulnerabilidades e 3 avisos herdados permitidos (chrono/proc-macro-error sem manutenção; glib soundness). check_tauri_plugins.py passou com 0 plugins.",
     "Wry oculto foi tentado duas vezes; o monitor encerrou o app aos 35 s e 90 s, e a leitura final mostrou status dashboard-loaded com exit code 1. Não contar como prova funcional nativa; o harness instável foi removido. Nenhum screenshot foi produzido.",
-    "Review focal estática sem achado bloqueador observado; lista sem paginação não foi benchmarkada. Validadores documentais do fechamento ainda pendentes; visual/WCAG dispensada; CI/readback remoto permanece adiado por E4."
+    "Review focal estática sem achado bloqueador observado; lista sem paginação não foi benchmarkada. Validadores documentais do fechamento ainda pendentes; visual/WCAG dispensada; CI/readback remoto permanece adiado por E4.",
+    "Validadores documentais agregados concluídos após este checkpoint: 211 work items/evidence, fixtures 70/25/26, mapa 28 fontes/1073 arquivos, gitignore 28/4; append-only preservou 1.095.598 bytes. A nota anterior de validadores pendentes foi supersedida."
   ],
   "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "O painel apresenta somente nome/saldo por conta, sem IDs, e as oito demais projeções em strings de centavos; uma chamada Tauri usa casos de uso/adapters existentes e conexões read-only/query_only. A resposta combinada não garante snapshot atômico diante de escritores externos. Permanecem pendentes os validadores documentais e, por decisão humana, CI/readback remoto após 29/11/2026; isso não impede o sequenciamento local para UI-015, mas não autoriza released/passes:true."
+  "notes": "O painel apresenta somente nome/saldo por conta, sem IDs, e as oito demais projeções em strings de centavos; uma chamada Tauri usa casos de uso/adapters existentes e conexões read-only/query_only. A resposta combinada não garante snapshot atômico diante de escritores externos. Os validadores documentais passaram na reconciliação agregada de UI-016; UI-015 e UI-016 avançaram localmente sob E4. CI/readback remoto continuam adiados até depois de 29/11/2026, então este item segue in_progress/E3/passes:false sem release."
 }
