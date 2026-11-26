@@ -28,7 +28,8 @@
     "OSV/npm/Cargo de dependências são reutilizados por hashes idênticos a UI-008; exceções aprovadas expiram em 27/11/2026.",
     "Gitleaks source e cargo-audit não estão instalados; nenhum novo scan de segredo foi executado.",
     "Validadores work-item/evidence/map/gitignore e fixtures documentais passaram; check-progress-log passou BASE f266da04→INDEX, preservando 1084131 bytes históricos.",
-    "CI remoto e receipt/readback não consultados por E4; pendentes até depois de 29/11/2026."
+    "CI remoto e receipt/readback não consultados por E4; pendentes até depois de 29/11/2026.",
+    "REVIEW focal read-only em 26/11/2026 (E2, feito pelo integrador; não independente): parser de data/hora local, rascunho, respostas de erro, autoridade/grants e finalização transacional; sem achado de correção nos caminhos revisados."
   ],
   "evidence": "E3",
   "humanGateRequired": false,

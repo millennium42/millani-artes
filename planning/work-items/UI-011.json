@@ -20,7 +20,8 @@
     "Contrato RCV-010, fluxo de recebimento, query do dashboard, list_accounts, AppDatabaseWriteLock, parsers Tauri, authority e padrões React lidos.",
     "E2 documental commitado; RED esperado registrado para API/componente, listagem Rust e capability antes do BUILD.",
     "E3 no SHA 1313bc8541aa7081f8cf087ae43c5adb0e655897: npm quality 138/138 e build frontend; Rust fmt/clippy/debug/release; Wry oculto 1/1; build Tauri sem bundle.",
-    "Testes Rust completos por modo: 353 biblioteca, 58 binário + 5 ignorados, 284 SQLite e 40 doctests; focal UI-011 inclui 17 biblioteca, 6 setup e 37 SQLite; sem dependências novas. CI/readback não consultados por E4."
+    "Testes Rust completos por modo: 353 biblioteca, 58 binário + 5 ignorados, 284 SQLite e 40 doctests; focal UI-011 inclui 17 biblioteca, 6 setup e 37 SQLite; sem dependências novas. CI/readback não consultados por E4.",
+    "REVIEW focal read-only em 26/11/2026 (E2, feito pelo integrador; não independente): saldo canônico após recibos/devoluções, parser e autoridade, transação recibo/entrada/auditoria e resultado IPC ambíguo bloqueado até atualização/ack; sem achado de correção nos caminhos revisados."
   ],
   "evidence": "E3",
   "humanGateRequired": false,
