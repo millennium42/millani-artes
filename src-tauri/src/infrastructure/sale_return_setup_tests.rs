@@ -11,6 +11,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{atomic::AtomicBool, mpsc, Arc, Mutex};
 #[cfg(target_os = "windows")]
 use std::time::{Duration, Instant};
+use std::time::{SystemTime, UNIX_EPOCH};
 #[cfg(target_os = "windows")]
 use tauri::{Listener, Manager};
 
@@ -23,12 +24,17 @@ struct TestDirectory(PathBuf);
 
 impl TestDirectory {
     fn new() -> Self {
+        // A recycled test PID must not reuse a directory left by an interrupted run.
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("UI013_SYSTEM_TIME_INVALID")
+            .as_nanos();
         let path = std::env::temp_dir().join(format!(
-            "millani-ui013-{}-{}",
+            "millani-ui013-{}-{nonce}-{}",
             std::process::id(),
             NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed)
         ));
-        std::fs::create_dir_all(&path).expect("UI013_TEMP_DIRECTORY_CREATE_FAILED");
+        std::fs::create_dir(&path).expect("UI013_TEMP_DIRECTORY_CREATE_FAILED");
         Self(path)
     }
 
