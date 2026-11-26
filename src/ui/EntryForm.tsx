@@ -5,9 +5,15 @@ import { parseEntryAmountCents } from "./entryInput";
 const AMOUNT_HELP =
   "Use vírgula decimal, no máximo duas casas e sem separador de milhares.";
 
-type EntryFormProps = { accountRefreshKey?: number };
+type EntryFormProps = {
+  accountRefreshKey?: number;
+  onSubmittingChange?: (isSubmitting: boolean) => void;
+};
 
-export default function EntryForm({ accountRefreshKey = 0 }: EntryFormProps) {
+export default function EntryForm({
+  accountRefreshKey = 0,
+  onSubmittingChange,
+}: EntryFormProps) {
   const [accounts, setAccounts] = useState<EntryAccount[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -86,6 +92,7 @@ export default function EntryForm({ accountRefreshKey = 0 }: EntryFormProps) {
 
     isSubmittingRef.current = true;
     setIsSubmitting(true);
+    onSubmittingChange?.(true);
     try {
       await createEntry({
         accountId: selectedAccount.id,
@@ -103,6 +110,7 @@ export default function EntryForm({ accountRefreshKey = 0 }: EntryFormProps) {
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
+      onSubmittingChange?.(false);
     }
   }
 

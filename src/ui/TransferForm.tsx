@@ -6,11 +6,15 @@ import { parseEntryAmountCents } from "./entryInput";
 const AMOUNT_HELP =
   "Use vírgula decimal, no máximo duas casas e sem separador de milhares.";
 
-type TransferFormProps = { accountRefreshKey?: number };
+type TransferFormProps = {
+  accountRefreshKey?: number;
+  onSubmittingChange?: (isSubmitting: boolean) => void;
+};
 type ContextValue = TransferContext | "";
 
 export default function TransferForm({
   accountRefreshKey = 0,
+  onSubmittingChange,
 }: TransferFormProps) {
   const [accounts, setAccounts] = useState<EntryAccount[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -101,6 +105,7 @@ export default function TransferForm({
 
     isSubmittingRef.current = true;
     setIsSubmitting(true);
+    onSubmittingChange?.(true);
     try {
       await createTransfer({
         sourceAccountId: sourceAccount.id,
@@ -122,6 +127,7 @@ export default function TransferForm({
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
+      onSubmittingChange?.(false);
     }
   }
 

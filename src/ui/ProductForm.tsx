@@ -7,7 +7,11 @@ const PRICE_HELP =
 
 type FocusTarget = "alert" | "name" | "price" | null;
 
-export default function ProductForm() {
+type ProductFormProps = {
+  onSubmittingChange?: (isSubmitting: boolean) => void;
+};
+
+export default function ProductForm({ onSubmittingChange }: ProductFormProps) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
@@ -52,6 +56,7 @@ export default function ProductForm() {
 
     isSubmittingRef.current = true;
     setIsSubmitting(true);
+    onSubmittingChange?.(true);
     try {
       await createProduct({ name, description, suggestedPriceCents });
       setName("");
@@ -72,6 +77,7 @@ export default function ProductForm() {
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
+      onSubmittingChange?.(false);
     }
   }
 

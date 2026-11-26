@@ -7,6 +7,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import * as accountApi from "./accountApi";
 import * as entryApi from "./entryApi";
+import * as productApi from "./productApi";
 
 vi.mock("./accountApi", () => ({
   createAccount: vi.fn(),
@@ -21,6 +22,10 @@ vi.mock("./entryApi", () => ({
   createEntry: vi.fn(),
 }));
 
+vi.mock("./productApi", () => ({
+  createProduct: vi.fn(),
+}));
+
 beforeEach(() => {
   vi.mocked(entryApi.listAccounts).mockResolvedValue([]);
 });
@@ -30,19 +35,52 @@ afterEach(() => {
   vi.resetAllMocks();
 });
 
-test("apresenta a marca e a configuração de contas", () => {
+test("apresenta a marca, o menu e a página inicial de contas", () => {
   const markup = renderToStaticMarkup(<App />);
 
-  expect(markup).toContain("<header>Millani Artes</header>");
-  expect(markup).toContain("<h1>Configure suas contas</h1>");
+  expect(markup).toContain("Millani Artes");
+  expect(markup).toContain('aria-label="Menu principal"');
+  expect(markup).toContain('<h1 id="page-title">Contas</h1>');
   expect(markup).not.toContain("Aplicativo local em construção.");
 });
 
-test("apresenta cadastro acessivel de categoria", () => {
+test("organiza os fluxos em menus e submenus sem perder o texto digitado", async () => {
+  const user = userEvent.setup();
   render(<App />);
 
   expect(
-    screen.getByRole("heading", { name: "Categorias", level: 2 }),
+    screen.getByRole("navigation", { name: "Menu principal" }),
+  ).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Cadastros" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Contas" })).toBeTruthy();
+
+  await user.type(
+    screen.getByRole("textbox", { name: "Nome da conta" }),
+    "Conta que permanece",
+  );
+  await user.click(screen.getByRole("button", { name: "Movimentações" }));
+  await user.click(screen.getByRole("button", { name: "Saídas" }));
+
+  expect(
+    screen.getByRole("heading", { name: "Registrar uma saída", level: 2 }),
+  ).toBeTruthy();
+  expect(screen.queryByRole("textbox", { name: "Nome da conta" })).toBeNull();
+
+  await user.click(screen.getByRole("button", { name: "Cadastros" }));
+  expect(screen.getByRole("textbox", { name: "Nome da conta" })).toHaveProperty(
+    "value",
+    "Conta que permanece",
+  );
+});
+
+test("apresenta cadastro acessivel de categoria pelo submenu", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Categorias" }));
+
+  expect(
+    screen.getByRole("heading", { name: "Categorias", level: 1 }),
   ).toBeTruthy();
   expect(
     screen.getByRole("textbox", { name: "Nome da categoria" }),
@@ -50,14 +88,49 @@ test("apresenta cadastro acessivel de categoria", () => {
   expect(screen.getByRole("button", { name: "Salvar categoria" })).toBeTruthy();
 });
 
-test("apresenta cadastro de produto na configuração inicial", () => {
+test("apresenta cadastro de produto pelo submenu", async () => {
+  const user = userEvent.setup();
   render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Produtos" }));
 
   expect(
     screen.getByRole("heading", { name: "Cadastrar produto", level: 2 }),
   ).toBeTruthy();
   expect(screen.getByRole("textbox", { name: "Nome do produto" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Salvar produto" })).toBeTruthy();
+});
+
+test("mantém o submenu visível enquanto salva um produto", async () => {
+  const user = userEvent.setup();
+  let finish: (() => void) | undefined;
+  const pending = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  vi.mocked(productApi.createProduct).mockReturnValue(pending);
+  render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Produtos" }));
+  await user.type(
+    screen.getByRole("textbox", { name: "Nome do produto" }),
+    "Produto",
+  );
+  await user.type(
+    screen.getByRole("textbox", { name: "Preço sugerido (R$)" }),
+    "0,00",
+  );
+  await user.click(screen.getByRole("button", { name: "Salvar produto" }));
+
+  const movements = screen.getByRole("button", { name: "Movimentações" });
+  expect(movements.matches(":disabled")).toBe(true);
+  await user.click(movements);
+  expect(
+    screen.getByRole("heading", { name: "Cadastrar produto", level: 2 }),
+  ).toBeTruthy();
+
+  finish?.();
+  expect(await screen.findByText("Produto cadastrado.")).toBeTruthy();
+  expect(movements.matches(":disabled")).toBe(false);
 });
 
 test("recarrega contas disponiveis apos criar uma conta", async () => {
@@ -88,14 +161,21 @@ test("recarrega contas disponiveis apos criar uma conta", async () => {
   );
   await user.click(screen.getByRole("button", { name: "Salvar conta" }));
 
+  await user.click(screen.getByRole("button", { name: "Movimentações" }));
+  await user.click(screen.getByRole("button", { name: "Entradas" }));
+
   expect(
     await screen.findAllByRole("option", { name: "Conta sintética" }),
-  ).toHaveLength(2);
+  ).toHaveLength(1);
   expect(entryApi.listAccounts).toHaveBeenCalledTimes(6);
 });
 
-test("apresenta o formulário de saída na configuração inicial", async () => {
+test("apresenta o formulário de saída pelo submenu", async () => {
+  const user = userEvent.setup();
   render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Movimentações" }));
+  await user.click(screen.getByRole("button", { name: "Saídas" }));
 
   expect(
     await screen.findByRole("heading", {
@@ -112,12 +192,27 @@ test("expõe campos rotulados e percorre o formulário por teclado", async () =>
   const user = userEvent.setup();
   render(<App />);
 
+  const registrations = screen.getByRole("button", { name: "Cadastros" });
+  const movements = screen.getByRole("button", { name: "Movimentações" });
+  const accounts = screen.getByRole("button", { name: "Contas" });
+  const categories = screen.getByRole("button", { name: "Categorias" });
+  const products = screen.getByRole("button", { name: "Produtos" });
   const name = screen.getByRole("textbox", { name: "Nome da conta" });
   const type = screen.getByRole("combobox", { name: "Tipo de conta" });
   const balance = screen.getByRole("textbox", { name: "Saldo inicial (R$)" });
   const submit = screen.getByRole("button", { name: "Salvar conta" });
 
   expect(type.querySelectorAll("option")).toHaveLength(5);
+  await user.tab();
+  expect(document.activeElement).toBe(registrations);
+  await user.tab();
+  expect(document.activeElement).toBe(movements);
+  await user.tab();
+  expect(document.activeElement).toBe(accounts);
+  await user.tab();
+  expect(document.activeElement).toBe(categories);
+  await user.tab();
+  expect(document.activeElement).toBe(products);
   await user.tab();
   expect(document.activeElement).toBe(name);
   await user.tab();
@@ -197,12 +292,19 @@ test("anuncia o envio e impede uma segunda submissão enquanto salva", async () 
   expect(
     screen.getByRole("textbox", { name: "Nome da conta" }).matches(":disabled"),
   ).toBe(true);
+  const movements = screen.getByRole("button", { name: "Movimentações" });
+  expect(movements.matches(":disabled")).toBe(true);
+  await user.click(movements);
+  expect(
+    screen.getByRole("heading", { name: "Contas", level: 1 }),
+  ).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Salvando…" }));
   expect(accountApi.createAccount).toHaveBeenCalledTimes(1);
   finish?.();
   expect(
     await screen.findByText("Conta criada. Você pode cadastrar outra."),
   ).toBeTruthy();
+  expect(movements.matches(":disabled")).toBe(false);
 });
 
 test("recusa sintaxe monetária inválida sem chamar o serviço", async () => {

@@ -6,9 +6,15 @@ import { parseEntryAmountCents } from "./entryInput";
 const AMOUNT_HELP =
   "Use vírgula decimal, no máximo duas casas e sem separador de milhares.";
 
-type ExitFormProps = { accountRefreshKey?: number };
+type ExitFormProps = {
+  accountRefreshKey?: number;
+  onSubmittingChange?: (isSubmitting: boolean) => void;
+};
 
-export default function ExitForm({ accountRefreshKey = 0 }: ExitFormProps) {
+export default function ExitForm({
+  accountRefreshKey = 0,
+  onSubmittingChange,
+}: ExitFormProps) {
   const [accounts, setAccounts] = useState<EntryAccount[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -87,6 +93,7 @@ export default function ExitForm({ accountRefreshKey = 0 }: ExitFormProps) {
 
     isSubmittingRef.current = true;
     setIsSubmitting(true);
+    onSubmittingChange?.(true);
     try {
       await createExit({
         accountId: selectedAccount.id,
@@ -104,6 +111,7 @@ export default function ExitForm({ accountRefreshKey = 0 }: ExitFormProps) {
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
+      onSubmittingChange?.(false);
     }
   }
 

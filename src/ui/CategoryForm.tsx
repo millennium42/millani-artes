@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createCategory } from "./categoryApi";
 
-export default function CategoryForm() {
+type CategoryFormProps = {
+  onSubmittingChange?: (isSubmitting: boolean) => void;
+};
+
+export default function CategoryForm({
+  onSubmittingChange,
+}: CategoryFormProps) {
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState("");
   const [formError, setFormError] = useState("");
@@ -27,6 +33,7 @@ export default function CategoryForm() {
     clearMessages();
     isSubmittingRef.current = true;
     setIsSubmitting(true);
+    onSubmittingChange?.(true);
     try {
       await createCategory(name);
       setName("");
@@ -40,6 +47,7 @@ export default function CategoryForm() {
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
+      onSubmittingChange?.(false);
     }
   }
 
