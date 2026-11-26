@@ -242,7 +242,7 @@ fn stale_cancellation_preview_writes_nothing_then_explicit_route_cancels_atomica
 #[cfg(target_os = "windows")]
 #[test]
 #[ignore = "Requires Windows WebView2 and built frontend; hidden functional test, no visual inspection"]
-fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
+fn native_ui_returns_refunds_and_cancels_through_ipc_and_sqlite() {
     let (directory, data_path, sale_state, write_lock) = setup();
     let account_store = account_setup::initialize_account_store_at(&data_path)
         .expect("UI013_ACCOUNT_STATE_INIT_FAILED");
@@ -290,7 +290,10 @@ fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
                 .data_directory(profile_path)
                 .on_page_load(move |webview, payload| {
                     if payload.event() == tauri::webview::PageLoadEvent::Finished
-                        && payload.url().host_str() == Some("127.0.0.1")
+                        && matches!(
+                            payload.url().host_str(),
+                            Some("127.0.0.1" | "tauri.localhost")
+                        )
                         && !page_injected.swap(true, Ordering::SeqCst)
                     {
                         webview
@@ -304,7 +307,7 @@ fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
                                     );
                                   };
                                   await report('started');
-                                  const deadline = Date.now() + 30000;
+                                  const deadline = Date.now() + 45000;
                                   const waitFor = async (find) => {
                                     while (Date.now() < deadline) {
                                       const value = find();
@@ -344,6 +347,28 @@ fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
                                     .find(status => status.textContent.includes('Reembolso de Item sintético registrado.')));
                                   if (!success) throw new Error('REFUND_SUCCESS_NOTICE_MISSING');
                                   await report('refund-saved');
+
+                                  const previewButton = await waitFor(() => [...section.querySelectorAll('button')]
+                                    .find(button => button.textContent.trim() === 'Pré-visualizar cancelamento integral' && !button.disabled));
+                                  previewButton.click();
+                                  await report('preview-requested');
+
+                                  const preview = await waitFor(() => section.querySelector('.return-cancellation-preview'));
+                                  const selects = preview.querySelectorAll('select');
+                                  if (selects.length !== 3) throw new Error('CANCELLATION_ROUTES_MISSING');
+                                  const cancellationAccount = await waitFor(() => selects[0].querySelector('option[value]:not([value=""])'));
+                                  setValue(selects[0], cancellationAccount.value);
+                                  for (const context of [...selects].slice(1)) setValue(context, 'factory');
+                                  const confirmButton = [...preview.querySelectorAll('button')]
+                                    .find(button => button.textContent.trim() === 'Confirmar cancelamento integral');
+                                  await waitFor(() => confirmButton && !confirmButton.disabled);
+                                  confirmButton.click();
+                                  await report('cancel-submitted');
+
+                                  const cancellation = await waitFor(() => [...section.querySelectorAll('.form-status.success')]
+                                    .find(status => status.textContent.includes('Cancelamento integral registrado.')));
+                                  if (!cancellation) throw new Error('CANCELLATION_SUCCESS_NOTICE_MISSING');
+                                  await report('cancel-saved');
                                 })().catch(async error => {
                                   await report('error:' + step + ':' + String(error?.message ?? error).slice(0, 120));
                                 });"#,
@@ -362,18 +387,20 @@ fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
     let observed_data_path = data_path.clone();
     let (finished_tx, finished_rx) = mpsc::channel();
     let monitor = std::thread::spawn(move || {
-        let deadline = Instant::now() + Duration::from_secs(30);
+        let deadline = Instant::now() + Duration::from_secs(60);
         loop {
             let status = monitor_script_status
                 .lock()
                 .expect("UI013_SCRIPT_STATUS_LOCK_FAILED")
-                .clone();
+                .clone()
+                .trim_matches('"')
+                .to_owned();
             if status.starts_with("error:") {
                 let _ = finished_tx.send(false);
                 app_handle.exit(1);
                 return;
             }
-            let completed = open_database(&observed_data_path.join("millani-artes.sqlite3"))
+            let state = open_database(&observed_data_path.join("millani-artes.sqlite3"))
                 .ok()
                 .and_then(|connection| {
                     connection
@@ -383,14 +410,15 @@ fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
                             |row| Ok((row.get::<_, i64>(0)?,row.get::<_, i64>(1)?,row.get::<_, i64>(2)?,row.get::<_, i64>(3)?,row.get::<_, i64>(4)?)),
                         )
                         .ok()
-                })
-                .is_some_and(|state| state == (0, 1, 1, 300, 1));
+                });
+            let completed = status == "cancel-saved" && state == Some((1, 2, 2, 1000, 3));
             if completed {
                 let _ = finished_tx.send(true);
                 app_handle.exit(0);
                 return;
             }
             if Instant::now() >= deadline {
+                eprintln!("UI013_NATIVE_FINAL_STATE={state:?}; script={status}");
                 let _ = finished_tx.send(false);
                 app_handle.exit(1);
                 return;
@@ -414,6 +442,6 @@ fn native_ui_returns_and_refunds_through_ipc_and_sqlite() {
     );
     assert!(
         completed,
-        "UI013_NATIVE_RETURN_REFUND_FAILED; script={last_script_status}"
+        "UI013_NATIVE_SALE_FLOW_FAILED; script={last_script_status}"
     );
 }
