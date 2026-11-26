@@ -22,7 +22,8 @@
     "Cargo Audit no src-tauri/Cargo.lock: 422 dependências, 0 vulnerabilidades e 3 avisos herdados permitidos (chrono/proc-macro-error sem manutenção; glib soundness). check_tauri_plugins.py passou com 0 plugins.",
     "Wry oculto foi tentado duas vezes; o monitor encerrou o app aos 35 s e 90 s, e a leitura final mostrou status dashboard-loaded com exit code 1. Não contar como prova funcional nativa; o harness instável foi removido. Nenhum screenshot foi produzido.",
     "Review focal estática sem achado bloqueador observado; lista sem paginação não foi benchmarkada. Validadores documentais do fechamento ainda pendentes; visual/WCAG dispensada; CI/readback remoto permanece adiado por E4.",
-    "Validadores documentais agregados concluídos após este checkpoint: 211 work items/evidence, fixtures 70/25/26, mapa 28 fontes/1073 arquivos, gitignore 28/4; append-only preservou 1.095.598 bytes. A nota anterior de validadores pendentes foi supersedida."
+    "Validadores documentais agregados concluídos após este checkpoint: 211 work items/evidence, fixtures 70/25/26, mapa 28 fontes/1073 arquivos, gitignore 28/4; append-only preservou 1.095.598 bytes. A nota anterior de validadores pendentes foi supersedida.",
+    "Após o hardening do TestDirectory em d65e6c63cd901d991a89f67deae806865710f9c7, a suíte cargo test --all-targets repetida em paralelo passou (353 lib, 71 binário/7 ignorados, 284 SQLite); fmt, Clippy, doctests 40/40, teste focal 1/1 e Wry 1/1 também passaram. O fixture não reaproveita pastas stale; a causa da execução falha original continua sem prova conclusiva."
   ],
   "evidence": "E3",
   "humanGateRequired": false,
