@@ -126,7 +126,7 @@ ADR-033 aceita acrescentar apenas `list_open_receivables` e `record_receivable_r
 
 ## UI-013 — contrato local de devolução/reembolso (E3 local; passes:false)
 
-ADR-035 está implementado com grants individuais apenas para `list_returnable_sales`, `record_sale_return`, `record_sale_refund`, `preview_sale_cancellation` e `cancel_paid_sale`, na capability `main-local-deny`/webview `main`. Parsers JSON exatos e `AppDatabaseWriteLock` compartilhado conectam os comandos às operações RET; a leitura exclui telefone, saldo de conta e movimentos. O teste de authority local nega origem remota/webviews não selecionados. `core:event:allow-emit` é concedido dinamicamente somente pelo harness de Wry, não pelo produto. Sem permissão de filesystem, shell, rede, SQL via UI ou origem remota. Wry oculta cobre devolução/reembolso; preview/cancelamento permanecem cobertos por testes React/SQLite, sem E2E nativo da tela.
+ADR-035 está implementado com grants individuais apenas para `list_returnable_sales`, `record_sale_return`, `record_sale_refund`, `preview_sale_cancellation` e `cancel_paid_sale`, na capability `main-local-deny`/webview `main`. Parsers JSON exatos e `AppDatabaseWriteLock` compartilhado conectam os comandos às operações RET; a leitura exclui telefone, saldo de conta e movimentos. O teste de authority local nega origem remota/webviews não selecionados. `core:event:allow-emit` é concedido dinamicamente somente pelo harness de Wry, não pelo produto. Sem permissão de filesystem, shell, rede, SQL via UI ou origem remota. Wry oculto 1/1 cobre devolução, reembolso e confirmação de cancelamento integral; preview stale/rollback permanecem em testes React/SQLite.
 
 ## UI-014 — leitura local do dashboard (E3 local; in_progress/passes:false)
 

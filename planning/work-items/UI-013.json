@@ -19,7 +19,7 @@
     "UI-001, RET-005–RET-013, regras comerciais, invariantes, migrações 010–017, casos de uso/adapters, trava, capability e padrões React inspecionados.",
     "RED precedeu BUILD: Vitest de API/componente e teste de authority cobriram ausência inicial de módulos/grants.",
     "npm run quality passou: 26 arquivos, 162/162 testes; 90,77% statements, 85,74% branches, 91,91% functions, 93,26% lines. npm run build passou.",
-    "Rust fmt --check, clippy --all-targets -- -D warnings e cargo test completos passaram; teste Wry oculto 1/1 confirmou devolução/reembolso React→IPC→SQLite com Vite local 127.0.0.1:1420.",
+    "Rust fmt --check, Clippy --locked --all-targets -- -D warnings, cargo test all-targets (353 lib, 71 binário, 284 integração; 7 ignorados) e doctests (40/40) passaram. Wry oculto 1/1 no Windows/WebView2 confirmou devolução, reembolso parcial e cancelamento integral via React→IPC→SQLite, incluindo estado final file-backed; harness atualizado no commit c9110fac7d5b6a09fd4c4fd0bc7b70625a2c04e4.",
     "SQLite file-backed cobre devolução sem saída, reembolso parcial/conta/contexto, preview adulterado sem escrita e cancelamento atômico. Authority testa apenas local/main.",
     "cargo audit: 0 vulnerabilidades e 3 avisos herdados (chrono 0.4.45 e proc-macro-error 1.0.4 não mantidos; glib 0.18.5 soundness). Sem dependências alteradas.",
     "Validadores documentais locais passaram: work-items/evidence 208, fixtures 70/25/26, mapa 28 fontes/1056 arquivos, gitignore 28/4 e append-only preservou 1088335 bytes históricos em HEAD→INDEX.",
@@ -28,5 +28,5 @@
   "evidence": "E3",
   "humanGateRequired": false,
   "passes": false,
-  "notes": "Reserva de paths definida antes do RED/BUILD. A UI reutiliza RET-006/007/010/012/013; não adiciona política financeira, schema ou dependência. Wry confirma somente devolução/reembolso; cancelamento não teve E2E Wry. Visual/WCAG e CI/readback remoto adiados por E4. Manter in_progress/E3/passes:false; sem release, SMK-008 ou fechamento global de invariantes."
+  "notes": "Reserva de paths definida antes do RED/BUILD. A UI reutiliza RET-006/007/010/012/013; não adiciona política financeira, schema ou dependência. Wry confirma devolução, reembolso e cancelamento integral; stale preview/rollback permanecem React/SQLite. Visual/WCAG e CI/readback remoto adiados por E4. Manter in_progress/E3/passes:false; sem release, SMK-008 ou fechamento global de invariantes."
 }
