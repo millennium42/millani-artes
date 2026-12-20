@@ -556,3 +556,6 @@ LLVM 23.1.1 local: `calculate_home_expenses.rs` 24/24 linhas e 3/3 funções no 
 ### UI-008 — formulário de produto (candidato E3 local)
 
 `ProductForm.tsx` atingiu 100% statements (63/63), branches (34/34), functions (7/7) e lines (58/58). `productApi.ts` atingiu 100% statements/functions/lines (1/1 cada; zero branches instrumentados). O Vitest mantém os thresholds críticos 95/95/95/90 nesses arquivos e o global 90/90/90/85; nenhum threshold foi reduzido. Coverage global da execução: 97,02% statements, 92,63% branches, 93,61% functions e 99,29% lines. Testes de caller/UI com mocks não substituem coverage Rust/SQLite, IPC nativo ou invariantes financeiros globais.
+### UI-010 — formulário de venda (candidato E3 focal local)
+
+`npm run quality` passou com 20 arquivos/149 testes; cobertura global 97,53% statements, 93,52% branches, 95,58% functions e 99,32% lines. `SaleForm.tsx` atingiu 98,21/92,59/100/100; `saleApi.ts` e `saleInput.ts` satisfizeram os thresholds críticos por arquivo 95/95/95/90. Os thresholds globais 90/90/90/85 foram mantidos. Testes React/API não substituem cobertura Rust/SQLite nem provam a execução nativa UI→IPC→DB.

@@ -6,8 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import * as accountApi from "./accountApi";
+import * as customerApi from "./customerApi";
 import * as entryApi from "./entryApi";
 import * as productApi from "./productApi";
+import * as saleApi from "./saleApi";
 
 vi.mock("./accountApi", () => ({
   createAccount: vi.fn(),
@@ -15,6 +17,10 @@ vi.mock("./accountApi", () => ({
 
 vi.mock("./categoryApi", () => ({
   createCategory: vi.fn(),
+}));
+
+vi.mock("./customerApi", () => ({
+  createCustomer: vi.fn(),
 }));
 
 vi.mock("./entryApi", () => ({
@@ -26,8 +32,20 @@ vi.mock("./productApi", () => ({
   createProduct: vi.fn(),
 }));
 
+vi.mock("./saleApi", () => ({
+  listSalesCatalog: vi.fn(),
+  addProductSaleItem: vi.fn(),
+  addFreeSaleItem: vi.fn(),
+  removeSaleItem: vi.fn(),
+  finalizeSale: vi.fn(),
+}));
+
 beforeEach(() => {
   vi.mocked(entryApi.listAccounts).mockResolvedValue([]);
+  vi.mocked(saleApi.listSalesCatalog).mockResolvedValue({
+    products: [],
+    customers: [],
+  });
 });
 
 afterEach(() => {
@@ -99,6 +117,48 @@ test("apresenta cadastro de produto pelo submenu", async () => {
   ).toBeTruthy();
   expect(screen.getByRole("textbox", { name: "Nome do produto" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Salvar produto" })).toBeTruthy();
+});
+
+test("apresenta cadastro de cliente pelo submenu", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Clientes" }));
+
+  expect(
+    screen.getByRole("heading", { name: "Cadastrar cliente", level: 2 }),
+  ).toBeTruthy();
+  expect(screen.getByRole("textbox", { name: "Nome do cliente" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Salvar cliente" })).toBeTruthy();
+});
+
+test("mantém o submenu visível enquanto salva um cliente", async () => {
+  const user = userEvent.setup();
+  let finish: (() => void) | undefined;
+  vi.mocked(customerApi.createCustomer).mockReturnValue(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Clientes" }));
+  await user.type(
+    screen.getByRole("textbox", { name: "Nome do cliente" }),
+    "Cliente",
+  );
+  await user.click(screen.getByRole("button", { name: "Salvar cliente" }));
+
+  const movements = screen.getByRole("button", { name: "Movimentações" });
+  expect(movements.matches(":disabled")).toBe(true);
+  await user.click(movements);
+  expect(
+    screen.getByRole("heading", { name: "Cadastrar cliente", level: 2 }),
+  ).toBeTruthy();
+
+  finish?.();
+  expect(await screen.findByText("Cliente cadastrado.")).toBeTruthy();
+  expect(movements.matches(":disabled")).toBe(false);
 });
 
 test("mantém o submenu visível enquanto salva um produto", async () => {
@@ -188,6 +248,22 @@ test("apresenta o formulário de saída pelo submenu", async () => {
   ).toBeTruthy();
 });
 
+test("apresenta a jornada de venda em Movimentações → Vendas", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(screen.getByRole("button", { name: "Movimentações" }));
+  await user.click(screen.getByRole("button", { name: "Vendas" }));
+
+  expect(
+    screen.getByRole("heading", { name: "Vendas", level: 1 }),
+  ).toBeTruthy();
+  expect(
+    await screen.findByRole("heading", { name: "Itens da venda" }),
+  ).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Concluir venda" })).toBeTruthy();
+});
+
 test("expõe campos rotulados e percorre o formulário por teclado", async () => {
   const user = userEvent.setup();
   render(<App />);
@@ -197,6 +273,7 @@ test("expõe campos rotulados e percorre o formulário por teclado", async () =>
   const accounts = screen.getByRole("button", { name: "Contas" });
   const categories = screen.getByRole("button", { name: "Categorias" });
   const products = screen.getByRole("button", { name: "Produtos" });
+  const customers = screen.getByRole("button", { name: "Clientes" });
   const name = screen.getByRole("textbox", { name: "Nome da conta" });
   const type = screen.getByRole("combobox", { name: "Tipo de conta" });
   const balance = screen.getByRole("textbox", { name: "Saldo inicial (R$)" });
@@ -213,6 +290,8 @@ test("expõe campos rotulados e percorre o formulário por teclado", async () =>
   expect(document.activeElement).toBe(categories);
   await user.tab();
   expect(document.activeElement).toBe(products);
+  await user.tab();
+  expect(document.activeElement).toBe(customers);
   await user.tab();
   expect(document.activeElement).toBe(name);
   await user.tab();

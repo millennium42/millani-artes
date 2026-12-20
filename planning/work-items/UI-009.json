@@ -1,0 +1,29 @@
+{
+  "id": "UI-009",
+  "title": "cadastro de cliente",
+  "specPath": "planning/specs/UI-009.md",
+  "status": "in_progress",
+  "dependencies": ["UI-001", "CUS-005"],
+  "acceptanceCriteria": [
+    "Formulário acessível cria cliente mínimo por create_customer e AdapterSqliteCustomerStore, sem SQL ou regra de domínio no frontend.",
+    "Nome inválido e telefone opcional inválido são rejeitados no Rust com erro estático; nome e telefone válidos são preservados e falhas permitem correção e nova tentativa.",
+    "O comando Tauri aceita somente name e phone (string ou null), usa a trava compartilhada e capability local main; não concede plugin, shell, filesystem, rede, SQL ou origem remota.",
+    "Testes React/API, autoridade Tauri e integração SQLite sintética provam cliente e auditoria atômicos, rejeições sem escrita, recuperação após falha e estados acessíveis.",
+    "Qualidade/build, fmt/clippy/test/audit e scans proporcionais passam; a inspeção visual responsiva e a jornada Tauri real usam somente dados sintéticos e mantêm seus limites explícitos.",
+    "A UI-009 foi aberta por decisão humana de 26/11/2026 para viabilizar a jornada de vendas solicitada, sem declarar UI-008 liberada e sem iniciar o carrinho UI-010 antes de registrar a regra de vencimento pendente."
+  ],
+  "checks": [
+    "npm run quality",
+    "npm run build",
+    "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+    "cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+    "cargo test --locked --manifest-path src-tauri/Cargo.toml",
+    "cargo test --release --locked --manifest-path src-tauri/Cargo.toml",
+    "cargo audit --locked --file src-tauri/Cargo.lock",
+    "Scans e validadores canônicos aplicáveis; revisão read-only; CI source/final e recibo released no SHA exato"
+  ],
+  "evidence": "E3",
+  "humanGateRequired": false,
+  "passes": false,
+  "notes": "Decisão humana de 26/11/2026 abriu o cadastro de cliente como pré-requisito prático da jornada de vendas; UI-008 permanece in_progress/passes:false. Implementação local tem E3 focal: qualidade e build frontend, Rust fmt/Clippy/debug/release, parser/SQLite file-backed, autoridade compilada, SAST fixtures, npm audit e Gitleaks. A prévia Vite foi inspecionada em 1024x720 e 313x343, sem overflow horizontal; o foco percorreu nome, telefone e salvar. Não houve execução Tauri nativa, CI deste item ou recibo. OSV e Cargo Audit foram bloqueados em 27/11/2026 por exceções temporárias expiradas e não foram renovados. A decisão humana de vencimento de venda foi registrada em 27/11/2026 e será implementada em UI-010."
+}

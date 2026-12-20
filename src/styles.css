@@ -5,6 +5,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   color: #172434;
   background: #eef2f6;
   font-family: system-ui, sans-serif;
@@ -41,6 +42,12 @@ header {
   margin: 0 auto;
   padding: 1rem;
   display: grid;
+  gap: 0.75rem;
+}
+
+.app-navigation {
+  display: grid;
+  align-self: start;
   gap: 0.75rem;
 }
 
@@ -160,7 +167,7 @@ button {
 
 .menu-button {
   color: #17324d;
-  border-color: #b7c9d8;
+  border-color: #6b7280;
   background: #e4edf4;
 }
 
@@ -173,7 +180,7 @@ button {
 .submenu-button {
   flex: 1 1 8rem;
   color: #24415b;
-  border-color: #c5d4e0;
+  border-color: #6b7280;
   background: #fff;
 }
 
@@ -215,6 +222,126 @@ button:disabled {
   font-weight: 600;
 }
 
+.sale-columns,
+.sale-column {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  align-content: start;
+}
+
+.sale-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #d7e0e8;
+  border-radius: 0.65rem;
+  background: #fff;
+}
+
+.sale-card h2 {
+  margin-bottom: 0.75rem;
+}
+
+.sale-fields {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+}
+
+.sale-item-list {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.sale-item {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border: 1px solid #d7e0e8;
+  border-radius: 0.45rem;
+}
+
+.sale-item-details {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.sale-item-details span {
+  color: #414b56;
+  font-size: 0.875rem;
+}
+
+button.sale-remove-button {
+  width: auto;
+  min-height: 2rem;
+  padding: 0.3rem 0.5rem;
+  border-color: #9f1d1d;
+  color: #8b1f1f;
+  background: #fff;
+}
+
+button.sale-secondary-button {
+  color: #17324d;
+  border-color: #6b7280;
+  background: #e4edf4;
+}
+
+.sale-total {
+  margin: 0.85rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.sale-payment {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #d7e0e8;
+  border-radius: 0.45rem;
+}
+
+.sale-payment legend {
+  padding-inline: 0.35rem;
+  font-weight: 700;
+}
+
+.sale-totals {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #d7e0e8;
+  font-weight: 650;
+}
+
+.sale-totals p {
+  margin: 0.25rem 0;
+}
+
+.sale-finish {
+  border-color: #b7c9d8;
+  background: #f6f9fc;
+}
+
+@media (min-width: 600px) {
+  .sale-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 800px) {
+  .sale-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
 @media (min-width: 600px) {
   header {
     padding-block: 1rem;
@@ -236,11 +363,6 @@ button:disabled {
 
   .submenu-button {
     width: 100%;
-  }
-
-  main {
-    grid-row: 1 / span 2;
-    grid-column: 2;
   }
 
   .content-panel {

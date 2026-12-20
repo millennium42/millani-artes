@@ -2,6 +2,9 @@ use crate::application::add_free_item::{FreeItemStore, FreeItemWrite};
 use crate::application::add_product_item::{ProductItemWrite, SaleError, SaleStore};
 use crate::application::finalize_sale::{FinalizeSaleWrite, FinalizedSale, SaleFinalizationStore};
 use crate::application::list_month_sales::MonthSaleReadStore;
+use crate::application::list_sales_catalog::{
+    ListSalesCatalogError, SalesCatalogCustomer, SalesCatalogProduct, SalesCatalogReadStore,
+};
 use crate::application::remove_sale_item::{RemoveSaleItemWrite, SaleItemRemovalStore};
 use crate::database::{append_audit_event, execute_write_transaction, AuditEvent};
 use crate::domain::{
@@ -495,5 +498,45 @@ impl MonthSaleReadStore for AdapterSqliteSaleStore {
             .map_err(|_| MonthSaleReadError)?;
         rows.collect::<rusqlite::Result<Vec<i64>>>()
             .map_err(|_| MonthSaleReadError)
+    }
+}
+
+impl SalesCatalogReadStore for AdapterSqliteSaleStore {
+    fn read_active_sales_products(
+        &self,
+    ) -> Result<Vec<SalesCatalogProduct>, ListSalesCatalogError> {
+        let connection = self.connection.as_ref().ok_or(ListSalesCatalogError)?;
+        let mut statement = connection
+            .prepare("SELECT id,name,description,suggested_price_cents FROM main.products WHERE is_active=1 ORDER BY name,id")
+            .map_err(|_| ListSalesCatalogError)?;
+        let rows = statement
+            .query_map([], |row| {
+                Ok(SalesCatalogProduct {
+                    id: row.get(0)?,
+                    name: row.get(1)?,
+                    description: row.get(2)?,
+                    suggested_price_cents: row.get(3)?,
+                })
+            })
+            .map_err(|_| ListSalesCatalogError)?;
+        rows.collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ListSalesCatalogError)
+    }
+
+    fn read_sales_customers(&self) -> Result<Vec<SalesCatalogCustomer>, ListSalesCatalogError> {
+        let connection = self.connection.as_ref().ok_or(ListSalesCatalogError)?;
+        let mut statement = connection
+            .prepare("SELECT id,name FROM main.customers ORDER BY name,id")
+            .map_err(|_| ListSalesCatalogError)?;
+        let rows = statement
+            .query_map([], |row| {
+                Ok(SalesCatalogCustomer {
+                    id: row.get(0)?,
+                    name: row.get(1)?,
+                })
+            })
+            .map_err(|_| ListSalesCatalogError)?;
+        rows.collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ListSalesCatalogError)
     }
 }

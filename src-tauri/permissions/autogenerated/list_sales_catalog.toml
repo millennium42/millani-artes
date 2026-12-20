@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-sales-catalog"
+description = "Enables the list_sales_catalog command without any pre-configured scope."
+commands.allow = ["list_sales_catalog"]
+
+[[permission]]
+identifier = "deny-list-sales-catalog"
+description = "Denies the list_sales_catalog command without any pre-configured scope."
+commands.deny = ["list_sales_catalog"]

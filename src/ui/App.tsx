@@ -2,18 +2,22 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createAccount, type AccountTypeKey } from "./accountApi";
 import { parseInitialBalanceCents } from "./accountInput";
 import CategoryForm from "./CategoryForm";
+import CustomerForm from "./CustomerForm";
 import EntryForm from "./EntryForm";
 import ExitForm from "./ExitForm";
 import ProductForm from "./ProductForm";
+import SaleForm from "./SaleForm";
 import TransferForm from "./TransferForm";
 
 type MenuKey = "registrations" | "movements";
 type SectionKey =
   | "accounts"
   | "categories"
+  | "customers"
   | "products"
   | "entries"
   | "exits"
+  | "sales"
   | "transfers";
 
 const accountTypes: ReadonlyArray<{ value: AccountTypeKey; label: string }> = [
@@ -26,9 +30,11 @@ const accountTypes: ReadonlyArray<{ value: AccountTypeKey; label: string }> = [
 const pageTitles: Record<SectionKey, string> = {
   accounts: "Contas",
   categories: "Categorias",
+  customers: "Clientes",
   products: "Produtos",
   entries: "Entradas",
   exits: "Saídas",
+  sales: "Vendas",
   transfers: "Transferências",
 };
 
@@ -113,104 +119,132 @@ export default function App() {
         <span className="app-subtitle">Gestão financeira local</span>
       </header>
       <div className="app-shell">
-        <nav className="main-menu" aria-label="Menu principal">
-          <button
-            type="button"
-            className={`menu-button${
-              activeMenu === "registrations" ? " is-active" : ""
-            }`}
-            aria-pressed={activeMenu === "registrations"}
-            disabled={isNavigationLocked}
-            onClick={() => selectMenu("registrations")}
+        <div className="app-navigation">
+          <nav className="main-menu" aria-label="Menu principal">
+            <button
+              type="button"
+              className={`menu-button${
+                activeMenu === "registrations" ? " is-active" : ""
+              }`}
+              aria-pressed={activeMenu === "registrations"}
+              disabled={isNavigationLocked}
+              onClick={() => selectMenu("registrations")}
+            >
+              Cadastros
+            </button>
+            <button
+              type="button"
+              className={`menu-button${
+                activeMenu === "movements" ? " is-active" : ""
+              }`}
+              aria-pressed={activeMenu === "movements"}
+              disabled={isNavigationLocked}
+              onClick={() => selectMenu("movements")}
+            >
+              Movimentações
+            </button>
+          </nav>
+          <nav
+            className="submenu"
+            aria-label={
+              activeMenu === "registrations"
+                ? "Submenu de cadastros"
+                : "Submenu de movimentações"
+            }
           >
-            Cadastros
-          </button>
-          <button
-            type="button"
-            className={`menu-button${
-              activeMenu === "movements" ? " is-active" : ""
-            }`}
-            aria-pressed={activeMenu === "movements"}
-            disabled={isNavigationLocked}
-            onClick={() => selectMenu("movements")}
-          >
-            Movimentações
-          </button>
-        </nav>
-        <nav
-          className="submenu"
-          aria-label={
-            activeMenu === "registrations"
-              ? "Submenu de cadastros"
-              : "Submenu de movimentações"
-          }
-        >
-          {activeMenu === "registrations" ? (
-            <>
-              <button
-                type="button"
-                className="submenu-button"
-                aria-current={activeSection === "accounts" ? "page" : undefined}
-                disabled={isNavigationLocked}
-                onClick={() => selectSection("accounts")}
-              >
-                Contas
-              </button>
-              <button
-                type="button"
-                className="submenu-button"
-                aria-current={
-                  activeSection === "categories" ? "page" : undefined
-                }
-                disabled={isNavigationLocked}
-                onClick={() => selectSection("categories")}
-              >
-                Categorias
-              </button>
-              <button
-                type="button"
-                className="submenu-button"
-                aria-current={activeSection === "products" ? "page" : undefined}
-                disabled={isNavigationLocked}
-                onClick={() => selectSection("products")}
-              >
-                Produtos
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                className="submenu-button"
-                aria-current={activeSection === "entries" ? "page" : undefined}
-                disabled={isNavigationLocked}
-                onClick={() => selectSection("entries")}
-              >
-                Entradas
-              </button>
-              <button
-                type="button"
-                className="submenu-button"
-                aria-current={activeSection === "exits" ? "page" : undefined}
-                disabled={isNavigationLocked}
-                onClick={() => selectSection("exits")}
-              >
-                Saídas
-              </button>
-              <button
-                type="button"
-                className="submenu-button"
-                aria-current={
-                  activeSection === "transfers" ? "page" : undefined
-                }
-                disabled={isNavigationLocked}
-                onClick={() => selectSection("transfers")}
-              >
-                Transferências
-              </button>
-            </>
-          )}
-        </nav>
+            {activeMenu === "registrations" ? (
+              <>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={
+                    activeSection === "accounts" ? "page" : undefined
+                  }
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("accounts")}
+                >
+                  Contas
+                </button>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={
+                    activeSection === "categories" ? "page" : undefined
+                  }
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("categories")}
+                >
+                  Categorias
+                </button>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={
+                    activeSection === "products" ? "page" : undefined
+                  }
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("products")}
+                >
+                  Produtos
+                </button>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={
+                    activeSection === "customers" ? "page" : undefined
+                  }
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("customers")}
+                >
+                  Clientes
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={activeSection === "sales" ? "page" : undefined}
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("sales")}
+                >
+                  Vendas
+                </button>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={
+                    activeSection === "entries" ? "page" : undefined
+                  }
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("entries")}
+                >
+                  Entradas
+                </button>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={activeSection === "exits" ? "page" : undefined}
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("exits")}
+                >
+                  Saídas
+                </button>
+                <button
+                  type="button"
+                  className="submenu-button"
+                  aria-current={
+                    activeSection === "transfers" ? "page" : undefined
+                  }
+                  disabled={isNavigationLocked}
+                  onClick={() => selectSection("transfers")}
+                >
+                  Transferências
+                </button>
+              </>
+            )}
+          </nav>
+        </div>
         <main aria-labelledby="page-title">
           <h1 id="page-title">{pageTitles[activeSection]}</h1>
           <div className="content-panel" hidden={activeSection !== "accounts"}>
@@ -334,6 +368,9 @@ export default function App() {
           <div className="content-panel" hidden={activeSection !== "products"}>
             <ProductForm onSubmittingChange={setIsChildSubmitting} />
           </div>
+          <div className="content-panel" hidden={activeSection !== "customers"}>
+            <CustomerForm onSubmittingChange={setIsChildSubmitting} />
+          </div>
           <div className="content-panel" hidden={activeSection !== "entries"}>
             <EntryForm
               accountRefreshKey={accountRefreshKey}
@@ -349,6 +386,12 @@ export default function App() {
           <div className="content-panel" hidden={activeSection !== "transfers"}>
             <TransferForm
               accountRefreshKey={accountRefreshKey}
+              onSubmittingChange={setIsChildSubmitting}
+            />
+          </div>
+          <div className="content-panel" hidden={activeSection !== "sales"}>
+            <SaleForm
+              isActive={activeSection === "sales"}
               onSubmittingChange={setIsChildSubmitting}
             />
           </div>
